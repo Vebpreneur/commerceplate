@@ -71,3 +71,22 @@ body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:24
 /* Home spacing only; inner-page paper backdrop disappears on scroll. */
 body:has(header.caat-floating-header) main > .pawlira-home-hero{margin-top:8px}
 header.pawlira-polished-header.caat-floating-header.caat-header-at-top{background:var(--pawlira-paper,#faf8f3)!important}
+
+/* Integrated light homepage hero experiment. Original hero styles remain available. */
+.caat-integrated-hero{background:var(--pawlira-paper,#faf8f3);color:#171615;overflow:hidden;padding:32px 24px 64px}
+.caat-integrated-hero-inner{max-width:1440px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;min-height:clamp(480px,39vw,680px)}
+.caat-integrated-hero-copy{position:relative;z-index:1;padding-left:clamp(0px,3vw,48px)}
+.caat-integrated-hero-copy h1{font-size:clamp(38px,3.8vw,64px)!important;font-weight:400!important;line-height:1.06!important;letter-spacing:-.045em!important;color:#171615!important;margin:0 0 24px}
+.caat-integrated-hero-copy p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;max-width:38ch;color:#49443e;margin:0 0 28px}
+.caat-integrated-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#171615;color:#fff!important;border:1px solid #171615;border-radius:999px;padding:14px 26px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.caat-integrated-hero-cta:hover{background:transparent;color:#171615!important}
+.caat-integrated-hero-art{min-width:0;margin-left:-12%;margin-right:-3%}
+.caat-integrated-hero-art img{display:block;width:100%;height:auto;object-fit:contain}
+main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts{background:var(--pawlira-paper,#faf8f3);margin-top:0;padding-bottom:24px}
+@media(max-width:767px){
+ .caat-integrated-hero{padding:32px 20px 20px}
+ .caat-integrated-hero-inner{grid-template-columns:1fr;min-height:0;gap:12px}
+ .caat-integrated-hero-copy{padding:0}
+ .caat-integrated-hero-art{margin:0 -8px 0 -18%}
+ .caat-integrated-hero-copy h1{font-size:clamp(34px,8vw,46px)!important}
+}

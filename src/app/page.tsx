@@ -23,13 +23,15 @@ export default async function Home(){
  const compareThumb=pickImg(litterProducts.products)||pickImg(feederProducts.products)||primaryThumb;
  return <>
   <SeoMeta/>
-      <section className="pawlira-home-hero relative bg-black text-white min-h-[420px] lg:min-h-[650px] flex items-center bg-cover bg-[position:65%_center] md:bg-center" style={{backgroundImage:"linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.28) 40%,transparent 72%),url('/images/hero.png')"}}>
-        <div className="container py-20">
-          <div className="max-w-xl">
-            
-            <h1 className="pawlira-h1 !text-white mb-6">Mindre städning. Mer tid med din katt</h1>
-            <p className="text-white text-lg mb-8">Självrengörande kattlådor, foderautomater och vattenfontäner.</p>
-            <Link href="/products" className="btn btn-inverse !rounded-full">Utforska sortimentet<LuArrowUpRight size={18} strokeWidth={1.5}/></Link>
+      <section className="caat-integrated-hero" aria-labelledby="caat-home-heading">
+        <div className="caat-integrated-hero-inner">
+          <div className="caat-integrated-hero-copy">
+            <h1 id="caat-home-heading">Mindre städning.<br/>Mer tid med din katt.</h1>
+            <p>Självrengörande kattlådor, foderautomater och vattenfontäner.</p>
+            <Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet<LuArrowUpRight size={18} strokeWidth={1.5}/></Link>
+          </div>
+          <div className="caat-integrated-hero-art">
+            <Image src="/images/caat-home-hero-premium.png" alt="Självrengörande kattlåda, foderautomat och vattenfontän på podier tillsammans med en katt" width={1448} height={1086} sizes="(max-width: 767px) 100vw, 65vw" priority/>
           </div>
         </div>
       </section>
