@@ -60,3 +60,10 @@ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .p
 /* Rounded homepage hero, in normal flow below the floating navigation. */
 body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:24px;overflow:hidden;margin-inline:8px}
 @media(max-width:767px){body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:20px}}
+
+/* Homepage hero: more vertical room and a clearer desktop copy area.
+   Keep the existing image, gutters, corners and shortcut cards. */
+@media(min-width:1024px){
+ body:has(header.caat-floating-header) main > .pawlira-home-hero{min-height:clamp(585px,50.4vw,784px)}
+ body:has(header.caat-floating-header) main > .pawlira-home-hero > .container{transform:translateX(calc(-1 * clamp(32px,5vw,110px)))}
+}
