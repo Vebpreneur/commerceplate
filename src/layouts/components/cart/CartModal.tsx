@@ -34,7 +34,7 @@ export default function CartModal({cart,accessories=[]}:{cart:Cart|undefined;acc
   return()=>{document.body.style.overflow=before;};
  },[isOpen]);
  return <>
-  <button ref={trigger} type="button" aria-label={`Öppna varukorg, ${quantity} produkter`} aria-haspopup="dialog" aria-expanded={isOpen} onClick={()=>setOpen(true)} className="cursor-pointer p-1"><OpenCart quantity={quantity}/></button>
+  <button ref={trigger} type="button" aria-label={`Öppna varukorg, ${quantity} produkter`} aria-haspopup="dialog" aria-expanded={isOpen} onClick={()=>setOpen(true)} className="cursor-pointer p-1 caat-cart-trigger"><OpenCart quantity={quantity}/><span className="caat-cart-label">Varukorg</span></button>
   <dialog ref={dialog} aria-labelledby="cart-heading" className="pawlira-cart-dialog" onClose={()=>{close();trigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
    <section className="flex flex-col h-full bg-white text-black" onClick={e=>e.stopPropagation()}>
     <div className="border-b border-border p-6 flex justify-between items-start"><div><Logo variant="black" width={132} onClick={close} className="mb-4"/><h2 id="cart-heading" className="text-2xl">Din varukorg</h2><p className="text-sm mt-1">{quantity} {quantity===1?"produkt":"produkter"}</p></div><button type="button" className="rounded-full border border-border p-3 cursor-pointer hover:border-black" onClick={close} aria-label="Stäng varukorg" autoFocus><CloseCart/></button></div>
