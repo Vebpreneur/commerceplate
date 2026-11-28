@@ -179,8 +179,13 @@ function ProductShowcase({product,family,hasRelated}:{product:Product;family:Pro
    <section id="pdp-oversikt" className={"pawlira-pdp-category-hero pawlira-pdp-category-hero-"+family} aria-labelledby="pawlira-pdp-category-heading">
     {family!=="litter"&&family!=="feeder"&&image?.url&&<div className="pawlira-pdp-category-product"><Image src={image.url} alt={image.altText||product.title} fill sizes="(max-width:767px) 85vw, 50vw" className="object-contain"/></div>}
     <div className="pawlira-pdp-category-hero-content">
-     <h2 id="pawlira-pdp-category-heading">{info.heading}</h2>
-     <p>{info.introduction}</p>
+     {family==="other"?<>
+      <h2 id="pawlira-pdp-category-heading">{info.heading}</h2>
+      <p>{info.introduction}</p>
+     </>:<>
+      <span className="pawlira-pdp-category-eyebrow">{family==="litter"?"CAAT CLEAN":family==="feeder"?"CAAT FEED":"CAAT FLOW"}</span>
+      <h2 id="pawlira-pdp-category-heading">{family==="litter"?<>Mindre rengöring.<br/>Mer liv.</>:family==="feeder"?<>Rätt måltid.<br/>Rätt tid.</>:<>Färskt vatten.<br/>Utan kompromisser.</>}</h2>
+     </>}
     </div>
    </section>
   </div>
