@@ -118,7 +118,7 @@ body main .pawlira-pdp-detail-content .pawlira-pdp-spec-intro h2{font-family:var
 @media(max-width:767px){.pawlira-pdp-category-hero-feeder{background-position:center}.pawlira-pdp-spec-card{grid-template-columns:minmax(0,1fr);gap:12px}.pawlira-pdp-spec-values,.pawlira-pdp-spec-visual{border-radius:14px}.pawlira-pdp-editorial-checks{gap:13px}}
 
 /* Dedicated product-category artwork, matching the feeder banner. */
-.pawlira-pdp-category-hero-water{background-image:url('/images/Pawlira-vattenfont%C3%A4ner-produktsida-kategori-banner.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+.pawlira-pdp-category-hero-water{background-image:url('/images/caat-flow-vattenfontan-katt-banner.png');background-position:center;background-size:cover;background-repeat:no-repeat}
 .pawlira-pdp-category-hero.pawlira-pdp-category-hero-water:before{display:none}
 
 .pawlira-pdp-category-hero-water .pawlira-pdp-category-product{display:none}
