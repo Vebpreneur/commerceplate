@@ -179,7 +179,7 @@ function ProductShowcase({product,family,hasRelated}:{product:Product;family:Pro
       <p>{info.introduction}</p>
      </>:<>
       <span className="pawlira-pdp-category-eyebrow">{family==="litter"?"CAAT CLEAN":family==="feeder"?"CAAT FEED":"CAAT FLOW"}</span>
-      <h2 id="pawlira-pdp-category-heading">{family==="litter"?"Mindre rengöring. Mer liv.":family==="feeder"?"Rätt måltid. Rätt tid.":"Färskt vatten. Utan kompromisser."}</h2>
+      <h2 id="pawlira-pdp-category-heading">{family==="litter"?<>Mindre rengöring.<br/>Mer liv.</>:family==="feeder"?<>Rätt måltid.<br/>Rätt tid.</>:<>Färskt vatten.<br/>Utan kompromisser.</>}</h2>
      </>}
     </div>
    </section>
