@@ -25,17 +25,20 @@ function GalleryView({images,title}:{images:ImageItem[];title:string}){
  return <div className="pawlira-product-gallery pawlira-portrait-gallery" onKeyDown={keys}>
  <style>{`
 .pawlira-portrait-gallery{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px;padding:0!important;background:transparent!important;border:0!important;position:relative;}
-.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:5/6!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:18px;overflow:hidden!important;background:#fff;}
+.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:24px;overflow:hidden!important;background:#fff;}
 .pawlira-portrait-gallery .pawlira-gallery-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs{display:flex!important;position:relative!important;inset:auto!important;gap:10px;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;width:100%!important;padding:0!important;min-width:0;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{position:relative!important;flex:0 0 76px!important;aspect-ratio:5/6!important;width:76px!important;height:auto!important;min-height:0!important;border-radius:10px;overflow:hidden;background:white;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs{display:flex!important;position:relative!important;inset:auto!important;gap:12px;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;width:100%!important;padding:3px!important;min-width:0;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{position:relative!important;flex:0 0 72px!important;aspect-ratio:4/5!important;width:72px!important;height:auto!important;min-height:0!important;border-radius:16px;overflow:hidden;background:white;opacity:.65;transition:opacity .2s ease,border-color .2s ease;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button[aria-pressed=true]{border:1px solid #242222;outline:1px solid #242222;outline-offset:2px;}
 @media(min-width:1024px){
-.pawlira-portrait-gallery:has(.pawlira-gallery-thumbs){grid-template-columns:minmax(72px,16%) minmax(0,1fr);align-items:stretch;gap:22px;}
-.pawlira-portrait-gallery .pawlira-gallery-stage{grid-column:2;grid-row:1;align-self:start;aspect-ratio:3/4!important;}
+.pawlira-portrait-gallery:has(.pawlira-gallery-thumbs){grid-template-columns:80px minmax(0,1fr);align-items:start;gap:16px;}
+.pawlira-portrait-gallery .pawlira-gallery-stage{grid-column:2;grid-row:1;align-self:start;}
 .pawlira-portrait-gallery:not(:has(.pawlira-gallery-thumbs)) .pawlira-gallery-stage{grid-column:1;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs{grid-column:1;grid-row:1;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:0!important;height:0!important;min-height:100%!important;scrollbar-width:thin;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{flex:0 0 auto!important;width:100%!important;aspect-ratio:5/6!important;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs{grid-column:1;grid-row:1;align-self:stretch;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:0!important;height:0!important;min-height:100%!important;scrollbar-width:thin;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{flex:0 0 auto!important;width:100%!important;aspect-ratio:4/5!important;}
 }
+@media(prefers-reduced-motion:reduce){.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{transition:none}}
 `}</style>
  <div className="pawlira-gallery-stage" onTouchStart={e=>{const t=e.changedTouches[0];touch.current={x:t.clientX,y:t.clientY}}} onTouchEnd={e=>{const start=touch.current,t=e.changedTouches[0];touch.current=null;if(start&&Math.abs(t.clientX-start.x)>55&&Math.abs(t.clientY-start.y)<45){if(e.cancelable)e.preventDefault();move(t.clientX<start.x?1:-1)}}}>
  <button ref={trigger} type="button" className="pawlira-gallery-photo" aria-label="Öppna produktbild i stort format" onClick={e=>{lastTrigger.current=e.currentTarget;setExpanded(true)}}>
