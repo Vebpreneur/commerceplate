@@ -58,5 +58,5 @@ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .p
 
 
 /* Rounded homepage hero, in normal flow below the floating navigation. */
-body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:24px;overflow:hidden}
+body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:24px;overflow:hidden;margin-inline:8px}
 @media(max-width:767px){body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:20px}}
