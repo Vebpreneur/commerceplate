@@ -98,8 +98,7 @@ main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts{background:#fff;marg
 }
 main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-hero-shortcut-grid{transform:translateY(-54px);margin-bottom:-54px}
 main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-hero-shortcut{background:#fff;border:1px solid #e8e4de;border-radius:20px;box-shadow:0 6px 20px #1716150a;transition:background-color .2s,box-shadow .2s}
-main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-shortcut-visual{background:#171615;color:#fff;border-radius:12px;transition:background-color .2s}
-main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-hero-shortcut:hover .pawlira-shortcut-visual{background:#35312d}
+main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-shortcut-visual{background:var(--pawlira-paper,#faf8f3);border-radius:12px}
 main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-shortcut-arrow{background:#242222;color:#fff}
 main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-hero-shortcut:hover{background:#faf8f3;box-shadow:0 8px 24px #17161512}
 @media(max-width:767px){
