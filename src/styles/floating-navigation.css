@@ -67,3 +67,7 @@ body:has(header.caat-floating-header) main > .pawlira-home-hero{border-radius:24
  body:has(header.caat-floating-header) main > .pawlira-home-hero{min-height:clamp(585px,50.4vw,784px)}
  body:has(header.caat-floating-header) main > .pawlira-home-hero > .container{transform:translateX(calc(-1 * clamp(32px,5vw,110px)))}
 }
+
+/* Home spacing only; inner-page paper backdrop disappears on scroll. */
+body:has(header.caat-floating-header) main > .pawlira-home-hero{margin-top:8px}
+header.pawlira-polished-header.caat-floating-header.caat-header-at-top{background:var(--pawlira-paper,#faf8f3)!important}

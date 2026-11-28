@@ -35,6 +35,8 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
  useEffect(()=>{if(!searchOpen)return;searchPanel.current?.querySelector<HTMLInputElement>("input")?.focus();const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setSearchOpen(false);searchTrigger.current?.focus()}};const outside=(e:PointerEvent)=>{if(!searchPanel.current?.contains(e.target as Node)&&!searchTrigger.current?.contains(e.target as Node))setSearchOpen(false)};document.addEventListener("keydown",escape);document.addEventListener("pointerdown",outside);return()=>{document.removeEventListener("keydown",escape);document.removeEventListener("pointerdown",outside)}},[searchOpen]);
  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),megaRegion=useRef<HTMLElement>(null);
  const pathname=usePathname();
+ const [scrolled,setScrolled]=useState(false);
+ useEffect(()=>{const update=()=>setScrolled(window.scrollY>0);update();window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update)},[]);
  const uniqueFavorites=Array.from(new Map((favorites.length?favorites:categories.flatMap(c=>c.products)).map(p=>[p.handle,p])).values()).slice(0,4);
  const activateMega=(key:string)=>{setSearchOpen(false);setMega(key)};
  const close=()=>setOpen(false);
@@ -50,7 +52,7 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
  const previous=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=previous};
  },[open]);
  useEffect(()=>{if(!mega)return;const outside=(e:PointerEvent)=>{if(!megaRegion.current?.contains(e.target as Node))setMega(null)};const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMega(null);megaRegion.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus()}};const resize=()=>{if(window.innerWidth<1200)setMega(null)};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);window.addEventListener("resize",resize);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape);window.removeEventListener("resize",resize)}},[mega]);
- return <header className={`header pawlira-polished-header caat-floating-header z-30 ${config.settings.sticky_header?"sticky top-0":""}`}>
+ return <header className={`header pawlira-polished-header caat-floating-header ${pathname!=="/"&&!scrolled?"caat-header-at-top":""} z-30 ${config.settings.sticky_header?"sticky top-0":""}`}>
  <div className="pawlira-promo-strip"><span>Fri frakt inom Sverige</span><Link href="/products" onClick={closeAll}>Handla nu</Link></div>
  {searchOpen&&<div ref={searchPanel} id="pawlira-header-search-panel" className="pawlira-search-overlay"><Suspense><SearchBar categories={categories} autoFocus onNavigate={()=>setSearchOpen(false)}/></Suspense><button type="button" aria-label="Stäng sökning" className="pawlira-search-close" onClick={closeSearch}><FiX size={21}/></button></div>}
  <div className="container pawlira-header-inner">
