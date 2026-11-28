@@ -2,7 +2,10 @@ import { AddToCart } from "@/components/cart/AddToCart";
 import LoadingProductGallery from "@/components/loadings/skeleton/SkeletonProductGallery";
 import ProductGallery from "@/components/product/ProductGallery";
 import { VariantSelector } from "@/components/product/VariantSelector";
-import { getProduct, getProductRecommendations } from "@/lib/shopify";
+import { getProduct, getProductRecommendations, shopifyFetch } from "@/lib/shopify";
+import PurchaseContent from "@/components/product/PurchaseContent";
+import PurchaseAssurance from "@/components/product/PurchaseAssurance";
+import {selectedProductVariant,productVariantRole} from "@/lib/utils/productSelection";
 import LatestProducts from "@/partials/FeaturedProducts";
 import Link from "next/link";
 import {productFields} from "@/lib/utils/productFields";
@@ -32,18 +35,18 @@ export const generateMetadata = async (props: {
   };
 };
 
-const ProductSingle = async (props: { params: Promise<{ slug: string }> }) => {
+const ProductSingle = async (props: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string,string|string[]|undefined>> }) => {
   const params = await props.params;
   return (
     <Suspense fallback={<LoadingProductGallery />}>
-      <ShowProductSingle params={params} />
+      <ShowProductSingle params={params} searchParams={await props.searchParams} />
     </Suspense>
   );
 };
 
 export default ProductSingle;
 
-const ShowProductSingle = async ({ params }: { params: { slug: string } }) => {
+const ShowProductSingle = async ({ params,searchParams }: { params: { slug: string };searchParams:Record<string,string|string[]|undefined> }) => {
   const product = await loadProduct(params.slug);
 
   if (!product) return notFound();
@@ -55,18 +58,33 @@ const ShowProductSingle = async ({ params }: { params: { slug: string } }) => {
     variants,
   } = product;
 
+  const selection=new URLSearchParams();for(const [key,value] of Object.entries(searchParams||{})){if(typeof value==="string")selection.set(key,value);}
+  const active=selectedProductVariant(variants,selection);
+  const role=productVariantRole(active);
+  const accessoryOnly=role==="bags"||role==="filters";
+  const bags=role==="bags";
+  const baseRole=role.replace(/_stainless$/,"");
+  const variantMessage=accessoryOnly?(bags?"Vald variant: 18 rullar avfallspåsar. Ingen kattlåda ingår.":"Vald variant: åtta utbytesfilter. Ingen vattenfontän ingår."):baseRole==="button"?"Vald variant: knappstyrning, utan appstyrning.":baseRole==="basic"?"Vald variant: Basic med knappstyrning, utan kamera.":baseRole==="video"?"Vald variant: video och kamera.":baseRole==="wifi"?"Vald variant: Wi-Fi-styrning.":role==="plastic_bowl"?"Vald variant: plastskål.":role==="stainless_bowl"?"Vald variant: rostfri skål.":null;
+  const accessoryCopy=accessoryOnly?JSON.stringify({heading:bags?"Reservpåsar till ÉLUNA":"Reservfilter till AQUORA",description:variantMessage,benefits:bags?["18 rullar avfallspåsar","Avsedda för ÉLUNA","Ingen kattlåda ingår"]:["Åtta utbytesfilter","Avsedda för AQUORA","Ingen fontän ingår"],overview:bags?"Ett separat paket med avfallspåsar för den som redan har ÉLUNA.":"Ett separat filterpaket för den som redan har AQUORA."}):undefined;
   const description=customerText(product.description);
   const descriptionHtml=customerHtml(product.descriptionHtml);
   const [recommended,accessories,navigation]=await Promise.all([getProductRecommendations(id).catch(()=>[]),compatibleAccessories([product.handle],product.priceRange.minVariantPrice.currencyCode),getStoreNavigation()]);
   const guideCategory=navigation.find(c=>c.products.some(p=>p.handle===product.handle));
   const guideHref=guideCategory?"/kopguide?c="+encodeURIComponent(guideCategory.handle):"/kopguide";
-  const categoryText=[guideCategory?.title,guideCategory?.handle,...(product.collections?.nodes||[]).map((c:{title?:string})=>c.title),product.title].filter(Boolean).join(" ").toLocaleLowerCase("sv-SE");
-  const family:ProductFamily=/kattlå|kattla|litter|toalett/.test(categoryText)?"litter":/foder|feed|matningsautomat/.test(categoryText)?"feeder":/vatten|fontän|fountain/.test(categoryText)?"water":"other";
+  const familyFrom=(text:string):ProductFamily=>/kattlå|kattla|litter|toalett/i.test(text)?"litter":/foder|feed|matningsautomat/i.test(text)?"feeder":/vatten|fontän|fountain/i.test(text)?"water":"other";
+  const family:ProductFamily=[product.productType||"",product.title,guideCategory?.title||""].map(familyFrom).find(f=>f!=="other")||"other";
+  const guideHandle=family==="litter"?"kattlador":family==="feeder"?"foderautomater":family==="water"?"vattenfontaner":null;
+  const guide=guideHandle?await shopifyFetch<{data:{metaobject:{fields:{key:string;value:string}[]}|null};variables:{handle:string}}>({query:`query CategoryGuide($handle:String!){metaobject(handle:{type:"pawlira_category_guide",handle:$handle}){fields{key value}}}`,variables:{handle:guideHandle}}).then(r=>r.body.data.metaobject).catch(()=>null):null;
+  const guideLabel=family==="litter"?"Passar den min katt?":family==="feeder"?"Utfodringsguide":family==="water"?"Dricksguide":"Produktguide";
+  const fallbackGuide=[{key:"title",value:guideLabel},{key:"intro",value:"Utgå från kattens behov och den aktuella modellens egenskaper."},{key:"sections",value:JSON.stringify(family==="litter"?[{heading:"Introduktion",text:"Låt katten vänja sig gradvis och behåll den tidigare kattlådan under övergången."},{heading:"Passform och säkerhet",text:"Ta hänsyn till öppning, insteg och modellens dokumenterade vikt- och åldersgränser."}]:family==="feeder"?[{heading:"Måltidsrutiner",text:"Anpassa portioner och fodertyp efter kattens behov. Testa matningen under uppsikt."}]:[{heading:"Daglig användning",text:"Följ modellens anvisningar för placering, användning och skötsel."}])}];
+  const guideFields=guide?.fields?.some(f=>f.key==="title"&&f.value)?guide.fields:fallbackGuide;
+  const categoryGuideImages:Partial<Record<ProductFamily,string>>={litter:"https://cdn.shopify.com/s/files/1/1096/5998/0106/files/Af733e232a6c846179f754e6f3c8a067cN.webp?v=1794158027",feeder:"https://cdn.shopify.com/s/files/1/1096/5998/0106/files/S4b19936a5e38430f831cb6109f0f6d83G.webp?v=1794668796",water:"https://cdn.shopify.com/s/files/1/1096/5998/0106/files/Sbbd37115d0f24638a015f3a82b35cc8dE.webp?v=1794668849"};
+  const read=(key:string)=>product.metafields?.find(f=>f?.namespace==="custom"&&f.key===key)?.value;
   const relatedProducts=Array.from(new Map(recommended.filter(p=>p.id!==id&&p.availableForSale).map(p=>[p.id,p])).values()).slice(0,3);
   const fields=productFields(product);
   const galleryImages=Array.from(new Map([...(product.featuredImage?.url?[product.featuredImage]:[]),...images].filter(i=>i.url).map(i=>[i.url.split("?")[0],i])).values());
 
-  const defaultVariantId = variants.length > 0 ? variants[0].id : undefined;
+  const defaultVariantId = active?.id || variants[0]?.id;
   const url=new URL("/products/"+encodeURIComponent(product.handle),config.site.base_url).toString();
   const offers=customerVariants(variants).filter(v=>Number.isFinite(Number(v.price.amount))&&Number(v.price.amount)>=0).map(v=>{
     const target=new URL(url);customerOptions(v.selectedOptions).forEach(o=>{if(o.value!=="Default Title")target.searchParams.set(o.name.toLowerCase(),o.value);});
@@ -90,16 +108,19 @@ const ShowProductSingle = async ({ params }: { params: { slug: string } }) => {
 
             {/* left side contents  */}
             <div className="min-w-0 lg:col-span-5"><div className="pawlira-purchase-panel lg:sticky lg:top-28">
-              <h1 className="pawlira-h1 mb-5">{title}</h1>
+              <h1 className="pawlira-h1 mb-5" style={{fontSize:"clamp(2rem, 3.1vw, 2.85rem)",lineHeight:1.13,letterSpacing:"-0.035em"}}>{title}</h1>
 
-              <div className="my-6"><Suspense><VariantSelector options={options} variants={variants} images={images} /></Suspense></div>
+              <div className="my-6"><Suspense><VariantSelector options={options} variants={variants} images={images} mode="price" /></Suspense></div>
 
-              <div className="flex gap-4 mt-6 mb-6 min-w-0">
+              <PurchaseContent raw={accessoryCopy||read("cta_content")} fallback={read("short_description")||description} guideFields={guideFields} guideLabel={family==="litter"?"Kattguide":guideLabel} guideImage={categoryGuideImages[family]} guideImageAlt={family==="litter"?"Katter vid en självrengörande kattlåda":family==="feeder"?"Katter vid en foderautomat":family==="water"?"Katt vid en vattenfontän":""}/>
+              <div className="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 mt-6">
+              <Suspense><VariantSelector options={options} variants={variants} images={images} mode="options" /></Suspense>
+              <div className="flex gap-4 mt-4 mb-4 min-w-0">
                 <Suspense>
                   <AddToCart
                     variants={product?.variants}
                     availableForSale={product?.availableForSale}
-                    stylesClass={"btn btn-primary pawlira-purchase-cta w-full rounded-full py-4"}
+                    stylesClass={"btn btn-primary pawlira-purchase-cta w-full rounded-full py-5 text-base font-semibold"}
                     handle={null}
                     defaultVariantId={defaultVariantId}
                     productInfo={{title,handle:product.handle,image:product.featuredImage?.url}}
@@ -108,14 +129,15 @@ const ShowProductSingle = async ({ params }: { params: { slug: string } }) => {
                 </Suspense>
               </div>
 
-              {descriptionHtml&&<div className="content pawlira-product-description text-sm leading-relaxed text-text-light mb-6" dangerouslySetInnerHTML={{__html:descriptionHtml}}/>}
+              <PurchaseAssurance/>
+              </div>
               <div className="pawlira-purchase-facts">{[{Icon:FiPackage,title:"Leverans",href:"/shipping-policy"},{Icon:FiRefreshCcw,title:"Retur",href:"/refund-policy"},{Icon:FiHelpCircle,title:"Kundservice",href:"/contact"}].map(({Icon,title,href})=><Link href={href} key={href}><Icon size={20} strokeWidth={1.5}/><span>{title}</span><LuChevronRight size={18} strokeWidth={1.5}/></Link>)}</div></div>
             </div>
           </div>
         </div>
       </section>
 
-      <ProductStory product={{...product,description,descriptionHtml}} descriptionHtml={descriptionHtml} fields={fields} family={family} hasRelated={relatedProducts.length>0}/>
+      {accessoryOnly?<section className="container pawlira-pdp-details-area py-12"><h2 className="text-2xl font-semibold mb-4">Detta ingår</h2><p>{variantMessage}</p><p className="mt-2">Tillbehöret är avsett för {bags?"ÉLUNA":"AQUORA"}.</p></section>:<ProductStory product={{...product,description,descriptionHtml}} descriptionHtml={descriptionHtml} fields={fields} family={family} hasRelated={relatedProducts.length>0}/>}
       <section className="container pawlira-home-section pawlira-pdp-guide-section"><div className="pawlira-pdp-guide-card"><div className="pawlira-pdp-guide-icon"><LuBookOpen size={30} strokeWidth={1.5} aria-hidden="true"/></div><div className="pawlira-pdp-guide-copy"><h2>Hitta rätt produkt för din katt</h2><p>Vår köpguide hjälper dig att jämföra egenskaper, mått och funktioner utifrån din katts behov.</p></div><Link href={guideHref} className="btn btn-primary">Öppna köpguiden <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div></section>
       {/* Recommended Products section  */}
       {relatedProducts?.length > 0 && <section id="relaterade" className="container pawlira-home-section scroll-mt-48">

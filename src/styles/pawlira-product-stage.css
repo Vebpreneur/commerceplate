@@ -107,7 +107,7 @@ body main .pawlira-pdp-detail-content .pawlira-pdp-spec-intro h2{font-family:var
 /* Category banner: feeder art uses the same full-bleed rounded frame as litter. */
 .pawlira-pdp-category-hero-feeder{background-image:url('/images/Pawlira-foderautomater-kategori-banner-produktsida.png');background-position:center;background-size:cover;background-repeat:no-repeat}
 .pawlira-pdp-category-hero-feeder:before{display:none}
-
+.pawlira-pdp-category-hero-feeder .pawlira-pdp-category-hero-content{visibility:hidden}
 .pawlira-pdp-editorial-checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
 .pawlira-pdp-editorial-checks li{display:grid;grid-template-columns:21px minmax(0,1fr);gap:14px;align-items:start;font-size:var(--pawlira-copy,16px);line-height:1.55;color:var(--pawlira-ink,#0a0a0a)}
 .pawlira-pdp-editorial-checks li>span:first-child{width:19px;height:19px;display:grid;place-items:center;border-radius:4px;background:var(--pawlira-ink,#0a0a0a);color:white;font-size:13px;font-weight:700;line-height:1;margin-top:3px}
@@ -120,16 +120,5 @@ body main .pawlira-pdp-detail-content .pawlira-pdp-spec-intro h2{font-family:var
 /* Dedicated product-category artwork, matching the feeder banner. */
 .pawlira-pdp-category-hero-water{background-image:url('/images/Pawlira-vattenfont%C3%A4ner-produktsida-kategori-banner.png');background-position:center;background-size:cover;background-repeat:no-repeat}
 .pawlira-pdp-category-hero.pawlira-pdp-category-hero-water:before{display:none}
-
+.pawlira-pdp-category-hero-litter .pawlira-pdp-category-hero-content,.pawlira-pdp-category-hero-water .pawlira-pdp-category-hero-content{visibility:hidden}
 .pawlira-pdp-category-hero-water .pawlira-pdp-category-product{display:none}
-
-/* Category banner copy: balanced product-left, text-right composition. */
-.pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water){align-items:center;text-align:left}
-.pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water) .pawlira-pdp-category-hero-content{visibility:visible;width:45%;margin:0 0 0 55%;padding:clamp(24px,3vw,48px) clamp(24px,4vw,64px) clamp(24px,3vw,48px) 0;text-align:left;text-shadow:none}
-.pawlira-pdp-category-eyebrow{display:block;color:#fff;font-size:clamp(12px,1vw,15px);font-weight:500;letter-spacing:.16em;margin:0 0 16px}
-body main .pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water) h2{max-width:none;margin:0;text-align:left;font-size:clamp(44px,5.2vw,84px)!important;font-weight:400!important;line-height:1.04!important;letter-spacing:-.045em!important}
-@media(max-width:767px){
- .pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water){align-items:flex-end}
- .pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water) .pawlira-pdp-category-hero-content{width:100%;margin:0;padding:24px 24px 40px;background:linear-gradient(transparent,rgba(0,0,0,.52))}
- body main .pawlira-pdp-category-hero:is(.pawlira-pdp-category-hero-litter,.pawlira-pdp-category-hero-feeder,.pawlira-pdp-category-hero-water) h2{font-size:clamp(36px,8vw,52px)!important}
-}
