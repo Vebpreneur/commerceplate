@@ -24,8 +24,9 @@ function GalleryView({images,title}:{images:ImageItem[];title:string}){
  if(!current)return <div className="pawlira-gallery-missing"><FiImage size={38} strokeWidth={1.5}/><p>Produktbild saknas</p></div>;
  return <div className="pawlira-product-gallery pawlira-portrait-gallery" onKeyDown={keys}>
  <style>{`
+.pawlira-gallery-frame:has(.pawlira-portrait-gallery){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;}
 .pawlira-portrait-gallery{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px;padding:0!important;background:transparent!important;border:0!important;position:relative;}
-.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:24px;overflow:hidden!important;background:#fff;}
+.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:24px!important;overflow:hidden!important;background:#fff;}
 .pawlira-portrait-gallery .pawlira-gallery-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;}
 .pawlira-portrait-gallery .pawlira-gallery-thumbs{display:flex!important;position:relative!important;inset:auto!important;gap:12px;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;width:100%!important;padding:3px!important;min-width:0;}
 .pawlira-portrait-gallery .pawlira-gallery-thumbs>button{position:relative!important;flex:0 0 72px!important;aspect-ratio:4/5!important;width:72px!important;height:auto!important;min-height:0!important;border-radius:16px;overflow:hidden;background:white;opacity:.65;transition:opacity .2s ease,border-color .2s ease;}
@@ -35,7 +36,9 @@ function GalleryView({images,title}:{images:ImageItem[];title:string}){
 .pawlira-portrait-gallery:has(.pawlira-gallery-thumbs){grid-template-columns:80px minmax(0,1fr);align-items:start;gap:16px;}
 .pawlira-portrait-gallery .pawlira-gallery-stage{grid-column:2;grid-row:1;align-self:start;}
 .pawlira-portrait-gallery:not(:has(.pawlira-gallery-thumbs)) .pawlira-gallery-stage{grid-column:1;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs{grid-column:1;grid-row:1;align-self:stretch;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:0!important;height:0!important;min-height:100%!important;scrollbar-width:thin;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs{grid-column:1;grid-row:1;align-self:stretch;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;min-height:0!important;height:0!important;min-height:100%!important;scrollbar-width:none;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs::-webkit-scrollbar{display:none;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs{background:transparent!important;border:0!important;box-shadow:none!important;}
 .pawlira-portrait-gallery .pawlira-gallery-thumbs>button{flex:0 0 auto!important;width:100%!important;aspect-ratio:4/5!important;}
 }
 @media(prefers-reduced-motion:reduce){.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{transition:none}}
