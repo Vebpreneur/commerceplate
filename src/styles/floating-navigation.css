@@ -178,3 +178,30 @@ body .pawlira-restored-home .pawlira-clean-product-info{background:var(--pawlira
  header.caat-floating-header .pawlira-menu-bottom{flex:0 0 auto;background:#fff;border-color:#e8e4de;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
  header.caat-floating-header .pawlira-menu-bottom a{min-height:44px;font-size:14px}
 }
+
+/* Mobile composition: product-led hero and lighter editorial navigation. */
+@media(max-width:767px){
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-inner{height:48px;min-height:48px;padding-inline:14px 8px;gap:6px;box-shadow:0 3px 12px #00000014}
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-logo img{width:clamp(82px,24vw,100px)!important;max-height:30px}
+ .caat-integrated-hero{padding:10px 20px 58px}
+ .caat-integrated-hero-inner{display:flex;flex-direction:column;align-items:center;gap:0}
+ .caat-integrated-hero-art{order:-1;width:100%;margin:-8px 0 -12px;max-width:460px}
+ .caat-integrated-hero-art img{width:112%;max-width:none;transform:translateX(-11%)}
+ .caat-integrated-hero-copy{width:100%;text-align:center;padding:0}
+ .caat-integrated-hero-copy h1{font-size:clamp(28px,7.4vw,36px)!important;margin:0 0 12px}
+ .caat-integrated-hero-copy p{margin:0 auto 18px;max-width:32ch}
+ header.caat-floating-header .pawlira-menu-head{padding:10px 20px;border:0}
+ header.caat-floating-header .pawlira-menu-head .pawlira-logo img{width:96px!important}
+ header.caat-floating-header .pawlira-menu-close{background:transparent;border-color:transparent}
+ header.caat-floating-header .pawlira-menu-content{padding:8px 20px 20px}
+ header.caat-floating-header .pawlira-drawer-title{font-size:22px!important;margin-bottom:12px}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-all{background:#171615!important;border-color:#171615!important;color:#fff!important;border-radius:999px;margin-bottom:16px}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-all :is(span,svg){color:#fff!important}
+ header.caat-floating-header .pawlira-drawer-categories{gap:0}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-category{border:0;border-bottom:1px solid #e8e4de;border-radius:0;background:transparent}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-category summary{padding:9px 0;min-height:58px;gap:12px}
+ header.caat-floating-header .pawlira-menu-category-thumb{width:46px;height:46px;border-radius:10px}
+ header.caat-floating-header .pawlira-mobile-deals{background:transparent;border:0;border-bottom:1px solid #e8e4de;border-radius:0;margin:0;padding:12px 0}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-support{margin-top:20px}
+ header.caat-floating-header .pawlira-menu-bottom{background:var(--pawlira-paper,#faf8f3)}
+}
