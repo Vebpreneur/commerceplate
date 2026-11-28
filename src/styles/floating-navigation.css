@@ -73,7 +73,7 @@ body:has(header.caat-floating-header) main > .pawlira-home-hero{margin-top:8px}
 header.pawlira-polished-header.caat-floating-header.caat-header-at-top{background:var(--pawlira-paper,#faf8f3)!important}
 
 /* Integrated light homepage hero experiment. Original hero styles remain available. */
-.caat-integrated-hero{background:var(--pawlira-paper,#faf8f3);color:#171615;overflow:hidden;padding:32px 24px 64px}
+.caat-integrated-hero{background:radial-gradient(ellipse at 70% 66%,#e6d9c638 0%,transparent 55%),linear-gradient(180deg,var(--pawlira-paper,#faf8f3) 0%,var(--pawlira-paper,#faf8f3) 22%,#f3eee6 68%,#e8dfd2 100%);color:#171615;overflow:hidden;padding:32px 24px 64px}
 .caat-integrated-hero-inner{max-width:1440px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;min-height:clamp(480px,39vw,680px)}
 .caat-integrated-hero-copy{position:relative;z-index:1;padding-left:clamp(0px,3vw,48px)}
 .caat-integrated-hero-copy h1{font-size:clamp(38px,3.8vw,64px)!important;font-weight:400!important;line-height:1.06!important;letter-spacing:-.045em!important;color:#171615!important;margin:0 0 24px}
