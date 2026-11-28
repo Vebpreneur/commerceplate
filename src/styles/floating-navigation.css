@@ -139,3 +139,42 @@ body .pawlira-restored-home .pawlira-clean-product-info{background:var(--pawlira
  .pawlira-restored-home .pawlira-clean-category .pawlira-home-category-caption{min-height:64px}
 }
 @media(prefers-reduced-motion:reduce){.pawlira-restored-home .pawlira-clean-category,.pawlira-restored-home .pawlira-clean-category img,.pawlira-restored-home .pawlira-category-arrow,.pawlira-restored-home .pawlira-clean-product{transition:none!important}}
+
+/* Mobile-only refinement: retain desktop navigation and hero exactly. */
+@media(max-width:767px){
+ header.pawlira-polished-header.caat-floating-header{padding-block:0}
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-inner{height:52px;min-height:52px;margin:10px auto;padding:0 9px 0 15px;gap:8px}
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-logo img{width:clamp(94px,27vw,112px)!important;height:auto!important;max-height:34px;object-fit:contain}
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions{gap:2px}
+ .caat-integrated-hero{padding:24px 20px 46px}
+ .caat-integrated-hero-inner{gap:0;min-height:0}
+ .caat-integrated-hero-copy h1{font-size:clamp(30px,7.8vw,40px)!important;line-height:1.09!important;margin-bottom:16px}
+ .caat-integrated-hero-copy p{font-size:15px;line-height:1.5;margin-bottom:20px}
+ .caat-integrated-hero-cta{padding:11px 20px;font-size:14px;min-height:44px}
+ .caat-integrated-hero-art{margin:-12px 0 0 -18%}
+ .caat-integrated-hero-art img{width:100%;height:auto}
+ header.caat-floating-header .pawlira-menu-dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;background:var(--pawlira-paper,#faf8f3);overscroll-behavior:contain}
+ header.caat-floating-header .pawlira-menu-shell{background:var(--pawlira-paper,#faf8f3);min-height:0}
+ header.caat-floating-header .pawlira-menu-head{flex:0 0 auto;padding:12px 20px;border-bottom:1px solid #e8e4de}
+ header.caat-floating-header .pawlira-menu-head .pawlira-logo img{width:112px!important;height:auto!important}
+ header.caat-floating-header .pawlira-menu-close{width:44px;height:44px;background:#fff;border:1px solid #e2ddd5;color:#171615}
+ header.caat-floating-header .pawlira-menu-close:focus:not(:focus-visible){outline:none}
+ header.caat-floating-header .pawlira-menu-content{padding:20px;overscroll-behavior:contain}
+ header.caat-floating-header .pawlira-drawer-title{font-size:26px!important;margin-bottom:14px;line-height:1.15}
+ header.caat-floating-header .pawlira-menu-search{background:#fff;border:1px solid #e2ddd5;border-radius:999px;min-height:44px;padding:10px 14px;margin-bottom:12px}
+ header.caat-floating-header .pawlira-menu-search input{font-size:16px}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-all{border-radius:14px;min-height:48px;margin-bottom:14px;font-size:15px}
+ header.caat-floating-header .pawlira-drawer-categories{gap:8px}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-category{border:1px solid #e8e4de;border-radius:14px;background:#fff}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-category summary{min-height:60px;padding:10px 12px;font-size:14px;font-weight:500;gap:12px}
+ header.caat-floating-header .pawlira-menu-category-thumb{width:50px;height:44px;border-radius:8px;background:#f3eee7}
+ header.caat-floating-header .pawlira-menu-category-thumb img{object-fit:cover}
+ header.caat-floating-header .pawlira-menu-models{padding:6px 12px 10px}
+ header.caat-floating-header .pawlira-menu-model{min-height:54px}
+ header.caat-floating-header .pawlira-mobile-deals{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:8px;padding:10px 14px;border:1px solid #e8e4de;border-radius:14px;background:#fff;color:#171615;font-size:15px;text-decoration:none}
+ header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-support{margin-top:24px}
+ header.caat-floating-header .pawlira-menu-support .pawlira-menu-label{margin-bottom:8px;color:#625b53!important}
+ header.caat-floating-header .pawlira-menu-support a{min-height:44px;padding:10px 2px;font-size:14px;text-decoration:none;border-color:#e8e4de}
+ header.caat-floating-header .pawlira-menu-bottom{flex:0 0 auto;background:#fff;border-color:#e8e4de;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+ header.caat-floating-header .pawlira-menu-bottom a{min-height:44px;font-size:14px}
+}
