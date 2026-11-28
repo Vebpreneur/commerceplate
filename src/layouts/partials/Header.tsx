@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {usePathname} from "next/navigation";
 import {Suspense,useEffect,useRef,useState} from "react";
-import {LuMenu as FiMenu,LuX as FiX,LuChevronDown as FiChevronDown,LuArrowUpRight as FiArrowUpRight,LuArrowUpRight as FiArrowRight,LuBox as FiBox,LuCircleHelp as FiHelpCircle,LuSearch as FiSearch,LuLayoutGrid as FiGrid,LuHeartHandshake,LuHeadset,LuPawPrint} from "react-icons/lu";
+import {LuArrowLeft,LuChevronRight,LuMenu as FiMenu,LuX as FiX,LuChevronDown as FiChevronDown,LuArrowUpRight as FiArrowUpRight,LuArrowUpRight as FiArrowRight,LuBox as FiBox,LuCircleHelp as FiHelpCircle,LuSearch as FiSearch,LuLayoutGrid as FiGrid,LuHeartHandshake,LuHeadset,LuPawPrint} from "react-icons/lu";
 
 import {modelName} from "@/lib/utils/modelName";
 const categoryHref=(handle:string)=>"/products?c="+encodeURIComponent(handle);
@@ -29,6 +29,11 @@ function MenuModel({product,onClick,selected=false,card=false}:{product:Navigati
 export default function Header({children,categories=[],favorites=[]}:{children:any;categories?:NavigationCategory[];favorites?:NavigationProduct[]}){
  const [open,setOpen]=useState(false),[mega,setMega]=useState<string|null>(null);
  const [query,setQuery]=useState("");
+ const [mobileCategory,setMobileCategory]=useState<string|null>(null);
+ const mobileBody=useRef<HTMLDivElement>(null);
+ const mobileBack=useRef<HTMLButtonElement>(null);
+ const mobileSelected=categories.find(c=>c.handle===mobileCategory);
+ useEffect(()=>{mobileBody.current?.scrollTo({top:0});if(mobileCategory)mobileBack.current?.focus({preventScroll:true})},[mobileCategory]);
  const [searchOpen,setSearchOpen]=useState(false);
  const searchTrigger=useRef<HTMLButtonElement>(null),searchPanel=useRef<HTMLDivElement>(null);
  const closeSearch=()=>{setSearchOpen(false);searchTrigger.current?.focus()};
@@ -46,7 +51,7 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
  useEffect(()=>{const id=window.setTimeout(closeAll,0);return()=>window.clearTimeout(id)},[pathname]);
  useEffect(()=>{
  const el=dialog.current;if(!el)return;
- if(open&&!el.open){el.showModal();el.querySelector(".pawlira-menu-content")?.scrollTo({top:0});}
+ if(open&&!el.open){el.showModal();el.querySelector(".pawlira-menu-content")?.scrollTo({top:0});mobileBody.current?.scrollTo({top:0});}
  if(!open&&el.open)el.close();
  if(!open)return;
  const previous=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=previous};
@@ -67,9 +72,24 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
    </div>}
   </nav>
   <Link href="/products" className="pawlira-whisker-shop" onClick={closeAll}>Handla</Link>
-  <div className="pawlira-header-actions">{config.settings.search&&<button ref={searchTrigger} type="button" className="pawlira-search-trigger" aria-label="Sök" aria-expanded={searchOpen} onClick={()=>{setMega(null);setSearchOpen(v=>!v)}}><FiSearch size={21} strokeWidth={2}/></button>}{config.settings.account&&<NavUser/>}<Suspense fallback={children[0]}>{children[1]}</Suspense><button ref={trigger} type="button" aria-label="Öppna meny" aria-haspopup="dialog" aria-expanded={open} className="pawlira-menu-toggle" onClick={()=>{setMega(null);setSearchOpen(false);setQuery("");setOpen(true)}}><FiMenu size={23} strokeWidth={1.5}/><span className="hidden xl:inline">Meny</span></button></div>
+  <div className="pawlira-header-actions">{config.settings.search&&<button ref={searchTrigger} type="button" className="pawlira-search-trigger" aria-label="Sök" aria-expanded={searchOpen} onClick={()=>{setMega(null);setSearchOpen(v=>!v)}}><FiSearch size={21} strokeWidth={2}/></button>}{config.settings.account&&<NavUser/>}<Suspense fallback={children[0]}>{children[1]}</Suspense><button ref={trigger} type="button" aria-label="Öppna meny" aria-haspopup="dialog" aria-expanded={open} className="pawlira-menu-toggle" onClick={()=>{setMega(null);setSearchOpen(false);setQuery("");setMobileCategory(null);setOpen(true)}}><FiMenu size={23} strokeWidth={1.5}/><span className="hidden xl:inline">Meny</span></button></div>
  </div>
  <dialog ref={dialog} aria-label="Meny" className="pawlira-menu-dialog" onClose={()=>{close();trigger.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget)close()}}>
+ <div className="pawlira-mobile-app-menu">
+  <div className="pawlira-app-menu-top">
+   {mobileSelected?<><button ref={mobileBack} type="button" className="pawlira-app-menu-icon" aria-label="Tillbaka till kategorier" onClick={()=>setMobileCategory(null)}><LuArrowLeft size={22}/></button><span className="pawlira-app-menu-category-name">{mobileSelected.title}</span></>:<div className="pawlira-app-menu-search"><FiSearch size={20} strokeWidth={1.6}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Sök produkter" aria-label="Sök produkter i menyn"/>{query&&<button type="button" aria-label="Rensa sökning" onClick={()=>setQuery("")}><FiX size={18}/></button>}</div>}
+   <button type="button" className="pawlira-app-menu-icon pawlira-app-menu-dismiss" aria-label="Stäng meny" onClick={close}><FiX size={24} strokeWidth={1.5}/></button>
+  </div>
+  <div ref={mobileBody} className="pawlira-app-menu-body">
+   {mobileSelected?<div key={mobileSelected.handle} className="pawlira-app-menu-view"><Link className="pawlira-app-menu-all" href={categoryHref(mobileSelected.handle)} onClick={closeAll}>Visa hela kategorin<FiArrowUpRight size={18}/></Link><div className="pawlira-app-menu-products">{mobileSelected.products.filter(p=>!needle||p.title.toLocaleLowerCase("sv-SE").includes(needle)||mobileSelected.title.toLocaleLowerCase("sv-SE").includes(needle)).map(p=><Link className="pawlira-app-menu-product" href={productHref(p.handle)} key={p.handle} onClick={closeAll}><span className="pawlira-app-menu-product-photo"><MenuImage image={p.featuredImage} size={180}/></span><span>{modelName(p.title)}</span></Link>)}</div></div>:<div key="root" className="pawlira-app-menu-view">
+    {needle?<><div className="pawlira-app-menu-products">{Array.from(new Map(matching.flatMap(c=>c.products).map(p=>[p.handle,p])).values()).map(p=><Link className="pawlira-app-menu-product" href={productHref(p.handle)} key={p.handle} onClick={closeAll}><span className="pawlira-app-menu-product-photo"><MenuImage image={p.featuredImage} size={180}/></span><span>{modelName(p.title)}</span></Link>)}</div>{!matching.length&&<p className="pawlira-menu-empty">Inga matchande produkter.</p>}<Link className="pawlira-app-menu-all" href={"/products?q="+encodeURIComponent(query.trim())} onClick={closeAll}>Sök i hela sortimentet<FiArrowUpRight size={18}/></Link></>:<>
+    <div className="pawlira-app-menu-categories">{[...categories].sort((a,b)=>{const rank=(t:string)=>/kattlå|kattla|litter/i.test(t)?0:/foder|feed/i.test(t)?1:/vatten|fontän/i.test(t)?2:3;return rank(a.title)-rank(b.title)}).map(c=><button type="button" className="pawlira-app-menu-category" key={c.handle} onClick={()=>setMobileCategory(c.handle)}><span className="pawlira-app-menu-category-photo"><MenuImage image={c.image?.url?c.image:c.products[0]?.featuredImage} size={160}/></span><span>{c.title}</span><LuChevronRight size={20} strokeWidth={1.5}/></button>)}</div>
+    <Link className="pawlira-app-menu-all" href="/products" onClick={closeAll}>Alla produkter<FiArrowUpRight size={18}/></Link>
+    <div className="pawlira-app-menu-links">{[{title:"Kampanjer",href:"/kampanjer"},{title:"Jämför modeller",href:"/compare"},{title:"Om Pawlira",href:"/about"}].map(item=><Link key={item.href} href={item.href} onClick={closeAll}>{item.title}<FiArrowUpRight size={18} strokeWidth={1.5}/></Link>)}</div></>}
+   </div>}
+  </div>
+  <div className="pawlira-app-menu-footer"><Link href="/contact" onClick={closeAll}><FiHelpCircle size={20} strokeWidth={1.5}/> Kundservice<FiArrowUpRight size={17}/></Link></div>
+ </div>
  <div className="pawlira-menu-shell" onClick={e=>e.stopPropagation()}>
   <div className="pawlira-menu-head"><Logo variant="black" width={180} onClick={closeAll}/><button type="button" onClick={close} aria-label="Stäng meny" autoFocus className="pawlira-menu-close"><FiX size={22} strokeWidth={1.5}/></button></div>
   <div className="pawlira-menu-content"><h2 className="pawlira-drawer-title">Meny</h2><div className="pawlira-menu-search"><FiSearch size={19} strokeWidth={1.5}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Sök kategori eller modell" aria-label="Sök i menyn"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Rensa menysökning"><FiX size={18} strokeWidth={1.5}/></button>}</div>
