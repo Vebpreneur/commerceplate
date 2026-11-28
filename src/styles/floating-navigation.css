@@ -54,3 +54,22 @@ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .p
 }
 @keyframes caat-light-mega-enter{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){header.caat-floating-header .pawlira-whisker-panel{animation:none}}
+
+/* Home only: overlap the hero with the sticky floating navigation.
+   The 80px overlap matches the 56px pill and its two 12px margins.
+   Retain the promo strip in normal flow and reserve space for hero copy. */
+body:has(header.caat-floating-header) main > .pawlira-home-hero{
+ margin-top:-80px;
+ margin-inline:12px;
+ border-radius:24px;
+ overflow:hidden;
+ min-height:calc(clamp(520px,45vw,700px) + 80px);
+ padding-top:80px;
+}
+@media(max-width:767px){
+ body:has(header.caat-floating-header) main > .pawlira-home-hero{
+  margin-inline:8px;
+  border-radius:20px;
+  min-height:calc(clamp(460px,125vw,560px) + 80px);
+ }
+}
