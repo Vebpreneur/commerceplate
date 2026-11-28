@@ -46,7 +46,7 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
  useEffect(()=>{const id=window.setTimeout(closeAll,0);return()=>window.clearTimeout(id)},[pathname]);
  useEffect(()=>{
  const el=dialog.current;if(!el)return;
- if(open&&!el.open)el.showModal();
+ if(open&&!el.open){el.showModal();el.querySelector(".pawlira-menu-content")?.scrollTo({top:0});}
  if(!open&&el.open)el.close();
  if(!open)return;
  const previous=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=previous};
@@ -76,7 +76,7 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
   <Link href="/products" onClick={closeAll} className="pawlira-menu-all"><FiGrid size={20} strokeWidth={1.5}/><span>Alla produkter</span><FiArrowUpRight size={20} strokeWidth={1.5}/></Link>
   <div className="pawlira-drawer-categories">{matching.map(c=><details key={c.handle+"-"+(needle?"search":"browse")} className="pawlira-menu-category" open={needle?true:undefined}><summary><span className="pawlira-menu-category-thumb"><MenuImage image={c.image?.url?c.image:c.products[0]?.featuredImage}/></span><span className="pawlira-menu-category-title">{c.title}</span><FiChevronDown size={19} strokeWidth={1.5}/></summary><div className="pawlira-menu-models">{c.products.map(p=><MenuModel key={p.handle} product={p} onClick={closeAll} selected={pathname===productHref(p.handle)}/>)}<Link href={categoryHref(c.handle)} onClick={closeAll} className="pawlira-menu-category-more">Visa hela kategorin<FiArrowRight size={17} strokeWidth={1.5}/></Link></div></details>)}</div>
   {needle&&!matching.length&&<p className="pawlira-menu-empty">Inga matchande modeller. Prova ett annat ord eller <Link href={"/products?q="+encodeURIComponent(query.trim())} onClick={closeAll}>sök i hela sortimentet</Link>.</p>}
-  <Link href="/kampanjer" onClick={closeAll} className="pawlira-mobile-deals">Kampanjer<FiArrowUpRight size={17} strokeWidth={1.5}/></Link><div className="pawlira-menu-support"><p className="pawlira-menu-label">Information</p>{support.map(item=><Link key={item.href} href={item.href} onClick={closeAll}>{item.title}<FiArrowUpRight size={17} strokeWidth={1.5}/></Link>)}</div>
+  <Link href="/kampanjer" onClick={closeAll} className="pawlira-mobile-deals">Kampanjer<FiArrowUpRight size={17} strokeWidth={1.5}/></Link><div className="pawlira-menu-support"><p className="pawlira-menu-label">Information</p>{support.map(item=><Link key={item.href} href={item.href} className={["/about","/kopguide","/compare"].includes(item.href)?"":"pawlira-menu-secondary-link"} onClick={closeAll}>{item.title}<FiArrowUpRight size={17} strokeWidth={1.5}/></Link>)}</div>
   </div><div className="pawlira-menu-bottom"><Link href="/contact" onClick={closeAll}><FiHelpCircle size={20} strokeWidth={1.5}/> Behöver du hjälp?<FiArrowRight strokeWidth={1.5}/></Link></div>
  </div></dialog>
  </header>;

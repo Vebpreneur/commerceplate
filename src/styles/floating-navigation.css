@@ -205,3 +205,18 @@ body .pawlira-restored-home .pawlira-clean-product-info{background:var(--pawlira
  header.caat-floating-header .pawlira-menu-dialog .pawlira-menu-support{margin-top:20px}
  header.caat-floating-header .pawlira-menu-bottom{background:var(--pawlira-paper,#faf8f3)}
 }
+
+/* Mobile navigation prioritizes shopping; secondary pages remain in footer and help. */
+@media(max-width:767px){
+ header.pawlira-polished-header.caat-floating-header .pawlira-header-logo img{width:clamp(76px,22vw,92px)!important;max-height:28px}
+ .caat-integrated-hero .caat-integrated-hero-cta{display:none}
+ .caat-integrated-hero-copy p{margin-bottom:0}
+ .caat-integrated-hero{padding-bottom:68px}
+ header.caat-floating-header .pawlira-menu-head .pawlira-logo{display:none}
+ header.caat-floating-header .pawlira-menu-head{justify-content:flex-end;padding:8px 20px 0}
+ header.caat-floating-header .pawlira-drawer-title{display:none}
+ header.caat-floating-header .pawlira-menu-content{padding-top:8px}
+ header.caat-floating-header .pawlira-menu-support .pawlira-menu-secondary-link{display:none}
+ header.caat-floating-header .pawlira-menu-support a:last-of-type{border-bottom:0}
+ header.caat-floating-header .pawlira-menu-bottom{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
