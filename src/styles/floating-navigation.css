@@ -261,3 +261,14 @@ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .c
 header.caat-floating-header .pawlira-cart-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:visible}
 header.caat-floating-header .pawlira-cart-count{position:absolute;top:-9px;right:-8px;z-index:2;display:flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border:1.5px solid #f5f4f1;border-radius:999px;background:#171615;color:#fff!important;font-size:10px!important;font-weight:600;line-height:1;pointer-events:none;box-sizing:border-box;font-variant-numeric:tabular-nums}
 @media(min-width:481px){header.caat-floating-header .pawlira-cart-count{top:-10px;right:-5px}}
+
+/* Mobile drawer finishing: secondary links, root CTA and payment information. */
+@media(max-width:767px){
+ .pawlira-mobile-app-menu .pawlira-app-menu-all-light{background:#fff;border:1px solid #ded9ce;color:#171615!important}
+ .pawlira-mobile-app-menu .pawlira-app-menu-all-light svg{color:#171615!important}
+ .pawlira-mobile-app-menu .pawlira-app-menu-links{gap:0}
+ .pawlira-mobile-app-menu .pawlira-app-menu-links a:not(:last-child){border-bottom:1px solid #e8e4de}
+ .pawlira-mobile-app-menu .pawlira-app-menu-links a.is-sale{color:#b32319!important}
+ .pawlira-mobile-app-menu .pawlira-app-menu-payment{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 4px 11px;border-bottom:1px solid #e8e4de;color:#625b53;font-size:12px;line-height:1.4}
+ .pawlira-mobile-app-menu .pawlira-app-menu-klarna{display:inline-block;background:#ffb3c7;color:#171615;border-radius:4px;padding:2px 6px;font-size:13px;font-weight:700;line-height:1.4}
+}
