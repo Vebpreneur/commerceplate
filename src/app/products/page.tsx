@@ -28,7 +28,7 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
  const categoryUrl=(handle?:string,saleMode=false)=>{const next=new URLSearchParams();if(handle)next.set("c",handle);if(saleMode)next.set("sale","1");if(query)next.set("q",query);const sort=one(searchParams.sort);if(sort)next.set("sort",sort);return "/products"+(next.size?"?"+next.toString():"");};
  const mobileCategories=[...categories].sort((a,b)=>{const rank=(t:string)=>/kattlå|kattla|litter/i.test(t)?0:/foder|feed/i.test(t)?1:/vatten|fontän/i.test(t)?2:3;return rank(a.title)-rank(b.title)});
  const shortCategory=(title:string)=>/självrengörande kattlådor/i.test(title)?"Kattlådor":title;
- const introDescription=query?`Resultat för ”${query}”`:sale?"Upptäck aktuella erbjudanden i vårt sortiment.":categoryDescription;
+ const introDescription=query?`Resultat för ”${query}”`:sale?"":categoryDescription;
  const isLitter=!!current&&/kattlå|kattla|litter/i.test(current.title+" "+current.handle);
  const isFeeder=!!current&&/foder|feed/i.test(current.title+" "+current.handle);
  const isWater=!!current&&/vatten|fontän|fountain/i.test(current.title+" "+current.handle);

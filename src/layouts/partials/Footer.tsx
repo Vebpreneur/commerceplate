@@ -11,7 +11,7 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
  return <footer className="pawlira-footer"><div className="container">
  <div className="pawlira-footer-intro"><div><Logo variant="white" width={224}/><p>Självrengörande kattlådor, foderautomater och vattenfontäner.</p></div></div>
  <div className="pawlira-footer-grid">
- <FooterLinks title="Handla" items={[{title:"Alla produkter",url:"/products"},...categories.map(c=>({title:c.title,url:"/products?c="+encodeURIComponent(c.handle)})),{title:"Kampanjer",url:"/kampanjer"}]}/>
+ <FooterLinks title="Handla" items={[{title:"Alla produkter",url:"/products"},...categories.map(c=>({title:c.title,url:"/products?c="+encodeURIComponent(c.handle)})),{title:"Kampanjer",url:"/products?sale=1"}]}/>
  <FooterLinks title="Upptäck" items={discover}/>
  <FooterLinks title="Kundservice" items={[{title:"Kontakta oss",url:"/contact"},{title:"Vanliga frågor",url:"/faq"},...information.slice(0,2),{title:"Om Pawlira",url:"/about"}]}/>
  <FooterLinks title="Information" items={information.slice(2)}/>
