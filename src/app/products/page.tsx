@@ -110,7 +110,7 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   <nav className="pawlira-catalog-mobile-categories" aria-label="Produktkategorier">
    <Link href={categoryUrl()} aria-current={!current&&!sale?"page":undefined} scroll={false}>Alla produkter</Link>
    {mobileCategories.map(c=><Link key={c.handle} href={categoryUrl(c.handle)} aria-current={current?.handle===c.handle&&!sale?"page":undefined} scroll={false}>{shortCategory(c.title)}</Link>)}
-   {sale&&<Link href={categoryUrl(current?.handle,true)} aria-current="page" scroll={false}>Kampanjer</Link>}
+   <Link className="is-sale" href={categoryUrl(undefined,true)} aria-current={sale?"page":undefined} scroll={false}>Kampanjer</Link>
   </nav>
   <div className="pawlira-catalog-top-row">
    <h2 className="pawlira-catalog-desktop-heading">Kategorier</h2>

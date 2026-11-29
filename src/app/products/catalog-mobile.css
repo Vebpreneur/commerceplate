@@ -14,3 +14,7 @@ body main .pawlira-catalog-page .pawlira-catalog-title-only h1{margin-bottom:0}
  .pawlira-catalog-page .pawlira-catalog-top-row{margin-bottom:16px;gap:12px}
  .pawlira-catalog-page .pawlira-catalog-whisker-layout{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+@media(max-width:767px){
+ .pawlira-catalog-page .pawlira-catalog-mobile-categories a.is-sale:not([aria-current=page]){color:#b32319!important}
+}
