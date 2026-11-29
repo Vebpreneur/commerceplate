@@ -8,15 +8,15 @@ export default function OpenCart({
   quantity?: number;
 }) {
   return (
-    <div className="relative text-xl text-white hover:text-neutral-300 dark:border-darkmode-border dark:text-white">
+    <div className="pawlira-cart-icon relative text-xl text-white hover:text-neutral-300 dark:border-darkmode-border dark:text-white">
       <BsCart3
         className={`dark:hover:text-darkmode-primary ${className}`}
       />
 
       {quantity ? (
-        <div className="bg-white text-black dark:bg-white dark:text-black text-xs rounded-full p-1 absolute -top-1 md:-top-2 -right-3 md:-right-4 w-5 h-5 flex items-center justify-center">
-          {quantity}
-        </div>
+        <span className="pawlira-cart-count" aria-hidden="true">
+          {quantity > 99 ? "99+" : quantity}
+        </span>
       ) : null}
     </div>
   );

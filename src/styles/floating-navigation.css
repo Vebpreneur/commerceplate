@@ -255,3 +255,9 @@ body .pawlira-restored-home .pawlira-clean-product-info{background:var(--pawlira
 }
 @keyframes pawlira-app-view-in{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.pawlira-app-menu-view{animation:none}}
+
+/* Cart count: contrast against the light cart button, independent of utility styles. */
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger{position:relative;overflow:visible}
+header.caat-floating-header .pawlira-cart-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:visible}
+header.caat-floating-header .pawlira-cart-count{position:absolute;top:-9px;right:-8px;z-index:2;display:flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;border:1.5px solid #f5f4f1;border-radius:999px;background:#171615;color:#fff!important;font-size:10px!important;font-weight:600;line-height:1;pointer-events:none;box-sizing:border-box;font-variant-numeric:tabular-nums}
+@media(min-width:481px){header.caat-floating-header .pawlira-cart-count{top:-10px;right:-5px}}
