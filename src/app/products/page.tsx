@@ -9,6 +9,7 @@ import {LuChevronDown,LuChevronRight} from "react-icons/lu";
 import Accordion from "@/shortcodes/Accordion";
 import type {Collection} from "@/lib/shopify/types";
 import {categoryName} from "@/lib/utils/modelName";
+import "./catalog-mobile.css";
 
 type SearchParams=Record<string,string|string[]|undefined>;
 type Category=Collection;
@@ -23,8 +24,11 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
  const query=one(searchParams.q);
  const sale=one(searchParams.sale)==="1";
  const key=JSON.stringify(searchParams);
- const categoryDescription=current?(/kattlå|kattla|litter/i.test(current.title+" "+current.handle)?"Automatiska kattlådor med olika kapacitet, rengöringsfunktioner och styralternativ.":/foder|feed/i.test(current.title+" "+current.handle)?"Foderautomater med olika behållarvolymer, portionsinställningar och styralternativ.":/vatten|fontän|fountain/i.test(current.title+" "+current.handle)?"Vattenfontäner med olika behållarvolymer, filterlösningar och material.":current.title):"Självrengörande kattlådor, foderautomater och vattenfontäner.";
+ const categoryDescription=current?(/kattlå|kattla|litter/i.test(current.title+" "+current.handle)?"Automatiska kattlådor med olika kapacitet, rengöringsfunktioner och styralternativ.":/foder|feed/i.test(current.title+" "+current.handle)?"Foderautomater med olika behållarvolymer, portionsinställningar och styralternativ.":/vatten|fontän|fountain/i.test(current.title+" "+current.handle)?"Vattenfontäner med olika behållarvolymer, filterlösningar och material.":current.title):"";
  const categoryUrl=(handle?:string,saleMode=false)=>{const next=new URLSearchParams();if(handle)next.set("c",handle);if(saleMode)next.set("sale","1");if(query)next.set("q",query);const sort=one(searchParams.sort);if(sort)next.set("sort",sort);return "/products"+(next.size?"?"+next.toString():"");};
+ const mobileCategories=[...categories].sort((a,b)=>{const rank=(t:string)=>/kattlå|kattla|litter/i.test(t)?0:/foder|feed/i.test(t)?1:/vatten|fontän/i.test(t)?2:3;return rank(a.title)-rank(b.title)});
+ const shortCategory=(title:string)=>/självrengörande kattlådor/i.test(title)?"Kattlådor":title;
+ const introDescription=query?`Resultat för ”${query}”`:sale?"Upptäck aktuella erbjudanden i vårt sortiment.":categoryDescription;
  const isLitter=!!current&&/kattlå|kattla|litter/i.test(current.title+" "+current.handle);
  const isFeeder=!!current&&/foder|feed/i.test(current.title+" "+current.handle);
  const isWater=!!current&&/vatten|fontän|fountain/i.test(current.title+" "+current.handle);
@@ -101,10 +105,16 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   }
  ];
  return <div className="pawlira-catalog-page">
- <section className="pawlira-catalog-intro"><div className="container pawlira-catalog-width"><h1>{query?"Sökresultat":sale?(current?`Kampanjer – ${current.title}`:"Kampanjer"):current?.title||"Alla produkter"}</h1><p>{query?`Resultat för ”${query}”`:sale?"Upptäck aktuella erbjudanden i vårt sortiment.":categoryDescription}</p></div></section>
+ <section className={"pawlira-catalog-intro"+(!introDescription?" pawlira-catalog-title-only":"")}><div className="container pawlira-catalog-width"><h1>{query?"Sökresultat":sale?(current?`Kampanjer – ${current.title}`:"Kampanjer"):current?.title||"Alla produkter"}</h1>{introDescription&&<p>{introDescription}</p>}</div></section>
  <div className="container pawlira-catalog-width pawlira-catalog-whisker-section">
+  <nav className="pawlira-catalog-mobile-categories" aria-label="Produktkategorier">
+   <Link href={categoryUrl()} aria-current={!current&&!sale?"page":undefined} scroll={false}>Alla produkter</Link>
+   {mobileCategories.map(c=><Link key={c.handle} href={categoryUrl(c.handle)} aria-current={current?.handle===c.handle&&!sale?"page":undefined} scroll={false}>{shortCategory(c.title)}</Link>)}
+   {sale&&<Link href={categoryUrl(current?.handle,true)} aria-current="page" scroll={false}>Kampanjer</Link>}
+  </nav>
   <div className="pawlira-catalog-top-row">
-   <h2>Kategorier</h2>
+   <h2 className="pawlira-catalog-desktop-heading">Kategorier</h2>
+   <span className="pawlira-catalog-mobile-count">{initialData.products.length}{initialData.pageInfo.hasNextPage?"+":""} {initialData.products.length===1&&!initialData.pageInfo.hasNextPage?"produkt":"produkter"}</span>
    <Suspense><ProductLayouts/></Suspense>
   </div>
   <div className="pawlira-catalog-whisker-layout">
