@@ -19,7 +19,6 @@ export default async function About(){
    <div className="pal-wrap pal-hero-grid">
     <div className="pal-hero-copy">
      <h1>Om Pawlira</h1>
-     <p>Smart teknik för kattens vardag. Mer tid för livet tillsammans.</p>
     </div>
     <div className="pal-hero-image"><Image src="/images/hero.png" alt="Pawliras varumärkesbild med smarta produkter för katter" fill sizes="(max-width:767px) 100vw, 55vw" className="object-cover" priority/></div>
    </div>
