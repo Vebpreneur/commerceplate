@@ -1,30 +1,59 @@
 import Link from "next/link";
-import PawliraPageHero from "@/partials/PawliraPageHero";
-import {LuArrowUpRight,LuBookOpen,LuHeartHandshake,LuSlidersHorizontal,LuSearch,LuClipboardCheck,LuShoppingBag} from "react-icons/lu";
+import Image from "next/image";
+import {getStoreNavigation} from "@/lib/shopify/navigation";
+import {LuArrowUpRight,LuHeart,LuShieldCheck,LuDroplets,LuClock,LuSparkles,LuHeadset,LuBookOpen,LuShoppingBag} from "react-icons/lu";
+import "./about.css";
 
-export const metadata={title:"Om Pawlira | Smarta produkter för kattens vardag",description:"Lär känna Pawlira, vår filosofi, våra designprinciper och hur vi hjälper kattägare att välja rätt produkter."};
+export const metadata={title:"Om Pawlira | Ett smartare liv för dig och din katt",description:"Pawlira är en svensk webbutik för smart kattvård. Upptäck vår idé, vårt sortiment och hur vi vill göra vardagen enklare för katter och deras människor."};
 
-const principles=[
- {number:"01",title:"Passform och mått",text:"En smart produkt behöver fungera i ett riktigt hem. Därför är yttermått, öppningar, kapacitet och kattens storlek viktiga uppgifter att jämföra före köpet."},
- {number:"02",title:"Säker användning",text:"Produktens användningsgränser och säkerhetsfunktioner ska vara begripliga. Vi hjälper dig att hitta information om rätt användning, introduktion och tillsyn."},
- {number:"03",title:"Enkel skötsel över tid",text:"Förbrukningsdelar, rengöring och löpande underhåll spelar stor roll. En bra produkt ska vara rimlig att använda och sköta i vardagen."}
+const series=[
+ {name:"CLEAN",title:"En fräschare vardag",description:"Självrengörande kattlådor som kan minska den dagliga manuella rensningen. Välj utifrån kattens storlek, lådans konstruktion och hur den ska skötas.",match:/kattlå|kattla|litter|clean/i,Icon:LuSparkles},
+ {name:"FEED",title:"Rutiner kring varje måltid",description:"Foderautomater för planerade måltider och anpassade portioner. Jämför kapacitet, foderstorlek och styrning utifrån kattens matvanor.",match:/foder|feed/i,Icon:LuClock},
+ {name:"FLOW",title:"Vatten som en del av vardagen",description:"Vattenfontäner som ger katten tillgång till vatten. Välj en modell med lämplig kapacitet och en rengöringsrutin som fungerar för dig.",match:/vatten|fontän|flow/i,Icon:LuDroplets}
 ];
-const steps=[
- {Icon:LuSearch,title:"Utgå från behovet",text:"Börja med den rutin du vill förenkla: kattlådan, måltiderna eller vattnet. Fundera på kattens vanor, storlek och hemmets förutsättningar."},
- {Icon:LuClipboardCheck,title:"Jämför produktens uppgifter",text:"Läs modellens mått, funktioner, kapacitet och tekniska krav. Använd köpguiden och jämförelsen för att förstå skillnaderna."},
- {Icon:LuShoppingBag,title:"Välj och introducera",text:"Välj modell och variant utifrån dina behov. Följ produktens instruktioner och låt katten vänja sig vid den nya utrustningen i lugn takt."}
+const values=[
+ {Icon:LuHeart,title:"Katten kommer först",text:"Tekniken ska anpassas till katten, inte tvärtom. Storlek, vanor, trygghet och individuell tillvänjning är centrala när du väljer en produkt."},
+ {Icon:LuShieldCheck,title:"Tydlighet före löften",text:"Vi vill göra det lätt att förstå vad en modell faktiskt erbjuder, vilka begränsningar som finns och hur produkten ska användas."},
+ {Icon:LuSparkles,title:"Enklare, inte mer komplicerat",text:"En funktion ska ha ett syfte. Vi fokuserar på utrustning som kan underlätta återkommande rutiner utan att göra vardagen onödigt krånglig."}
+];
+const guidance=[
+ {Icon:LuBookOpen,title:"Före köpet",text:"Läs produktinformation, jämför mått och funktioner och kontrollera att modellen passar din katt.",href:"/compare",label:"Jämför modeller"},
+ {Icon:LuShoppingBag,title:"När du beställer",text:"Ta del av aktuella leveransvillkor och kontrollera ditt val av modell och tillbehör.",href:"/shipping-policy",label:"Leveransinformation"},
+ {Icon:LuHeadset,title:"Efter köpet",text:"Följ instruktionerna för installation, introduktion och underhåll. Kontakta oss om du behöver hjälp.",href:"/contact",label:"Kontakta kundservice"}
 ];
 
-export default function About(){
- return <div className="pawlira-about-page">
-  <PawliraPageHero title="Om Pawlira"/>
-  <section className="container pawlira-home-section"><div className="pawlira-about-manifesto"><div><h2 className="pawlira-large-heading">Teknik som får ta hand om måsten</h2></div><div className="pawlira-about-prose"><p>Pawlira är en svensk webbutik med självrengörande kattlådor, foderautomater och vattenfontäner. Vi samlar smarta lösningar för de rutiner som återkommer varje dag.</p><p>Vi vill göra produktvalet tydligare. Därför hjälper vi kattägare att jämföra mått, kapacitet, funktioner och skötsel – så att det blir lättare att välja utifrån katten och hemmet.</p><p>Automatiska funktioner kan avlasta vardagen, men ersätter aldrig omtanke eller tillsyn. Vårt fokus är praktisk teknik som fungerar tillsammans med kattens behov.</p></div></div></section>
-  <section className="pawlira-home-black pawlira-about-overview"><div className="container"><div className="pawlira-about-black-head"><div><h2 className="pawlira-large-heading">Det här står Pawlira för</h2></div></div><div className="pawlira-about-values">
-   {[{Icon:LuHeartHandshake,title:"Vår filosofi",text:"Teknik ska ge mer tid för katten och mindre tid åt återkommande måsten."},{Icon:LuSlidersHorizontal,title:"Våra designprinciper",text:"Tydliga mått, säker användning och enkel skötsel ska vägleda produktvalet."},{Icon:LuBookOpen,title:"Så fungerar det",text:"Från att hitta rätt kategori till att jämföra och introducera en produkt."}].map(({Icon,title,text},i)=><article key={title}><div className="pawlira-about-value-top"><Icon size={20} strokeWidth={1.5}/><span>0{i+1}</span></div><h3>{title}</h3><p>{text}</p></article>)}
-  </div></div></section>
-  <section id="var-filosofi" className="container pawlira-home-section scroll-mt-36"><div className="pawlira-about-manifesto"><div><h2 className="pawlira-large-heading">Vår filosofi</h2></div><div className="pawlira-about-prose"><p>En genomtänkt produkt ska lösa ett verkligt behov för både katten och människan. Automatik kan förenkla vissa rutiner, men den ska aldrig ersätta tillsyn, omsorg eller att vara uppmärksam på hur katten mår.</p><p>Vi vill att funktionerna ska vara enkla att förstå. Kattens storlek och vanor, hemmets utrymme och hur produkten ska skötas spelar större roll än antalet tekniska funktioner.</p><p>Det ska vara lätt att göra ett medvetet val – med jämförbara produktuppgifter och tydliga beskrivningar.</p></div></div></section>
-  <section id="designprinciper" className="pawlira-about-principles scroll-mt-36"><div className="container pawlira-home-section"><h2 className="pawlira-large-heading">Våra designprinciper</h2><div className="pawlira-about-principle-rows">{principles.map(item=><article className="pawlira-about-principle-row" key={item.number}><span className="pawlira-about-principle-number">{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
-  <section id="sa-fungerar-det" className="container pawlira-home-section scroll-mt-36"><div className="pawlira-section-heading"><div><h2>Så fungerar det</h2><p className="pawlira-section-description">Så går du från ett vardagsbehov till ett genomtänkt produktval.</p></div></div><div className="pawlira-about-process">{steps.map(({Icon,title,text},i)=><article key={title}><div className="pawlira-about-process-index"><Icon size={22} strokeWidth={1.5}/><span>0{i+1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-  <section className="pawlira-about-final"><div className="container pawlira-home-section"><div className="pawlira-about-manifesto"><div><h2 className="pawlira-large-heading">Hitta rätt lösning för ditt hem</h2><p className="pawlira-section-description">Redo att se vilka produkter som passar dig och din katt?</p></div><div className="pawlira-about-paths"><Link href="/products"><LuShoppingBag size={20} strokeWidth={1.5}/><div><h3>Utforska sortimentet</h3><p>Upptäck kattlådor, foderautomater och vattenfontäner.</p></div><LuArrowUpRight size={20} strokeWidth={1.5}/></Link><Link href="/kopguide"><LuBookOpen size={20} strokeWidth={1.5}/><div><h3>Öppna köpguiden</h3><p>Ta hjälp av en vägledd genomgång före köp.</p></div><LuArrowUpRight size={20} strokeWidth={1.5}/></Link></div></div></div></section>
+export default async function About(){
+ const categories=await getStoreNavigation();
+ return <div className="pawlira-about-launch">
+  <section className="pal-hero">
+   <div className="pal-wrap pal-hero-grid">
+    <div className="pal-hero-copy">
+     <nav className="pal-crumb" aria-label="Brödsmulor"><Link href="/">Hem</Link><span aria-hidden="true">/</span><span aria-current="page">Om Pawlira</span></nav>
+     <p className="pal-kicker">Om Pawlira</p>
+     <h1>Mer tid för det<br className="pal-desktop-break"/> som betyder något.</h1>
+     <p>Smart teknik för kattens vardag. Genomtänkta lösningar för hemmet. Och mer utrymme för livet tillsammans.</p>
+     <Link href="/products" className="pal-button">Upptäck Pawlira<LuArrowUpRight size={19}/></Link>
+    </div>
+    <div className="pal-hero-image"><Image src="/images/caat-home-hero-premium.png" alt="Illustration av Pawliras produktområden med katt, kattlåda, foderautomat och vattenfontän" width={1448} height={1086} sizes="(max-width:767px) 100vw, 55vw" priority/></div>
+   </div>
+  </section>
+  <section className="pal-wrap pal-section pal-story">
+   <div><p className="pal-kicker">Vår idé</p><h2>Ett bättre kattliv börjar med vardagen.</h2></div>
+   <div className="pal-prose"><p>Att leva med en katt är att dela hemmet med en egen personlighet. De små stunderna, rutinerna och närheten är en stor del av det som gör livet tillsammans speciellt.</p><p>Pawlira är en svensk webbutik med fokus på smart kattvård. Vi samlar självrengörande kattlådor, foderautomater och vattenfontäner på ett ställe för att göra det enklare att hitta rätt utrustning för just din katt och ditt hem.</p><p>Vår ambition är inte att automatisera relationen till katten. Det är att förenkla de återkommande praktiska sysslorna, så att det finns mer tid och uppmärksamhet för det som tekniken aldrig kan ersätta.</p></div>
+  </section>
+  <section className="pal-dark pal-section">
+   <div className="pal-wrap"><p className="pal-kicker">Vår filosofi</p><h2>Omtanke i varje produktval.</h2><p className="pal-lead">Tre principer vägleder hur vi vill bygga Pawlira.</p>
+   <div className="pal-values">{values.map(({Icon,title,text},i)=><article key={title}><div className="pal-value-top"><Icon size={28} strokeWidth={1.4}/><span>0{i+1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></div>
+  </section>
+  <section className="pal-wrap pal-section">
+   <p className="pal-kicker">Våra produktserier</p><h2>Tre områden. En enklare vardag.</h2><p className="pal-lead">Från kattlådan till matskålen och vattnet – hitta den lösning som passar din katt.</p>
+   <div className="pal-series">{series.map(({name,title,description,match,Icon})=>{const c=categories.find(c=>match.test(c.title+" "+c.handle));const photo=c?.image||c?.products[0]?.featuredImage;return <article key={name}><Link className="pal-series-image" href={c?"/products?c="+encodeURIComponent(c.handle):"/products"} aria-label={"Utforska "+name}>{photo?.url?<Image src={photo.url} alt={c?.title||name} fill sizes="(max-width:767px) 90vw, 33vw" className={c?.image?"object-cover":"object-contain"}/>:<Icon size={64} strokeWidth={1}/>}</Link><div className="pal-series-copy"><p className="pal-kicker">{name}</p><h3>{title}</h3><p>{description}</p><Link className="pal-link" href={c?"/products?c="+encodeURIComponent(c.handle):"/products"}>Utforska {name}<LuArrowUpRight size={18}/></Link></div></article>})}</div>
+  </section>
+  <section className="pal-warm pal-section"><div className="pal-wrap pal-story">
+   <div><p className="pal-kicker">Vårt ansvar</p><h2>Teknik med omtanke.<br/> Inte istället för omtanke.</h2></div>
+   <div className="pal-prose"><p>Automatiska produkter kan göra vardagens rutiner lättare, men ersätter aldrig regelbunden tillsyn, friskt vatten, rätt utfodring eller en ren kattlåda.</p><p>Varje katt är unik. Kontrollera alltid modellens användningsgränser, säkerhetsinstruktioner och underhållsbehov innan köp. Låt katten vänja sig vid ny utrustning i sin egen takt.</p><Link href="/faq" className="pal-link">Vanliga frågor om produkter och användning<LuArrowUpRight size={18}/></Link></div>
+  </div></section>
+  <section className="pal-wrap pal-section"><p className="pal-kicker">Din upplevelse</p><h2>Vi vill göra valet enklare.</h2><p className="pal-lead">Från första frågan till vardagen med din nya produkt.</p><div className="pal-guidance">{guidance.map(({Icon,title,text,href,label})=><article key={title}><Icon size={27} strokeWidth={1.4}/><h3>{title}</h3><p>{text}</p><Link href={href} className="pal-link">{label}<LuArrowUpRight size={18}/></Link></article>)}</div></section>
+  <section className="pal-wrap pal-final-wrap"><div className="pal-final"><div><p className="pal-kicker">Pawlira</p><h2>En smartare vardag.<br/>Ett bättre kattliv.</h2><p>Upptäck lösningar som passar livet tillsammans.</p><div className="pal-actions"><Link href="/products" className="pal-button">Utforska sortimentet<LuArrowUpRight size={18}/></Link><Link href="/contact" className="pal-secondary">Kontakta oss<LuArrowUpRight size={18}/></Link></div></div></div></section>
  </div>;
 }
