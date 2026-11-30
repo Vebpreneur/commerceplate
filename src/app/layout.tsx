@@ -10,6 +10,7 @@ import Providers from "@/partials/Providers";
 import {getStoreNavigation,getMenuFavorites} from "@/lib/shopify/navigation";
 import "@/styles/main.css";
 import AnalyticsConsent from "../components/AnalyticsConsent";
+import PawliraAssistant from "../components/PawliraAssistant";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [categories,favorites] = await Promise.all([getStoreNavigation(),getMenuFavorites()]);
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Footer categories={categories} />
         </Providers>
         <AnalyticsConsent />
+        {process.env.PAWLIRA_ASSISTANT_ENABLED === "true" && <PawliraAssistant />}
         <TwSizeIndicator />
       </body>
     </html>
