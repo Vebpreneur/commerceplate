@@ -68,3 +68,6 @@
  .pc-row dd>div+div{padding-left:8px}
  .pc-help{align-items:flex-start;flex-direction:column}
 }
+
+/* Repeat field titles in all model columns, preserving row alignment. */
+.pc-row{padding:16px 0}.pc-row dd.pc-grid{gap:0}.pc-row dd.pc-grid>div{padding:0 20px;min-width:0}.pc-row dd.pc-grid>div+div{padding-left:20px}.pc-cell-label{display:block;color:#171615;font-size:15px;font-weight:650;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em}.pc-group>h2{font-weight:600}.pc-row:nth-child(even){background:var(--pawlira-paper,#faf8f3)}.pc-row .pc-missing{font-size:14px}.pc-row .pawlira-detail-values dt{font-weight:600;color:#171615}.pc-categories button[aria-pressed=true]{background:#242222;color:#fff;box-shadow:none}.pc-category-check{color:#fff}.pc-categories button[aria-pressed=true] .pc-category-check{background:#242222}@media(max-width:767px){.pc-row{padding:12px 0}.pc-row dd.pc-grid>div,.pc-row dd.pc-grid>div+div{padding-inline:10px}.pc-cell-label{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}.pc-row .pc-missing{font-size:12px}}

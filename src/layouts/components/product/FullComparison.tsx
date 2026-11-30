@@ -14,8 +14,12 @@ type ImageData={url:string;altText?:string}|null;
 type Category={title:string;handle:string;image?:ImageData;products:{title:string;handle:string;featuredImage?:ImageData}[]};
 type Compared=Pick<Product,"id"|"handle"|"title"|"description"|"availableForSale"|"options"|"priceRange"> & {featuredImage:ImageData;variants:{availableForSale:boolean;price:{amount:string;currencyCode:string}}[];fields:ProductField[];specs:Specification[]};
 type Row={key:string;label:string;values:(string|null)[];detail?:boolean};
-const labels:Record<string,string>={color:"Färg",colour:"Färg",färg:"Färg",size:"Storlek",storlek:"Storlek",material:"Material",style:"Utförande"};
-const optionLabel=(name:string)=>labels[name.trim().toLowerCase()]||name;
+const labels:Record<string,string>={color:"Färg",colour:"Färg",färg:"Färg","välj färg":"Färg",färgalternativ:"Färg",färger:"Färg",colors:"Färg",colours:"Färg",size:"Storlek",storlek:"Storlek","välj storlek":"Storlek",material:"Material",style:"Utförande",utförande:"Utförande",model:"Modell",modell:"Modell","välj modell":"Modell",dimensions:"Produktmått",dimensioner:"Produktmått",mått:"Produktmått",produktmått:"Produktmått",weight:"Produktvikt",nettovikt:"Produktvikt",vikt:"Produktvikt",produktvikt:"Produktvikt","cat weight":"Rekommenderad kattvikt","pet weight":"Rekommenderad kattvikt",kattvikt:"Rekommenderad kattvikt","rekommenderad kattvikt":"Rekommenderad kattvikt","noise level":"Ljudnivå",ljudnivå:"Ljudnivå",sensors:"Sensorer",sensorer:"Sensorer",capacity:"Kapacitet",kapacitet:"Kapacitet",voltage:"Spänning",spänning:"Spänning",width:"Bredd",height:"Höjd",depth:"Djup",power:"Effekt",entryway:"Öppning",ingång:"Öppning",öppning:"Öppning",price:"Pris",pris:"Pris",availability:"Tillgänglighet",tillgänglighet:"Tillgänglighet"};
+const fieldKey=(name:string)=>name.normalize("NFKC").trim().toLocaleLowerCase("sv-SE").replace(/[:：]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ");
+const optionLabel=(name:string)=>labels[fieldKey(name)]||name.trim().replace(/[:：]+$/,"").replace(/^./u,c=>c.toLocaleUpperCase("sv-SE"));
+const canonicalKey=(name:string)=>fieldKey(optionLabel(name));
+const valid=(value:string)=>!!value.trim()&&!/^(default title|ej angivet|ej specificerat|okänt|saknas|n\/a|[-–—])$/i.test(value.trim());
+const joinValues=(values:string[])=>{const unique=new Map<string,string>();for(const value of values){if(valid(value)&&!unique.has(fieldKey(value)))unique.set(fieldKey(value),value.trim())}return [...unique.values()].join(", ")||null};
 const shortTitle=(title:string)=>modelName(title).match(/(?:CLEAN|FEED|FLOW)\s+\d+(?:\s+(?:Pro|Vision|Pure))?/i)?.[0]||modelName(title);
 const categoryTitle=(title:string)=>/kattlå|kattla|litter/i.test(title)?"Kattlådor":title;
 const normalize=(value:string)=>value.trim().toLocaleLowerCase("sv-SE").replace(/\s+/g," ");
@@ -32,12 +36,15 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
  const category=categories.find(c=>c.handle===categoryHandle)!;
  const slots=selectedHandles.map(handle=>({handle,data:products.find(p=>p.handle===handle),summary:category.products.find(p=>p.handle===handle)}));
  const go=(handle:string,next:string[])=>{const params=new URLSearchParams({c:handle});next.forEach(p=>params.append("product",p));startTransition(()=>router.replace("/compare?"+params.toString(),{scroll:false}))};
- const optionNames=[...new Set(products.flatMap(p=>p.options.filter(o=>o.values.some(v=>v!=="Default Title")).map(o=>optionLabel(o.name))))];
- const specs=[...new Map(products.flatMap(p=>p.specs).map(s=>[normalize(s.label),s.label])).entries()];
- const rows:Row[]=[{key:"price",label:"Pris",values:slots.map(s=>s.data?price(s.data):null)},{key:"availability",label:"Tillgänglighet",values:slots.map(s=>s.data?s.data.availableForSale?"Tillgänglig att beställa":"Ej tillgänglig att beställa":null)},...optionNames.map(name=>({key:"option-"+name,label:name,values:slots.map(s=>s.data?.options.find(o=>optionLabel(o.name)===name)?.values.filter(v=>v!=="Default Title").join(", ")||null)}))];
- const technical:Row[]=specs.map(([key,label])=>({key:"spec-"+key,label,values:slots.map(s=>s.data?.specs.find(v=>normalize(v.label)===key)?.value||null)}));
+ const optionNames=[...new Map(products.flatMap(p=>p.options.filter(o=>o.values.some(valid)).map(o=>[canonicalKey(o.name),optionLabel(o.name)] as const))).entries()].filter(([key])=>!["pris","tillgänglighet"].includes(key));
+ const optionKeys=new Set(optionNames.map(([key])=>key));
+ const specs=[...new Map(products.flatMap(p=>p.specs.filter(s=>valid(s.value)).map(s=>[canonicalKey(s.label),optionLabel(s.label)] as const))).entries()].filter(([key])=>!optionKeys.has(key)&&!["pris","tillgänglighet"].includes(key));
+ const specValue=(p:Compared|undefined,key:string)=>joinValues(p?.specs.filter(s=>canonicalKey(s.label)===key).map(s=>s.value)||[]);
+ const optionValue=(p:Compared|undefined,key:string)=>joinValues(p?.options.filter(o=>canonicalKey(o.name)===key).flatMap(o=>o.values)||[])||specValue(p,key);
+ const rows:Row[]=[{key:"price",label:"Pris",values:slots.map(s=>s.data?price(s.data):null)},{key:"availability",label:"Tillgänglighet",values:slots.map(s=>s.data?s.data.availableForSale?"Tillgänglig att beställa":"Ej tillgänglig att beställa":null)},...optionNames.map(([key,label])=>({key:"option-"+key,label,values:slots.map(s=>optionValue(s.data,key))}))];
+ const technical:Row[]=specs.map(([key,label])=>({key:"spec-"+key,label,values:slots.map(s=>specValue(s.data,key))}));
  const fields=[...new Map(products.flatMap(p=>p.fields.filter(f=>!["spec_json","faq"].includes(f.key))).map(f=>[f.key,f.title])).entries()];
- const details:Row[]=fields.filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":title,detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:s.data?.fields.filter(f=>f.key===key).map(f=>f.value).join("\n\n")||null)}));
+ const details:Row[]=fields.filter(([key,title])=>!optionKeys.has(canonicalKey(title))&&!specs.some(([k])=>k===canonicalKey(title))&&!["pris","tillgänglighet"].includes(canonicalKey(title))).filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":optionLabel(title),detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:[...new Set(s.data?.fields.filter(f=>f.key===key).map(f=>f.value.trim()).filter(valid)||[])].join("\n\n")||null)}));
  const extra=category.products.find(p=>!selectedHandles.includes(p.handle));
  const groups=[{title:"Översikt",rows},{title:"Tekniska specifikationer",rows:technical},{title:"Produktdetaljer",rows:details}].map(g=>({...g,rows:onlyDifferences?g.rows.filter(knownDifference):g.rows})).filter(g=>g.rows.length);
  const gridStyle={ "--pc-columns":slots.length } as React.CSSProperties;
@@ -55,7 +62,7 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
       <div className="pc-model-copy"><h3>{shortTitle(data?.title||summary?.title||handle)}</h3><p>{data?price(data)||"Ej tillgängligt":"Ej tillgängligt"}</p><Link className="btn btn-primary rounded-full pc-product-link" href={productHref(handle)}>Visa produkt <LuArrowUpRight size={16}/></Link></div>
     </article>})}</div>
     <div className="pc-difference"><label><input type="checkbox" checked={onlyDifferences} onChange={e=>setOnlyDifferences(e.target.checked)}/> Visa endast skillnader</label></div>
-    {groups.map(g=><section className="pc-group" key={g.title}><h2>{g.title}</h2><dl>{g.rows.map(row=><div className="pc-row" key={row.key}><dt>{row.label}</dt><dd className="pc-grid">{row.values.map((value,i)=><div key={slots[i].handle}><span className="sr-only">{shortTitle(slots[i].data?.title||slots[i].summary?.title||slots[i].handle)}: </span>{value?(row.detail?<FieldDetails value={value}/>:value):<span className="pc-missing">Ej angivet</span>}</div>)}</dd></div>)}</dl></section>)}
+    {groups.map(g=><section className="pc-group" key={g.title}><h2>{g.title}</h2><dl>{g.rows.map(row=><div className="pc-row" key={row.key}><dt className="sr-only">{row.label}</dt><dd className="pc-grid">{row.values.map((value,i)=><div key={slots[i].handle}><span className="sr-only">{shortTitle(slots[i].data?.title||slots[i].summary?.title||slots[i].handle)}: </span><span className="pc-cell-label" aria-hidden="true">{row.label}</span>{value?(row.detail?<FieldDetails value={value}/>:value):<span className="pc-missing">Ej angivet</span>}</div>)}</dd></div>)}</dl></section>)}
     {!groups.length&&<p className="pc-empty">Inga bekräftade skillnader i de tillgängliga uppgifterna. Visa alla uppgifter för att se hela jämförelsen.</p>}
    </div>
   </div>
