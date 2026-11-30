@@ -6,7 +6,13 @@ import type {Collection,Product} from "@/lib/shopify/types";
 import FeaturedProducts from "@/partials/FeaturedProducts";
 import Spotlight from "@/components/product/Spotlight";
 import FeatureHotspots from "@/components/FeatureHotspots";
-import MerchandiseRail from "@/components/product/ProductRail";
+import CatalogPrice from "@/components/product/CatalogPrice";
+import {customerTitle} from "@/lib/utils/customerTitle";
+import {specifications} from "@/lib/utils/productSpecifications";
+import {LuCheck} from "react-icons/lu";
+import {customerText} from "@/lib/utils/customerProduct";
+import {editorialImages} from "@/config/editorialImages";
+import EditorialPhoto from "@/components/EditorialPhoto";
 import FaqSection from "@/partials/FaqSection";
 import {Suspense} from "react";
 import config from "@/config/config.json";
@@ -36,9 +42,20 @@ function CategoryCard({group}:{group:Group}){
   <div className="pawlira-home-category-caption"><div><h3>{category.title}</h3></div><span className="pawlira-category-arrow"><FiArrowUpRight size={23} strokeWidth={1.5}/></span></div>
  </Link>;
 }
-function ProductRail({group}:{group:Group}){
- return <section className="container pawlira-home-section pawlira-home-product-rail"><div className="pawlira-section-heading pawlira-home-rail-heading"><h2>{group.category.title}</h2><Link href={collectionPath(group.category)} className="btn btn-outline-primary rounded-full pawlira-home-rail-all">Visa alla modeller<FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
-  <MerchandiseRail products={group.products.slice(0,6)} label={group.category.title}/>
+function ProductRail({group,products}:{group:Group;products:Product[]}){
+ return <section className="container pawlira-home-section pawlira-model-guide" aria-labelledby="home-model-guide-title">
+ <h2 id="home-model-guide-title">Hitta rätt kattlåda för din katt</h2>
+ <div className="pawlira-model-guide-grid" tabIndex={0} aria-label="Kattlådemodeller">{products.map(product=>{
+ const specs=specifications(productFields(product),product.descriptionHtml).filter(s=>/kapacitet|volym|kattvikt|sensor|ljudnivå|anslutning|mått|material|avfallsbehållare/i.test(s.label)&&s.value.length<=100&&!/^(okänt|ej angivet|ej specificerat|saknas)$/i.test(s.value.trim())).slice(0,5);
+ const title=customerTitle(product.title);
+ const summary=customerText(product.description||"").replace(/\s+/g," ").trim();
+ const first=summary.split(/(?<=[.!?])\s+/)[0]||"";
+ return <article className="pawlira-model-guide-card" key={product.id}>
+ <Link href={path(product)} className="pawlira-model-guide-photo" aria-label={title}><Photo image={picture(product)} alt={title}/></Link>
+ <div className="pawlira-model-guide-copy"><CatalogPrice product={product} showStock={false}/><h3><Link href={path(product)}>{title}</Link></h3>{first.length>0&&first.length<=150&&<p>{first}</p>}
+ {specs.length>0&&<ul>{specs.map(s=><li key={s.label}><span className="pawlira-model-guide-check"><LuCheck size={12}/></span><span>{s.label}: {s.value}</span></li>)}</ul>}
+ <Link href={path(product)} className="btn btn-primary rounded-full pawlira-model-guide-cta">Visa produkt <FiArrowUpRight size={16}/></Link></div></article>})}</div>
+ <div className="pawlira-model-guide-actions"><Link href={"/compare?c="+encodeURIComponent(group.category.handle)} className="btn btn-outline-primary rounded-full">Jämför modeller <FiArrowUpRight size={17}/></Link><Link href={collectionPath(group.category)} className="btn btn-outline-primary rounded-full">Visa alla kattlådor <FiArrowUpRight size={17}/></Link></div>
  </section>;
 }
 export default async function HomeSections(){
@@ -56,33 +73,30 @@ export default async function HomeSections(){
  const feed=available.find(g=>/foder|feed/i.test(g.category.title+" "+g.category.handle)&&g.products.length>0);
  const flow=available.find(g=>/vatten|fontän|fontan|fountain|flow/i.test(g.category.title+" "+g.category.handle)&&g.products.length>0);
  const routines=[
-  {group:feed,image:"/images/product-feed-transparent.webp",title:"Måltider med en tydlig rutin",text:"Planera kattens måltider med en foderautomat som passar dess behov. Jämför kapacitet, portionsinställningar och styrning.",cta:"Utforska foderautomater"},
-  {group:flow,image:"/images/product-flow-transparent.webp",title:"Vatten nära till hands",text:"Hitta en vattenfontän som passar kattens vardag. Jämför kapacitet, konstruktion och hur enkelt den är att rengöra.",cta:"Utforska vattenfontäner"}
+  {group:feed,image:editorialImages.meal,title:"Måltider med en tydlig rutin",text:"Planera kattens måltider med en foderautomat som passar dess behov. Jämför kapacitet, portionsinställningar och styrning.",cta:"Utforska foderautomater"},
+  {group:flow,image:editorialImages.water,title:"Vatten nära till hands",text:"Hitta en vattenfontän som passar kattens vardag. Jämför kapacitet, konstruktion och hur enkelt den är att rengöra.",cta:"Utforska vattenfontäner"}
  ];
  const featuredLitter=litter?.products.find(p=>p.availableForSale&&picture(p))||litter?.products.find(p=>picture(p));
  const engineeringModel=featuredLitter?await getProduct(featuredLitter.handle).catch(()=>undefined):undefined;
  const tech=engineeringModel?hotspotSpecifications(productFields(engineeringModel)):[];
+ const guideModels=litter?await Promise.all(litter.products.filter(p=>picture(p)).slice(0,4).map(async p=>await getProduct(p.handle).catch(()=>p)||p)):[];
  return <div className="pawlira-home-content pawlira-restored-home">
+ <section className="container pawlira-home-offer" aria-label="Fri frakt"><div className="pawlira-home-offer-inner"><h2>Fri frakt inom EU</h2><div className="pawlira-home-offer-action"><p>Fri standardfrakt på din beställning.</p><Link href="/products" className="btn btn-primary rounded-full">Handla nu <FiArrowUpRight size={16}/></Link></div></div></section>
  {available.length>0&&<div className="pawlira-band pawlira-band-white"><section id="kategorier" className="container pawlira-home-section scroll-mt-36"><Heading eyebrow="" title="Kategorier"/><div className="pawlira-home-categories">{available.map(group=><CategoryCard key={group.category.handle} group={group}/>)}</div></section></div>}
  {featuredProducts.length>0&&<div className="pawlira-band pawlira-band-white"><section id="utvalda-produkter" className="container pawlira-home-section pawlira-home-featured scroll-mt-36"><Heading eyebrow="" title="Utvalda produkter"/><FeaturedProducts products={featuredProducts} showAllLink={false}/></section></div>}
- {litter&&<section className="container pawlira-home-section pawlira-home-decision" aria-labelledby="pawlira-home-decision-title">
-  <div className="pawlira-home-decision-inner">
-   <div className="pawlira-home-decision-copy"><h2 id="pawlira-home-decision-title">Vilken kattlåda passar din katt?</h2><p>Öppen eller sluten konstruktion? Jämför modellernas funktioner, mått och alternativ för att hitta rätt för din katt och ditt hem.</p><Link href={"/compare?c="+encodeURIComponent(litter.category.handle)} className="btn btn-primary rounded-full">Jämför modeller <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
-   <div className="pawlira-home-decision-art"><Image src="/images/about-everyday.webp" alt="Katt vid en självrengörande kattlåda i en ljus hemmiljö" fill sizes="(max-width:767px) 95vw, 50vw" className="object-cover"/></div>
-  </div>
- </section>}
- {litter&&litter.products.length>0&&<ProductRail group={litter}/>}
+ {litter&&guideModels.length>0&&<ProductRail group={litter} products={guideModels}/>}
  {litter&&featuredLitter&&<div className="pawlira-band pawlira-band-white"><FeatureHotspots showHeadingLink={false} image={engineeringModel?picture(engineeringModel):featuredLitter?picture(featuredLitter):litter.category.image} href={collectionPath(litter.category)} model={{title:(engineeringModel||featuredLitter).title,href:path(engineeringModel||featuredLitter),specs:tech}}/></div>}
  <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description"><span>Genomtänkt teknik för dig, din katt</span><span>och ditt hem.</span></p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span><FiArrowUpRight size={28} strokeWidth={1.8}/></Link></div></section>
  {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-white pawlira-home-spotlight-band"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}
  {routines.some(r=>r.group)&&<section className="container pawlira-home-section pawlira-home-routines" aria-labelledby="pawlira-routines-title">
   <div className="pawlira-section-heading"><h2 id="pawlira-routines-title">Smarta rutiner, varje dag</h2></div>
   <div className="pawlira-routines-grid">{routines.map(({group,image,title,text,cta})=>group&&<article key={group.category.handle} className="pawlira-routine">
-   <div className="pawlira-routine-art"><Image src={image} alt="" fill sizes="(max-width:767px) 90vw, 40vw" className="object-contain"/></div>
+   <div className="pawlira-routine-art"><EditorialPhoto src={image.url} alt={image.alt}/></div>
    <div className="pawlira-routine-copy"><h3>{title}</h3><p>{text}</p><Link href={collectionPath(group.category)} className="btn btn-outline-primary rounded-full pawlira-routine-cta">{cta}<FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
   </article>)}</div>
  </section>}
- <div className="pawlira-band pawlira-band-white pawlira-home-faq-band"><Suspense fallback={<section id="faq" className="container pawlira-home-section"><h2 className="pawlira-large-heading">Vanliga frågor</h2></section>}><FaqSection/></Suspense></div>
+ <div className="pawlira-home-guide-band"><section className="container pawlira-home-section pawlira-home-acclimation"><div className="pawlira-home-acclimation-photo"><Image src="/images/about-everyday.webp" alt="Katt som undersöker en kattlåda i hemmiljö" fill sizes="(max-width:767px) 90vw, 50vw" className="object-cover"/></div><div className="pawlira-home-acclimation-copy"><h2>Låt katten vänja sig i sin egen takt</h2><p>En ny produkt innebär en ny rutin. Ge katten tid att utforska den och behåll välbekanta alternativ under introduktionen.</p><Link href="/guider/introducera-ny-kattprodukt" className="btn btn-primary rounded-full">Läs guiden <FiArrowUpRight size={17}/></Link></div></section>
+ <div className="pawlira-band pawlira-band-white pawlira-home-faq-band"><Suspense fallback={<section id="faq" className="container pawlira-home-section"><h2 className="pawlira-large-heading">Vanliga frågor</h2></section>}><FaqSection/></Suspense></div></div>
  
  </div>;
 }

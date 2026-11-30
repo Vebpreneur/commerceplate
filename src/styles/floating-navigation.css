@@ -18,8 +18,8 @@ header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > :i
 header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger{gap:8px;padding:0 14px;background:#f5f4f1;color:#171615!important;font-size:13px;font-weight:500;white-space:nowrap}
 header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger svg{color:#171615!important}
 header.pawlira-polished-header.caat-floating-header .caat-cart-label{display:inline}
-header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover{background:#deddd9!important;color:#171615!important;box-shadow:none!important;outline:none;border-color:transparent!important;filter:none!important;opacity:1!important}
-header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover svg{color:#171615!important;opacity:1}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover{background:#242222!important;color:#fff!important;box-shadow:none!important;outline:none;border-color:#fff!important;filter:none!important;opacity:1!important}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover svg{color:#fff!important;opacity:1}
 header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:none!important}
 header.pawlira-polished-header.caat-floating-header .pawlira-header-inner .pawlira-whisker-panel{top:100%;left:0;right:0;width:100%;border-radius:24px;padding:20px;box-shadow:0 16px 40px #0002}
 header.caat-floating-header .pawlira-whisker-mega-inner{grid-template-columns:minmax(0,1fr) 150px;gap:18px}

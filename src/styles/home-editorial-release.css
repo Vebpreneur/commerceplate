@@ -1,0 +1,34 @@
+
+/* Editorial home release: existing Pawlira palette, shared actions. */
+.pawlira-home-offer{padding-block:24px}
+.pawlira-home-offer-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:20px 24px;border-radius:20px;background:linear-gradient(110deg,#c9250c,#a21300);color:#fff}
+.pawlira-home-offer-inner h2{color:#fff!important;font-size:clamp(23px,2.4vw,36px)!important;font-weight:500!important;text-align:center;margin:0}
+.pawlira-home-offer-action{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--pawlira-paper,#faf8f3);color:#242222;border-radius:14px;padding:16px}
+.pawlira-home-offer-action p{margin:0;color:#242222;font-size:14px}
+.pawlira-home-offer-action a{flex-shrink:0}
+.pawlira-model-guide>h2{text-align:center;margin:0 0 32px}
+.pawlira-model-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pawlira-model-guide-card{display:flex;flex-direction:column;min-width:0;background:var(--pawlira-paper,#faf8f3);border:1px solid var(--pawlira-neutral-line,#e8e4de);border-radius:20px;overflow:hidden}
+.pawlira-model-guide-photo{position:relative;display:block;aspect-ratio:1.15;background:#fff}
+.pawlira-model-guide-photo img{padding:12px}
+.pawlira-model-guide-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px;gap:12px}
+body .pawlira-model-guide-copy h3{font-size:23px!important;font-weight:600!important;line-height:1.2!important;margin:0}
+.pawlira-model-guide-copy p,.pawlira-model-guide-copy li{font-size:14px;line-height:1.5;margin:0}
+.pawlira-model-guide-copy ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}
+.pawlira-model-guide-copy li{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.pawlira-model-guide-check{display:grid;place-items:center;flex:none;width:17px;height:17px;margin-top:2px;border-radius:4px;background:#242222;color:#fff}
+.pawlira-model-guide-cta{margin-top:auto;width:100%;padding-inline:12px!important}
+.pawlira-model-guide-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.5;margin:0;overflow:hidden;border-radius:0}
+.pawlira-restored-home .pawlira-routine-art img{width:100%;height:100%;object-fit:cover;transform:none}
+.pawlira-restored-home .pawlira-routine-copy{padding-top:24px}
+.pawlira-home-guide-band,.pawlira-restored-home .pawlira-home-guide-band .pawlira-home-faq-band{background:var(--pawlira-paper,#faf8f3)}
+.pawlira-home-acclimation{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,90px);max-width:1100px}
+.pawlira-home-acclimation-photo{position:relative;aspect-ratio:1.08;overflow:hidden;border-radius:20px}
+.pawlira-home-acclimation-copy h2{font-size:clamp(28px,3vw,42px)!important;line-height:1.15!important;margin:0}
+.pawlira-home-acclimation-copy p{font-size:16px;line-height:1.65;margin:18px 0 24px}
+body .pawlira-clean-product-info h3,body .pawlira-clean-list-info h3,body .pawlira-catalog-page .pawlira-catalog-product .pawlira-clean-product-info h3{font-weight:650!important}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger{border:1px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover{background:#242222!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+@media(max-width:1023px){.pawlira-model-guide-grid{grid-auto-flow:column;grid-auto-columns:minmax(245px,44%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pawlira-model-guide-card{scroll-snap-align:start}}
+@media(max-width:767px){.pawlira-home-offer-inner,.pawlira-home-acclimation{grid-template-columns:1fr;gap:16px}.pawlira-home-offer-action{flex-wrap:wrap;justify-content:center;text-align:center}.pawlira-model-guide-grid{grid-auto-columns:84%;gap:12px}.pawlira-model-guide-copy{padding:18px}.pawlira-model-guide>h2{text-align:left;margin-bottom:20px}.pawlira-home-acclimation-photo{aspect-ratio:1.3}.pawlira-home-acclimation-copy{padding-bottom:12px}}

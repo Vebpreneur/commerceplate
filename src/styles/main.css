@@ -16,6 +16,7 @@
 @import "./pawlira-legal.css";
 @import "./floating-navigation.css";
 @import "./home-final-polish.css";
+@import "./home-editorial-release.css";
 
 @layer base {
   @import "./base.css";
