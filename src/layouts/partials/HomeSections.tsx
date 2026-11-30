@@ -63,7 +63,7 @@ export default async function HomeSections(){
  {litter&&<section className="container pawlira-home-section pawlira-home-decision" aria-labelledby="pawlira-home-decision-title">
   <div className="pawlira-home-decision-inner">
    <div className="pawlira-home-decision-copy"><h2 id="pawlira-home-decision-title">Vilken kattlåda passar din katt?</h2><p>Öppen eller sluten konstruktion? Jämför modellernas funktioner, mått och alternativ för att hitta rätt för din katt och ditt hem.</p><Link href={"/compare?c="+encodeURIComponent(litter.category.handle)} className="btn btn-primary rounded-full">Jämför modeller <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
-   <div className="pawlira-home-decision-art"><Image src="/images/product-clean-transparent.webp" alt="" fill sizes="(max-width:767px) 85vw, 42vw" className="object-contain"/></div>
+   <div className="pawlira-home-decision-art"><Image src="/images/about-everyday.webp" alt="Katt vid en självrengörande kattlåda i en ljus hemmiljö" fill sizes="(max-width:767px) 95vw, 50vw" className="object-cover"/></div>
   </div>
  </section>}
  {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-white"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}

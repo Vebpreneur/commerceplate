@@ -758,3 +758,24 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
  .pawlira-footer .pawlira-footer-confidence-item{padding:16px 0;gap:12px}
  .pawlira-footer .pawlira-footer-confidence-item+.pawlira-footer-confidence-item{border-left:0;border-top:1px solid #ffffff26}
 }
+
+/* Editorial pair: two independent surfaces, sharing the same visual weight. */
+.pawlira-restored-home .pawlira-home-decision-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:transparent;padding:0;min-height:0;border-radius:0;overflow:visible;align-items:stretch}
+.pawlira-restored-home .pawlira-home-decision-copy{max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#f3efe6;border-radius:18px;padding:clamp(28px,4vw,60px);min-height:clamp(320px,26vw,440px)}
+.pawlira-restored-home .pawlira-home-decision-art{height:auto;min-height:0;border-radius:18px;overflow:hidden;background:#eee7dd}
+.pawlira-restored-home .pawlira-home-decision-art img{transform:none;object-fit:cover;object-position:55% center}
+.pawlira-restored-home .pawlira-home-decision-copy h2{max-width:15ch}
+.pawlira-restored-home .pawlira-home-decision-copy p{max-width:40ch}
+.pawlira-restored-home .pawlira-home-decision{padding-block:clamp(28px,4vw,56px)}
+/* Full-width separator keeps the assurance row part of the shared black footer. */
+body .pawlira-footer{padding-top:0}
+.pawlira-footer .pawlira-footer-service-band{background:#101010;border-bottom:1px solid #ffffff30;padding-block:clamp(24px,3vw,40px)}
+.pawlira-footer .pawlira-footer-confidence{padding:0;margin:0;border:0}
+.pawlira-footer .pawlira-footer-main{padding-top:clamp(32px,4vw,56px)}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-home-decision-inner{grid-template-columns:1fr;gap:12px;padding:0}
+ .pawlira-restored-home .pawlira-home-decision-copy{min-height:0;padding:26px;border-radius:16px}
+ .pawlira-restored-home .pawlira-home-decision-art{order:-1;aspect-ratio:1.35;height:auto;border-radius:16px}
+ .pawlira-footer .pawlira-footer-service-band{padding-block:12px}
+ .pawlira-footer .pawlira-footer-main{padding-top:30px}
+}

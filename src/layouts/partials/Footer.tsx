@@ -8,7 +8,7 @@ function FooterLinks({title,items}:{title:string;items:{title:string;url:string}
  return <div><h3>{title}</h3><ul>{items.map(item=><li key={item.url}><Link href={item.url}>{item.title}<FiArrowUpRight size={16} strokeWidth={1.5}/></Link></li>)}</ul></div>;
 }
 export default function Footer({categories=[]}:{categories?:NavigationCategory[]}){
- return <footer className="pawlira-footer"><div className="container">
+ return <footer className="pawlira-footer"><div className="pawlira-footer-service-band"><div className="container">
  <section className="pawlira-footer-confidence" aria-label="Leverans, returer och kundservice">
   <div className="pawlira-footer-confidence-grid">
    {[
@@ -18,7 +18,7 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
    ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><Icon size={28} strokeWidth={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div><FiArrowUpRight size={19} strokeWidth={1.5} aria-hidden="true"/></Link>)}
   </div>
  </section>
-
+ </div></div><div className="container pawlira-footer-main">
  <div className="pawlira-footer-intro"><div><Logo variant="white" width={224}/><p>Självrengörande kattlådor, foderautomater och vattenfontäner.</p></div></div>
  <div className="pawlira-footer-grid">
  <FooterLinks title="Handla" items={[{title:"Alla produkter",url:"/products"},...categories.map(c=>({title:c.title,url:"/products?c="+encodeURIComponent(c.handle)})),{title:"Kampanjer",url:"/products?sale=1"}]}/>
