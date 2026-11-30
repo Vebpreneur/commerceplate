@@ -703,3 +703,17 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
 .pawlira-buying-advice-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:30px}
 .pawlira-guide-checklist-heading{font-size:clamp(21px,2vw,28px);font-weight:500;line-height:1.2;letter-spacing:-.03em;color:inherit;margin:0 0 18px}
 @media(max-width:767px){.pawlira-buying-advice{margin-top:54px}.pawlira-buying-advice-rows article{grid-template-columns:30px minmax(0,1fr);gap:8px 12px;padding:24px 0}.pawlira-buying-advice-rows p{grid-column:2}.pawlira-buying-advice-actions{gap:17px}}
+
+/* Home-only polish: preserve native swipe and arrow navigation, without visible scrollbars. */
+.pawlira-restored-home .pawlira-product-rail,.pawlira-restored-home .pawlira-spotlight-tabs{scrollbar-width:none;-ms-overflow-style:none}
+.pawlira-restored-home .pawlira-product-rail::-webkit-scrollbar,.pawlira-restored-home .pawlira-spotlight-tabs::-webkit-scrollbar{display:none}
+.pawlira-restored-home .pawlira-product-rail{padding-bottom:4px}
+.pawlira-restored-home .pawlira-spotlight-content h3{font-size:clamp(25px,2.4vw,36px)!important;font-weight:500!important;line-height:1.15!important}
+.pawlira-restored-home .pawlira-spotlight-content{gap:16px}
+.pawlira-restored-home .pawlira-home-hotspot-spec{border-top:1px solid var(--pawlira-neutral-line,#e3ded5);padding-top:14px;margin-top:8px}
+@media(min-width:768px){
+ .pawlira-restored-home .pawlira-spotlight-tabs button{min-width:0;max-width:none;flex:1}
+}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-spotlight-content{gap:12px}
+}
