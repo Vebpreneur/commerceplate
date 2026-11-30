@@ -9,7 +9,7 @@ import Header from "@/partials/Header";
 import Providers from "@/partials/Providers";
 import {getStoreNavigation,getMenuFavorites} from "@/lib/shopify/navigation";
 import "@/styles/main.css";
-import AnalyticsConsent from "@/components/AnalyticsConsent";
+import AnalyticsConsent from "../components/AnalyticsConsent";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [categories,favorites] = await Promise.all([getStoreNavigation(),getMenuFavorites()]);
