@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import {LuArrowUpRight as FiArrowUpRight,LuLayoutGrid as FiGrid,LuTruck,LuHeadphones,LuRotateCcw} from "react-icons/lu";
+import {LuArrowUpRight as FiArrowUpRight,LuLayoutGrid as FiGrid} from "react-icons/lu";
 import {getCollections,getCollectionProducts,getProducts,getProduct} from "@/lib/shopify";
 import type {Collection,Product} from "@/lib/shopify/types";
 import FeaturedProducts from "@/partials/FeaturedProducts";
@@ -69,16 +69,6 @@ export default async function HomeSections(){
  {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-white"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}
  <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description"><span>Genomtänkt teknik för dig, din katt</span><span>och ditt hem.</span></p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span><FiArrowUpRight size={28} strokeWidth={1.8}/></Link></div></section>
  {litter&&<div className="pawlira-band pawlira-band-white"><FeatureHotspots showHeadingLink={false} image={engineeringModel?picture(engineeringModel):featuredLitter?picture(featuredLitter):litter.category.image} href={collectionPath(litter.category)} model={engineeringModel?{title:engineeringModel.title,href:path(engineeringModel),specs:tech}:undefined}/></div>}
- <section className="container pawlira-home-section pawlira-home-confidence" aria-labelledby="pawlira-home-confidence-title">
-  <h2 id="pawlira-home-confidence-title">Handla tryggt hos Pawlira</h2>
-  <div className="pawlira-home-confidence-grid">
-   {[
-    {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen leveransavgift på beställningar inom Sverige.",href:"/shipping-policy"},
-    {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Läs om hur returer och ångerrätt fungerar.",href:"/refund-policy"},
-    {Icon:LuHeadphones,title:"Hjälp när du behöver den",text:"Frågor om produkter eller beställningar? Kontakta vår kundservice.",href:"/contact"}
-   ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-home-confidence-item"><Icon size={28} strokeWidth={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div><FiArrowUpRight size={19} strokeWidth={1.5} aria-hidden="true"/></Link>)}
-  </div>
- </section>
  <div className="pawlira-band pawlira-band-warm"><Suspense fallback={<section id="faq" className="container pawlira-home-section"><h2 className="pawlira-large-heading">Vanliga frågor</h2></section>}><FaqSection/></Suspense></div>
  
  </div>;
