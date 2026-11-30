@@ -3,8 +3,8 @@ import { useState, useRef, useEffect, type FormEvent } from "react";
 import Link from "next/link";
 import { FiMessageCircle, FiX, FiArrowUp } from "react-icons/fi";
 type Product = {handle:string;title:string;image:string|null;price:{amount:string;currencyCode:string};maxPrice:{amount:string;currencyCode:string};available:boolean};
-type Message = {role:"user"|"assistant";content:string;products?:Product[]};
-const suggestions=["Vilken kattlåda passar mig?","Jämför era kattlådor","Hur fungerar leveransen?"];
+type Message = {role:"user"|"assistant";content:string;products?:Product[];links?:{label:string;href:string}[]};
+const suggestions=["Hur fungerar leveransen?","Vad kostar frakten?","Hur returnerar jag en produkt?","Var är min beställning?","Vilken är er billigaste kattlåda?","Vilken kattlåda passar mig?"];
 export default function PawliraAssistant() {
  const [open,setOpen]=useState(false),[input,setInput]=useState(""),[messages,setMessages]=useState<Message[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const end=useRef<HTMLDivElement>(null);
@@ -19,7 +19,7 @@ export default function PawliraAssistant() {
    const res=await fetch("/api/pawlira-assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next.slice(-9).map(({role,content})=>({role,content:content.slice(0,1000)}))})});
    const data=await res.json();
    if(!res.ok)throw new Error(data.message||"Något gick fel.");
-   setMessages([...next,{role:"assistant",content:data.answer,products:data.products}]);
+   setMessages([...next,{role:"assistant",content:data.answer,products:data.products,links:data.links}]);
   }catch(e){setError(e instanceof Error?e.message:"Något gick fel.");}
   finally{pending.current=false;setBusy(false);}
  }
@@ -31,6 +31,7 @@ export default function PawliraAssistant() {
    <div className="rounded-2xl bg-neutral-100 p-4">Hej! Jag hjälper dig gärna att hitta rätt produkt eller svara på frågor om Pawlira.</div>
    {!messages.length&&<div className="flex flex-col items-start gap-2">{suggestions.map(s=><button type="button" key={s} onClick={()=>void send(s)} className="rounded-full border border-neutral-200 px-3 py-2 text-left hover:border-neutral-900">{s}</button>)}</div>}
    {messages.map((m,i)=><div key={i} className={m.role==="user"?"ml-8":"mr-3"}><div className={"whitespace-pre-wrap break-words rounded-2xl p-3 "+(m.role==="user"?"bg-neutral-950 text-white":"bg-neutral-100")}>{m.content}</div>
+   {m.links?.map(l=><Link key={l.href} href={l.href} className="mt-2 block rounded-xl border border-neutral-200 px-3 py-2 text-sm underline hover:border-neutral-900">{l.label}</Link>)}
    {m.products?.map(p=><Link key={p.handle} href={"/products/"+encodeURIComponent(p.handle)} className="mt-2 flex items-center gap-3 rounded-xl border border-neutral-200 p-2 hover:border-neutral-900">{p.image&&<img src={p.image} alt="" className="h-16 w-16 rounded-lg bg-neutral-50 object-contain"/>}<div className="min-w-0"><p className="text-sm font-medium">{p.title}</p><p className="text-xs">{p.price.amount!==p.maxPrice.amount?"Från ":""}{new Intl.NumberFormat("sv-SE",{style:"currency",currency:p.price.currencyCode,maximumFractionDigits:0}).format(Number(p.price.amount))}</p><span className="text-xs underline">Visa produkt</span></div></Link>)}</div>)}
    {busy&&<p className="text-neutral-500">Söker efter svar…</p>}{error&&<p role="alert" className="rounded-xl bg-neutral-100 p-3">{error} <Link href="/contact" className="underline">Kundservice</Link></p>}<div ref={end}/>
   </div>
