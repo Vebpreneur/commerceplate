@@ -731,3 +731,22 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
  .pawlira-restored-home .pawlira-home-decision-copy h2{font-size:28px!important}
  .pawlira-restored-home .pawlira-home-decision-copy p{font-size:15px;margin:12px 0 18px}
 }
+
+/* Home-only additions: enlarge the approved comparison visual and add a compact service row. */
+.pawlira-restored-home .pawlira-home-decision-inner{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(12px,2vw,30px);padding-right:clamp(12px,2vw,30px)}
+.pawlira-restored-home .pawlira-home-decision-art{height:clamp(300px,34vw,480px)}
+.pawlira-restored-home .pawlira-home-decision-art img{transform:scale(1.13)}
+.pawlira-restored-home .pawlira-home-confidence>h2{margin-bottom:24px}
+.pawlira-restored-home .pawlira-home-confidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e3ded5;border-bottom:1px solid #e3ded5}
+.pawlira-restored-home .pawlira-home-confidence-item{display:grid;grid-template-columns:30px minmax(0,1fr) 19px;align-items:start;gap:14px;padding:26px 20px;color:#171615;text-decoration:none}
+.pawlira-restored-home .pawlira-home-confidence-item+.pawlira-home-confidence-item{border-left:1px solid #e3ded5}
+.pawlira-restored-home .pawlira-home-confidence-item h3{margin:0 0 8px}
+.pawlira-restored-home .pawlira-home-confidence-item p{font-size:14px;line-height:1.55;color:#625b53;margin:0}
+.pawlira-restored-home .pawlira-home-confidence-item:hover h3{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-home-decision-inner{grid-template-columns:1fr;padding:24px;gap:8px}
+ .pawlira-restored-home .pawlira-home-decision-art{height:clamp(220px,70vw,340px)}
+ .pawlira-restored-home .pawlira-home-confidence-grid{grid-template-columns:1fr}
+ .pawlira-restored-home .pawlira-home-confidence-item{padding:20px 4px;gap:12px}
+ .pawlira-restored-home .pawlira-home-confidence-item+.pawlira-home-confidence-item{border-left:0;border-top:1px solid #e3ded5}
+}
