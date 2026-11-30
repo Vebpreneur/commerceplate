@@ -54,7 +54,7 @@ function PaymentMethods(){
 
 function TermsHighlights({kind}:{kind:PolicyKind}){
  const highlights=kind==="termsOfService"?[
-  {Icon:LuTruck,title:"Fri frakt",description:"Vi erbjuder fri frakt på beställningar till Sverige."},
+  {Icon:LuTruck,title:"Fri frakt",description:"Vi erbjuder fri standardfrakt inom Sverige och övriga EU."},
   {Icon:LuRotateCcw,title:"14 dagars ångerrätt",description:"Vid distansköp gäller som huvudregel 14 dagars ångerrätt från mottagandet."},
   {Icon:LuShieldCheck,title:"Reklamationsrätt",description:"I Sverige kan konsumenter normalt reklamera ursprungliga fel i upp till tre år."}
  ]:kind==="refundPolicy"?[
@@ -62,8 +62,8 @@ function TermsHighlights({kind}:{kind:PolicyKind}){
   {Icon:LuPackage,title:"Returfrakt vid ånger",description:"Du som kund betalar de direkta kostnaderna för returfrakten när du ångrar köpet."},
   {Icon:LuShieldCheck,title:"Felaktig vara",description:"Vid godkänd reklamation ska du inte stå för nödvändiga returkostnader."}
  ]:kind==="shippingPolicy"?[
-  {Icon:LuTruck,title:"Fri frakt inom Sverige",description:"Vi tar inte ut någon leveransavgift för beställningar till Sverige."},
-  {Icon:LuPackage,title:"Leveransinformation",description:"Beräknad leveranstid och aktuella alternativ framgår i anslutning till beställningen."},
+  {Icon:LuTruck,title:"Fri frakt inom EU",description:"Fri standardfrakt utan minsta ordervärde inom EU."},
+  {Icon:LuPackage,title:"Leveransinformation",description:"Beräknad leveranstid är 2–7 arbetsdagar från beställning, inklusive orderbehandling."},
   {Icon:LuHeadset,title:"Hjälp med en order",description:"Kontakta kundservice och ange gärna ditt ordernummer."}
  ]:kind==="privacyPolicy"?[
   {Icon:LuShieldCheck,title:"Personuppgifter",description:"Här beskrivs hur uppgifter behandlas i anslutning till köp och kundservice."},
@@ -75,7 +75,7 @@ function TermsHighlights({kind}:{kind:PolicyKind}){
 function PolicySummary({kind}:{kind:PolicyKind}){
  if(kind==="termsOfService")return <section className="pawlira-policy-summary"><h2>Det viktigaste om ditt köp</h2><div className="pawlira-policy-summary-grid">
  <div><h3>Priser och beställning</h3><p>Priser och eventuella rabatter visas i kassan innan beställningen slutförs. Bekräftelsen skickas till den e-postadress du anger.</p></div>
- <div><h3>Leverans</h3><p>Vi erbjuder alltid fri frakt inom Sverige. Läs mer om leveransalternativ och orderinformation på <Link href="/shipping-policy">leveranssidan</Link>.</p></div>
+ <div><h3>Leverans</h3><p>Vi erbjuder fri standardfrakt inom EU. Läs mer om leveransalternativ och orderinformation på <Link href="/shipping-policy">leveranssidan</Link>.</p></div>
  <div><h3>Ångerrätt och retur</h3><p>Som konsument har du normalt 14 dagars ångerrätt vid distansköp. Vid vanlig ånger står du för den direkta returfrakten. <Link href="/refund-policy">Läs returvillkoren</Link>.</p></div>
  <div><h3>Reklamation</h3><p>Du kan normalt reklamera fel på varan i tre år enligt svensk konsumentköplag. Vid godkänd reklamation står du inte för nödvändiga returkostnader.</p></div>
  </div></section>;
@@ -84,7 +84,7 @@ function PolicySummary({kind}:{kind:PolicyKind}){
  <div><span>02</span><div><h3>Skicka tillbaka varan</h3><p>Följ returinstruktionerna och skicka tillbaka varan senast 14 dagar efter att du meddelat oss om ånger. Du betalar den direkta returfrakten när du ångrar köpet.</p></div></div>
  <div><span>03</span><div><h3>Återbetalning</h3><p>Återbetalning sker enligt ångerrättsreglerna, normalt senast 14 dagar efter ångermeddelandet. Vi får avvakta tills varan kommit tillbaka eller du visat att den skickats.</p></div></div>
  </div><p className="pawlira-policy-summary-note"><LuShieldCheck size={18} aria-hidden="true"/> Om varan är felaktig gäller reglerna för reklamation i stället. Vid godkänd reklamation ska du inte betala nödvändig returfrakt.</p></section>;
- if(kind==="shippingPolicy")return <section className="pawlira-policy-summary"><h2>Leverans och frakt</h2><div className="pawlira-policy-summary-grid"><div><h3>Fri frakt</h3><p>Leverans till Sverige är alltid kostnadsfri.</p></div><div><h3>Din beställning</h3><p>Du får orderinformation via den e-postadress du anger i kassan.</p></div><div><h3>Leveransbesked</h3><p>Leveransalternativ och uppskattade tider kan bero på produkt och leveransadress.</p></div><div><h3>Problem med leveransen?</h3><p>Kontakta oss på <a href="mailto:info@pawlira.se">info@pawlira.se</a> och ange ditt ordernummer.</p></div></div></section>;
+ if(kind==="shippingPolicy")return <section className="pawlira-policy-summary"><h2>Leverans och frakt</h2><div className="pawlira-policy-summary-grid"><div><h3>Fri frakt</h3><p>Standardleverans inom EU är kostnadsfri.</p></div><div><h3>Din beställning</h3><p>Du får orderinformation via den e-postadress du anger i kassan.</p></div><div><h3>Leveransbesked</h3><p>Beräknad leveranstid är 2–7 arbetsdagar från beställning, inklusive orderbehandling.</p></div><div><h3>Problem med leveransen?</h3><p>Kontakta oss på <a href="mailto:info@pawlira.se">info@pawlira.se</a> och ange ditt ordernummer.</p></div></div></section>;
  return null;
 }
 export default function PolicyDocument({kind,body}:{kind:PolicyKind;body:string|null|undefined}){
