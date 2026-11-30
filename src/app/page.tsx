@@ -33,7 +33,7 @@ export default async function Home(){
       {[
         {Icon:BagIcon,kicker:"Hitta din favorit",title:"Upptäck sortimentet",href:"/products"},
         {Icon:CompareIcon,kicker:"Hitta rätt modell",title:"Jämför kattlådor",href:"/compare"},
-        {Icon:DeliveryIcon,kicker:"Handla tryggt",title:"Fri frakt inom Sverige",href:"/shipping-policy"},
+        {Icon:DeliveryIcon,kicker:"Handla tryggt",title:"Fri frakt inom EU",href:"/shipping-policy"},
       ].map(({Icon,kicker,title,href})=><Link key={href} href={href} className="pawlira-hero-shortcut"><span className="pawlira-shortcut-visual"><Icon/></span><span className="pawlira-shortcut-copy"><span>{kicker}</span><strong>{title}</strong></span><span className="pawlira-shortcut-arrow"><LuChevronRight size={13} strokeWidth={2.5} aria-hidden="true"/></span></Link>)}
     </div>
   </section>

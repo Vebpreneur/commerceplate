@@ -4,12 +4,14 @@ import {usePathname} from "next/navigation";
 import type {ReactNode} from "react";
 import Link from "next/link";
 import Accordion from "@/shortcodes/Accordion";
-import {LuBox as FiBox,LuTruck as FiTruck,LuRefreshCcw as FiRefreshCcw,LuArrowUpRight as FiArrowUpRight,LuSearch as FiSearch} from "react-icons/lu";
+import {LuBox as FiBox,LuTruck as FiTruck,LuRefreshCcw as FiRefreshCcw,LuSearch as FiSearch} from "react-icons/lu";
 
 type Policy={title:string;body:string;url:string}|null;
 type Question={title:string;answer:ReactNode;keywords?:string};
 type Group={title:string;icon:typeof FiBox;items:Question[]};
 function PolicyDetails({policy,href,label}:{policy:Policy;href:string;label:string}){
+ const pathname=usePathname();
+ if(pathname!=="/faq")return <p className="pawlira-faq-policy-link"><Link href={href}>Läs {label.toLocaleLowerCase("sv-SE")}</Link></p>;
  return <div className="pawlira-faq-policy">{policy?.body?<details><summary>{label} – fullständiga aktuella villkor</summary><div className="content max-w-none" dangerouslySetInnerHTML={{__html:policy.body}}/></details>:<p>Kontrollera de aktuella villkoren före köpet. <Link href={href}>{label}</Link>.</p>}</div>;
 }
 export default function StoreFaq({shipping=null,refund=null,terms=null,email=null}:{shipping?:Policy;refund?:Policy;terms?:Policy;email?:string|null}){
@@ -43,5 +45,5 @@ export default function StoreFaq({shipping=null,refund=null,terms=null,email=nul
  const matches=needle?groups.flatMap(g=>g.items).filter(q=>tokens.every(token=>(q.title+" "+(q.keywords||"")).toLocaleLowerCase("sv-SE").includes(token))):compact? [groups[0].items[0],groups[0].items[1],groups[1].items[1],groups[1].items[2],groups[2].items[0]]:groups[active].items;
  return <section id="faq" className={fullPage?"container pawlira-catalog-faq scroll-mt-36":"container pawlira-home-section pawlira-faq-section scroll-mt-36"}><div className={fullPage?"pawlira-faq-light":"pawlira-faq-dark"}>
  <div className={fullPage?"pawlira-catalog-faq-list":"pawlira-faq-main"}>{!fullPage&&<h2>Vanliga frågor</h2>}{fullPage&&<div className="pawlira-faq-search"><FiSearch size={20} strokeWidth={1.5}/><input aria-label="Sök bland frågor" placeholder="Sök bland frågor" value={query} onChange={e=>setQuery(e.target.value)}/></div>}{!compact&&<div className={fullPage?"pawlira-faq-topic-tabs":"pawlira-faq-dark-tabs"} role="group" aria-label="Ämnesområden">{groups.map(({title},i)=><button key={title} type="button" aria-pressed={!needle&&active===i} onClick={()=>{setQuery("");setActive(i)}}>{title}</button>)}</div>}
- <div className={fullPage?"pawlira-catalog-faq-rows":"pawlira-faq-dark-rows"} aria-live="polite" key={needle||String(active)}>{matches.map(q=><Accordion key={q.title} title={q.title} className={fullPage?"pawlira-catalog-faq-item":"pawlira-faq-dark-item"}>{q.answer}</Accordion>)}{!matches.length&&<p>Inga matchande frågor.</p>}</div>{compact&&<Link href="/faq" className="pawlira-white-link">Alla frågor och svar<FiArrowUpRight size={18} strokeWidth={1.5}/></Link>}</div></div></section>;
+ <div className={fullPage?"pawlira-catalog-faq-rows":"pawlira-faq-dark-rows"} aria-live="polite" key={needle||String(active)}>{matches.map(q=><Accordion key={q.title} title={q.title} className={fullPage?"pawlira-catalog-faq-item":"pawlira-faq-dark-item"}>{q.answer}</Accordion>)}{!matches.length&&<p>Inga matchande frågor.</p>}</div></div></div></section>;
 }

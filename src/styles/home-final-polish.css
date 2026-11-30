@@ -26,7 +26,6 @@
 .pawlira-footer .pawlira-footer-service-band{background:#000;padding-block:30px;border-bottom:1px solid #ffffff30}
 .pawlira-footer .pawlira-footer-confidence-grid{gap:16px}
 .pawlira-footer .pawlira-footer-confidence-item{align-items:center;padding:18px!important;border:1px solid #ffffff25!important;border-radius:14px;transition:background-color .2s,border-color .2s}
-.pawlira-footer .pawlira-footer-confidence-item:hover{background:#151515;border-color:#ffffff60!important}
 .pawlira-footer .pawlira-footer-confidence-item h3{margin-bottom:5px}
 .pawlira-footer .pawlira-footer-main{padding-top:36px}
 @media(max-width:1023px){.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-inline{grid-template-columns:1fr}}
@@ -111,15 +110,12 @@
 body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-copy{display:flex;flex-direction:column;gap:4px;min-width:0;opacity:1!important;visibility:visible!important}
 body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-title{display:block;color:#242222!important;-webkit-text-fill-color:#242222!important;font-size:clamp(15px,1.35vw,19px);font-weight:600;line-height:1.3}
 body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-description{display:block;color:#52504d!important;-webkit-text-fill-color:#52504d!important;font-size:13px;line-height:1.45}
-body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible){background:#242222!important;border-color:#242222!important}
-body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible) .pawlira-service-title,body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible) .pawlira-service-description{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .pawlira-restored-home .pawlira-hotspot-model-link:is(:hover,:focus-visible),.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button:is(:hover,:focus-visible,[aria-pressed=true]){background:#242222!important;color:#fff!important;border-color:#242222!important}
 .pawlira-restored-home .pawlira-hotspot-model-link:is(:hover,:focus-visible) *,.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button:is(:hover,:focus-visible,[aria-pressed=true])>span:last-child{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-interactive{align-items:stretch}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{justify-content:center;align-self:stretch}
 .pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.25;margin:0 12px}
 .pawlira-restored-home .pawlira-routine-art img{transform:scale(1.25);object-position:center 55%}
-body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link{color:#242222!important;-webkit-text-fill-color:#242222!important}
 @media(max-width:767px){.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.3;margin:0 10px}}
 
 /* Home release pass: one typography scale, stable interaction states and mobile controls. */
@@ -137,9 +133,6 @@ body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link{color:#2
 .pawlira-restored-home .pawlira-spotlight-thumb{background:#fff;border-radius:8px;overflow:hidden}
 .pawlira-restored-home .pawlira-spotlight-thumb img{padding:3px}
 .pawlira-restored-home .pawlira-spotlight-tabs button{min-height:64px}
-.pawlira-restored-home .pawlira-home-faq-band .pawlira-white-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--home-ink);border-radius:999px;padding:0 20px;text-decoration:none}
-body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link:is(:hover,:focus-visible){background:var(--home-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1}
-body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link:is(:hover,:focus-visible) svg{color:#fff!important}
 .pawlira-restored-home :is(a,button):focus-visible{outline:2px solid var(--home-ink);outline-offset:3px}
 .pawlira-restored-home .pawlira-home-brand-banner a:focus-visible{outline-color:#fff}
 @media(hover:hover) and (pointer:fine){
@@ -158,3 +151,17 @@ body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link:is(:hove
  .pawlira-restored-home .pawlira-routine-cta{max-width:100%;white-space:normal;text-align:center;padding:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){.pawlira-restored-home :is(a,button,img){transition:none!important;animation:none!important}}
+
+/* Shared navigation cards: keep the light surface, emphasize border and arrow. */
+body .pawlira-hero-shortcut,body .pawlira-footer .pawlira-footer-confidence-item{background:#fff!important;border:1px solid var(--pawlira-neutral-line,#e8e4de)!important;border-radius:20px;box-shadow:0 6px 20px #1716150a;transition:border-color .2s,box-shadow .2s}
+body .pawlira-hero-shortcut .pawlira-shortcut-visual{background:var(--pawlira-paper,#faf8f3);border-radius:12px}
+body .pawlira-hero-shortcut .pawlira-shortcut-arrow,body .pawlira-footer .pawlira-footer-service-arrow{background:#242222;color:#fff;transition:transform .2s}
+body .pawlira-hero-shortcut:is(:hover,:focus-visible),body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible){background:#fff!important;border-color:#242222!important;box-shadow:0 8px 24px #17161512}
+body .pawlira-hero-shortcut:hover .pawlira-shortcut-arrow,body .pawlira-footer .pawlira-footer-confidence-item:hover .pawlira-footer-service-arrow{transform:translateX(2px)}
+.pawlira-restored-home .pawlira-faq-policy-link{margin:12px 0 0}
+.pawlira-restored-home .pawlira-faq-policy-link a{color:#242222!important;-webkit-text-fill-color:#242222!important;text-decoration:underline;text-underline-offset:3px}
+.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.45;margin:12px 18px 0}
+.pawlira-restored-home .pawlira-routine-art img{transform:scale(1.16);object-position:center}
+.pawlira-restored-home .pawlira-routine-copy{padding-top:10px}
+@media(max-width:767px){.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.35;margin:8px 12px 0}}
+@media(prefers-reduced-motion:reduce){body .pawlira-hero-shortcut,body .pawlira-footer .pawlira-footer-confidence-item,body .pawlira-footer .pawlira-footer-service-arrow{transition:none}}
