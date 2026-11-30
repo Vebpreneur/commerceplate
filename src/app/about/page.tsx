@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import {LuArrowUpRight} from "react-icons/lu";
+import {LuArrowUpRight,LuSettings2,LuHouse,LuShieldCheck} from "react-icons/lu";
 import PawliraPageHero from "@/partials/PawliraPageHero";
 import "./about.css";
 
@@ -12,15 +12,15 @@ const values=[
  {image:"/images/about-product-choice.webp",title:"Medvetna produktval",text:"Vi tror på ett fokuserat sortiment där funktionalitet, användarvänlighet och design samspelar. Tydlig produktinformation hjälper dig att hitta en lösning som passar både din katt och ditt hem."}
 ];
 const principles=[
- {title:"Funktion framför överflöd.",text:"Vi tror att smart teknik har sitt största värde när den löser verkliga behov. Varje funktion ska ha ett syfte och bidra till en enklare vardag."},
- {title:"Design som blir en del av hemmet.",text:"Produkter för våra fyrbenta familjemedlemmar ska kunna vara både funktionella och estetiskt tilltalande."},
- {title:"Tydlighet skapar trygghet.",text:"Vi vill att våra kunder ska kunna fatta genomtänkta köpbeslut med hjälp av relevant produktinformation, tydliga villkor och tillgänglig kundservice."}
+ {Icon:LuSettings2,title:"Funktion framför överflöd.",text:"Vi tror att smart teknik har sitt största värde när den löser verkliga behov. Varje funktion ska ha ett syfte och bidra till en enklare vardag."},
+ {Icon:LuHouse,title:"Design som blir en del av hemmet.",text:"Produkter för våra fyrbenta familjemedlemmar ska kunna vara både funktionella och estetiskt tilltalande."},
+ {Icon:LuShieldCheck,title:"Tydlighet skapar trygghet.",text:"Vi vill att våra kunder ska kunna fatta genomtänkta köpbeslut med hjälp av relevant produktinformation, tydliga villkor och tillgänglig kundservice."}
 ];
 
 export default function About(){
  return <div className="pawlira-about-launch">
   <PawliraPageHero title="Om Pawlira" className="pal-standard-hero">
-   <div className="pal-hero-logo"><Image src="/images/pawlira-logo-black.svg" alt="Pawlira – Smart Pet Care" width={300} height={89} unoptimized priority/></div>
+   <div className="pal-hero-logo"><Image src="/images/pawlira-logo-black.svg" alt="Pawlira – Smart Pet Care" width={360} height={107} unoptimized priority/></div>
   </PawliraPageHero>
   <section className="pal-wrap pal-section">
    <div className="pal-story">
@@ -41,7 +41,7 @@ export default function About(){
   <section className="pal-wrap pal-section">
    <div className="pal-brand">
     <div className="pal-brand-heading"><h2>Vad vi står för</h2></div>
-    <div className="pal-principles">{principles.map(({title,text})=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
+    <div className="pal-principles">{principles.map(({Icon,title,text})=><div key={title} className="pal-principle"><Icon className="pal-principle-icon" size={27} strokeWidth={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div></div>)}</div>
    </div>
   </section>
   <section className="pal-wrap pal-section pal-story pal-ambition">
