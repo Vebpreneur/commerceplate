@@ -37,7 +37,7 @@ function CategoryCard({group}:{group:Group}){
  </Link>;
 }
 function ProductRail({group}:{group:Group}){
- return <section className="container pawlira-home-section pawlira-home-product-rail"><Heading eyebrow="" title={group.category.title}/>
+ return <section className="container pawlira-home-section pawlira-home-product-rail"><div className="pawlira-section-heading pawlira-home-rail-heading"><h2>{group.category.title}</h2><Link href={collectionPath(group.category)} className="pawlira-text-link">Visa alla<FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
   <MerchandiseRail products={group.products.slice(0,6)} label={group.category.title}/>
  </section>;
 }
@@ -59,16 +59,16 @@ export default async function HomeSections(){
  return <div className="pawlira-home-content pawlira-restored-home">
  {available.length>0&&<div className="pawlira-band pawlira-band-white"><section id="kategorier" className="container pawlira-home-section scroll-mt-36"><Heading eyebrow="" title="Kategorier"/><div className="pawlira-home-categories">{available.map(group=><CategoryCard key={group.category.handle} group={group}/>)}</div></section></div>}
  {featuredProducts.length>0&&<div className="pawlira-band pawlira-band-white"><section id="utvalda-produkter" className="container pawlira-home-section pawlira-home-featured scroll-mt-36"><Heading eyebrow="" title="Utvalda produkter"/><FeaturedProducts products={featuredProducts} showAllLink={false}/></section></div>}
- {litter&&litter.products.length>0&&<ProductRail group={litter}/>}
  {litter&&<section className="container pawlira-home-section pawlira-home-decision" aria-labelledby="pawlira-home-decision-title">
   <div className="pawlira-home-decision-inner">
    <div className="pawlira-home-decision-copy"><h2 id="pawlira-home-decision-title">Vilken kattlåda passar din katt?</h2><p>Öppen eller sluten konstruktion? Jämför modellernas funktioner, mått och alternativ för att hitta rätt för din katt och ditt hem.</p><Link href={"/compare?c="+encodeURIComponent(litter.category.handle)} className="btn btn-primary rounded-full">Jämför modeller <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
    <div className="pawlira-home-decision-art"><Image src="/images/about-everyday.webp" alt="Katt vid en självrengörande kattlåda i en ljus hemmiljö" fill sizes="(max-width:767px) 95vw, 50vw" className="object-cover"/></div>
   </div>
  </section>}
- {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-white"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}
- <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description"><span>Genomtänkt teknik för dig, din katt</span><span>och ditt hem.</span></p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span><FiArrowUpRight size={28} strokeWidth={1.8}/></Link></div></section>
+ {litter&&litter.products.length>0&&<ProductRail group={litter}/>}
  {litter&&<div className="pawlira-band pawlira-band-white"><FeatureHotspots showHeadingLink={false} image={engineeringModel?picture(engineeringModel):featuredLitter?picture(featuredLitter):litter.category.image} href={collectionPath(litter.category)} model={engineeringModel?{title:engineeringModel.title,href:path(engineeringModel),specs:tech}:undefined}/></div>}
+ <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description"><span>Genomtänkt teknik för dig, din katt</span><span>och ditt hem.</span></p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span><FiArrowUpRight size={28} strokeWidth={1.8}/></Link></div></section>
+ {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-warm pawlira-home-spotlight-band"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}
  <div className="pawlira-band pawlira-band-warm"><Suspense fallback={<section id="faq" className="container pawlira-home-section"><h2 className="pawlira-large-heading">Vanliga frågor</h2></section>}><FaqSection/></Suspense></div>
  
  </div>;
