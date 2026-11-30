@@ -50,11 +50,12 @@ function ProductRail({group,products}:{group:Group;products:Product[]}){
  const editorial:Record<string,{intro:string;badge:string;tone:string;points:string[]}>={
  "CLEAN 10":{intro:"Rymlig och omsluten.",badge:"76 L",tone:"gold",points:["Kammarvolym 76 L","Avfallsbehållare 13 L","Rörelse- och viktsensorer"]},
  "CLEAN 07":{intro:"Öppen och rymlig.",badge:"75 L",tone:"blue",points:["Trumvolym 75 L","Avfallsbehållare 11 L","Separat avfallsuppsamling"]},
- "CLEAN 11":{intro:"Omsluten design.",badge:"2 färger",tone:"dark",points:["Helsluten konstruktion","Blått eller grönt","Plastkonstruktion"]}
+ "CLEAN 11":{intro:"Omsluten design.",badge:"2 färger",tone:"dark",points:["Helsluten konstruktion","Blått eller grönt","Plastkonstruktion"]},
+ "CLEAN 05":{intro:"Rund design med kattöron.",badge:"CLEAN",tone:"gold",points:[]}
  };
  const curated=model?editorial[model]:undefined;
  const specs=specifications(productFields(product),product.descriptionHtml).filter(s=>/kapacitet|volym|kattvikt|sensor|ljudnivå|anslutning|mått|material|avfallsbehållare/i.test(s.label)&&s.value.length<=34&&s.label.length+s.value.length<=44&&!/^(okänt|ej angivet|ej specificerat|saknas)$/i.test(s.value.trim())).slice(0,5);
- const points=curated?.points||specs.map(s=>s.label+": "+s.value);
+ const points=curated?.points.length?curated.points:specs.map(s=>s.label+": "+s.value);
  return <article className="pawlira-model-guide-card" key={product.id}>
  <Link href={path(product)} className="pawlira-model-guide-photo" aria-label={title}><Photo image={picture(product)} alt={title}/><span className={"pawlira-model-badge pawlira-model-badge-"+(curated?.tone||"dark")}><small>PAWLIRA</small><strong>{curated?.badge||"CLEAN"}</strong><small>{curated?"MODELLFAKTA":"MODELLSERIE"}</small></span></Link>
  <div className="pawlira-model-guide-copy"><CatalogPrice product={product} showStock={false}/><h3><Link href={path(product)}>{title}</Link></h3>{curated?<p>{curated.intro}</p>:<p>Självrengörande kattlåda.</p>}
@@ -85,7 +86,7 @@ export default async function HomeSections(){
  {litter&&guideModels.length>0&&<ProductRail group={litter} products={guideModels}/>}
  {featuredProducts.length>0&&<div className="pawlira-band pawlira-band-white"><section id="utvalda-produkter" className="container pawlira-home-section pawlira-home-featured scroll-mt-36"><Heading eyebrow="" title="Utvalda produkter"/><FeaturedProducts products={featuredProducts} showAllLink={false}/></section></div>}
  {litter&&featuredLitter&&<div id="kattladans-funktioner" className="pawlira-band pawlira-band-white scroll-mt-36"><FeatureHotspots showHeadingLink={false} image={engineeringModel?picture(engineeringModel):featuredLitter?picture(featuredLitter):litter.category.image} href={collectionPath(litter.category)} model={{title:(engineeringModel||featuredLitter).title,href:path(engineeringModel||featuredLitter),specs:tech}}/></div>}
- <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description"><span>Genomtänkt teknik för dig, din katt</span><span>och ditt hem.</span></p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span></Link></div></section>
+ <section className="pawlira-home-brand pawlira-home-brand-banner" aria-labelledby="pawlira-home-brand-banner-title"><div className="pawlira-home-brand-banner-content"><div className="pawlira-banner-kicker">Genomtänkt teknik för dig och din katt</div><h2 id="pawlira-home-brand-banner-title"><span>En smartare vardag.</span><span>Ett bättre kattliv.</span></h2><p className="pawlira-home-brand-banner-description">Smarta lösningar för hemmets dagliga rutiner.</p><Link href="/about" className="pawlira-home-brand-banner-cta"><span>Upptäck Pawlira</span></Link></div></section>
  {spotlightProducts.length>0&&<div className="pawlira-band pawlira-band-white pawlira-home-spotlight-band"><Spotlight products={spotlightProducts} showHeadingLink={false}/></div>}
  <section className="container pawlira-home-section pawlira-choice" aria-labelledby="pawlira-choice-title">
  <h2 id="pawlira-choice-title">Allt du behöver för att välja rätt</h2>

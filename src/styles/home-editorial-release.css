@@ -210,3 +210,38 @@ header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-side 
 .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:hover{color:#fff}
 .pawlira-footer .pawlira-footer-bottom{font-size:12px!important}
 body:has(.pawlira-restored-home) .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-description{font-size:var(--pawlira-type-editorial-detail)!important}
+
+/* Centered homepage display trial — existing artwork stays separate from text. */
+body .caat-integrated-hero .caat-integrated-hero-inner{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0;padding:40px 0 0}
+body .caat-integrated-hero .caat-integrated-hero-copy{padding:0;text-align:center;width:100%;max-width:900px}
+.pawlira-hero-kicker{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 20px;font-size:clamp(15px,1.3vw,20px);font-weight:600;line-height:1.35;color:#242222}
+.pawlira-hero-kicker span+span{border-left:1px solid #8e8579;padding-left:18px}
+body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(46px,4.7vw,76px)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:0 0 24px}
+.pawlira-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+body .caat-integrated-hero .pawlira-hero-actions .caat-integrated-hero-cta{display:inline-flex;font-weight:600!important;font-size:16px!important;min-height:44px;padding:10px 24px}
+body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary{background:transparent;color:#242222!important;border:1px solid #242222}
+body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary:hover{background:#242222;color:#fff!important}
+body .caat-integrated-hero .caat-integrated-hero-art{order:0;width:min(100%,680px);margin:-12px auto -12px;max-width:680px}
+body .caat-integrated-hero .caat-integrated-hero-art img{width:100%;height:auto;transform:none;max-width:100%}
+body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(44px,4.1vw,68px)!important;font-weight:600!important;line-height:1.06!important;letter-spacing:-.045em!important;margin:12px 0 18px!important}
+body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content .pawlira-home-brand-banner-description{font-size:clamp(16px,1.2vw,19px)!important;line-height:1.5!important;font-weight:400!important;max-width:38ch;margin:0 0 22px!important}
+.pawlira-banner-kicker{font-size:clamp(15px,1.2vw,18px);font-weight:600;line-height:1.4;color:#fff}
+body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip{height:44px;font-size:15px;font-weight:650;gap:14px}
+body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip a{font-size:13px;font-weight:600;padding:6px 24px}
+body header.pawlira-polished-header.caat-floating-header .pawlira-whisker-nav :is(.pawlira-whisker-tab,a){font-size:14px!important;font-weight:500;line-height:1.4}
+body header.pawlira-polished-header .pawlira-whisker-panel .pawlira-whisker-card .pawlira-whisker-image{height:160px;padding:8px}
+body header.pawlira-polished-header .pawlira-whisker-panel .pawlira-whisker-name{font-size:16px!important;font-weight:600!important}
+body header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-buy,.pawlira-whisker-learn){font-size:14px!important;font-weight:600}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-intro p{font-size:15px!important;line-height:1.55!important;max-width:50ch}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid h3{font-size:16px!important;font-weight:600!important}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14px!important;line-height:1.6!important}
+@media(max-width:767px){
+ body .caat-integrated-hero .caat-integrated-hero-inner{padding:12px 0 0;gap:8px}
+ body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(32px,8.5vw,46px)!important;margin-bottom:18px}
+ .pawlira-hero-kicker{font-size:12px;gap:9px;margin-bottom:16px}.pawlira-hero-kicker span+span{padding-left:9px}
+ body .caat-integrated-hero .caat-integrated-hero-art{width:100%;margin:0 auto;order:-1}
+ body .caat-integrated-hero .pawlira-hero-actions .caat-integrated-hero-cta{display:none}
+ body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(34px,8.5vw,44px)!important;max-width:none}
+ body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip{height:auto;min-height:40px;padding:6px 12px;font-size:12px;gap:8px;text-align:center}
+ body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip a{font-size:12px;white-space:nowrap;padding:5px 13px}
+}

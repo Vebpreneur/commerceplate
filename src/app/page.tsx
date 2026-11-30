@@ -17,9 +17,9 @@ export default async function Home(){
       <section className="caat-integrated-hero" aria-labelledby="caat-home-heading">
         <div className="caat-integrated-hero-inner">
           <div className="caat-integrated-hero-copy">
-            <h1 id="caat-home-heading">Mindre städning.<br/>Mer tid med din katt.</h1>
-            <p>Självrengörande kattlådor, foderautomater och vattenfontäner.</p>
-            <Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link>
+            <div className="pawlira-hero-kicker"><span>Smart teknik för katthem</span><span>Mer tid tillsammans</span></div>
+            <h1 id="caat-home-heading">Mer tid med din katt.<br/>En enklare vardag.</h1>
+            <div className="pawlira-hero-actions"><Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link><Link href="/compare" className="caat-integrated-hero-cta pawlira-hero-secondary">Jämför modeller</Link></div>
           </div>
           <div className="caat-integrated-hero-art">
             <Image src="/images/caat-home-hero-premium.png" alt="Självrengörande kattlåda, foderautomat och vattenfontän på podier tillsammans med en katt" width={1448} height={1086} sizes="(max-width: 767px) 100vw, 65vw" priority/>
