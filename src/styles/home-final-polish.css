@@ -88,3 +88,21 @@
  .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{padding:24px;gap:12px}
  .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{gap:12px}
 }
+
+/* Complementary daily routines: existing paper surface, photography and standard actions. */
+.pawlira-restored-home .pawlira-routines-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pawlira-restored-home .pawlira-routine{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--pawlira-neutral-line,#e8e4de);border-radius:20px;background:var(--pawlira-paper,#faf8f3)}
+.pawlira-restored-home .pawlira-routine-art{position:relative;aspect-ratio:1.75;overflow:hidden;margin:12px 24px 0}
+.pawlira-restored-home .pawlira-routine-art img{object-fit:contain;transform:scale(1.1)}
+.pawlira-restored-home .pawlira-routine-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:12px clamp(24px,3vw,40px) clamp(24px,3vw,40px)}
+.pawlira-restored-home .pawlira-routine-copy h3{font-size:clamp(23px,2.4vw,34px)!important;font-weight:500!important;line-height:1.15!important;letter-spacing:-.035em;margin:0}
+.pawlira-restored-home .pawlira-routine-copy p{font-size:15px;line-height:1.65;color:#52504d;max-width:48ch;margin:14px 0 24px}
+.pawlira-restored-home .pawlira-routine-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:auto;min-height:44px;background:transparent;color:#242222;border:1px solid #242222;padding-inline:20px}
+.pawlira-restored-home .pawlira-routine-cta:hover{background:#242222;color:#fff}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-routines-grid{grid-template-columns:1fr;gap:12px}
+ .pawlira-restored-home .pawlira-routine{border-radius:16px}
+ .pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.6;margin:8px 18px 0}
+ .pawlira-restored-home .pawlira-routine-copy{padding:10px 22px 24px}
+ .pawlira-restored-home .pawlira-routine-copy p{margin:10px 0 18px}
+}
