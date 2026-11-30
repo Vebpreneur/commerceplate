@@ -48,16 +48,16 @@ function ProductRail({group,products}:{group:Group;products:Product[]}){
  const title=customerTitle(product.title);
  const model=title.match(/CLEAN\s*\d+/i)?.[0].toUpperCase().replace(/\s+/g," ");
  const editorial:Record<string,{intro:string;badge:string;tone:string;points:string[]}>={
- "CLEAN 10":{intro:"Rymlig modell med sluten avfallsbehållare.",badge:"76 L",tone:"gold",points:["Kammarvolym 76 L","Avfallsbehållare 13 L","Rörelse- och viktavkänning"]},
- "CLEAN 07":{intro:"Öppen konstruktion med stor trumma.",badge:"75 L",tone:"blue",points:["Trumvolym 75 L","Avfallsbehållare 11 L","Separat avfallsuppsamling"]},
- "CLEAN 11":{intro:"Omsluten modell i två färger.",badge:"2 färger",tone:"dark",points:["Helsluten konstruktion","Blått och grönt utförande","Material: plast"]}
+ "CLEAN 10":{intro:"Rymlig och omsluten.",badge:"76 L",tone:"gold",points:["Kammarvolym 76 L","Avfallsbehållare 13 L","Rörelse- och viktsensorer"]},
+ "CLEAN 07":{intro:"Öppen och rymlig.",badge:"75 L",tone:"blue",points:["Trumvolym 75 L","Avfallsbehållare 11 L","Separat avfallsuppsamling"]},
+ "CLEAN 11":{intro:"Omsluten design.",badge:"2 färger",tone:"dark",points:["Helsluten konstruktion","Blått eller grönt","Plastkonstruktion"]}
  };
  const curated=model?editorial[model]:undefined;
  const specs=specifications(productFields(product),product.descriptionHtml).filter(s=>/kapacitet|volym|kattvikt|sensor|ljudnivå|anslutning|mått|material|avfallsbehållare/i.test(s.label)&&s.value.length<=34&&s.label.length+s.value.length<=44&&!/^(okänt|ej angivet|ej specificerat|saknas)$/i.test(s.value.trim())).slice(0,5);
  const points=curated?.points||specs.map(s=>s.label+": "+s.value);
  return <article className="pawlira-model-guide-card" key={product.id}>
- <Link href={path(product)} className="pawlira-model-guide-photo" aria-label={title}><Photo image={picture(product)} alt={title}/>{curated&&<span className={"pawlira-model-badge pawlira-model-badge-"+curated.tone}><small>PAWLIRA</small><strong>{curated.badge}</strong><small>MODELLFAKTA</small></span>}</Link>
- <div className="pawlira-model-guide-copy"><CatalogPrice product={product} showStock={false}/><h3><Link href={path(product)}>{title}</Link></h3>{curated&&<p>{curated.intro}</p>}
+ <Link href={path(product)} className="pawlira-model-guide-photo" aria-label={title}><Photo image={picture(product)} alt={title}/><span className={"pawlira-model-badge pawlira-model-badge-"+(curated?.tone||"dark")}><small>PAWLIRA</small><strong>{curated?.badge||"CLEAN"}</strong><small>{curated?"MODELLFAKTA":"MODELLSERIE"}</small></span></Link>
+ <div className="pawlira-model-guide-copy"><CatalogPrice product={product} showStock={false}/><h3><Link href={path(product)}>{title}</Link></h3>{curated?<p>{curated.intro}</p>:<p>Självrengörande kattlåda.</p>}
  {points.length>0&&<ul>{points.map(point=><li key={point}><span className="pawlira-model-guide-check"><LuCheck size={12}/></span><span>{point}</span></li>)}</ul>}
  <Link href={path(product)} className="btn btn-primary rounded-full pawlira-model-guide-cta">Visa produkt</Link></div></article>})}</div>
  <div className="pawlira-model-guide-actions"><Link href={"/compare?c="+encodeURIComponent(group.category.handle)} className="btn btn-outline-primary rounded-full">Jämför modeller</Link><Link href={collectionPath(group.category)} className="btn btn-outline-primary rounded-full">Visa alla kattlådor</Link></div>
@@ -78,7 +78,7 @@ export default async function HomeSections(){
  const featuredLitter=litter?.products.find(p=>p.availableForSale&&picture(p))||litter?.products.find(p=>picture(p));
  const engineeringModel=featuredLitter?await getProduct(featuredLitter.handle).catch(()=>undefined):undefined;
  const tech=engineeringModel?hotspotSpecifications(productFields(engineeringModel)):[];
- const guideModels=litter?await Promise.all(litter.products.filter(p=>picture(p)).slice(0,3).map(async p=>await getProduct(p.handle).catch(()=>p)||p)):[];
+ const guideModels=litter?await Promise.all(litter.products.filter(p=>picture(p)&&p.availableForSale).slice(0,4).map(async p=>await getProduct(p.handle).catch(()=>p)||p)):[];
  return <div className="pawlira-home-content pawlira-restored-home">
  <section className="container pawlira-home-offer" aria-label="Fri frakt"><div className="pawlira-home-offer-inner"><div className="pawlira-offer-heading"><h2>Fri frakt inom EU</h2><p>På alla beställningar</p></div><div className="pawlira-home-offer-action"><p>Upptäck smarta produkter för kattens vardag.</p><Link href="/products" className="btn btn-primary rounded-full">Handla nu</Link></div></div></section>
  {available.length>0&&<div className="pawlira-band pawlira-band-white"><section id="kategorier" className="container pawlira-home-section scroll-mt-36"><Heading eyebrow="" title="Kategorier"/><div className="pawlira-home-categories">{available.map(group=><CategoryCard key={group.category.handle} group={group}/>)}</div></section></div>}
