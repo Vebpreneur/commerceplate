@@ -106,3 +106,18 @@
  .pawlira-restored-home .pawlira-routine-copy{padding:10px 22px 24px}
  .pawlira-restored-home .pawlira-routine-copy p{margin:10px 0 18px}
 }
+
+/* Repair inherited dark-footer typography and standardize interaction states. */
+body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-copy{display:flex;flex-direction:column;gap:4px;min-width:0;opacity:1!important;visibility:visible!important}
+body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-title{display:block;color:#242222!important;-webkit-text-fill-color:#242222!important;font-size:clamp(15px,1.35vw,19px);font-weight:600;line-height:1.3}
+body .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-description{display:block;color:#52504d!important;-webkit-text-fill-color:#52504d!important;font-size:13px;line-height:1.45}
+body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible){background:#242222!important;border-color:#242222!important}
+body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible) .pawlira-service-title,body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible) .pawlira-service-description{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.pawlira-restored-home .pawlira-hotspot-model-link:is(:hover,:focus-visible),.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button:is(:hover,:focus-visible,[aria-pressed=true]){background:#242222!important;color:#fff!important;border-color:#242222!important}
+.pawlira-restored-home .pawlira-hotspot-model-link:is(:hover,:focus-visible) *,.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button:is(:hover,:focus-visible,[aria-pressed=true])>span:last-child{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-interactive{align-items:stretch}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{justify-content:center;align-self:stretch}
+.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.25;margin:0 12px}
+.pawlira-restored-home .pawlira-routine-art img{transform:scale(1.38);object-position:center 55%}
+body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link{color:#242222!important;-webkit-text-fill-color:#242222!important}
+@media(max-width:767px){.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.3;margin:0 10px}}

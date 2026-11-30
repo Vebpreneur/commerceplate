@@ -15,7 +15,7 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
     {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen fraktavgift på svenska beställningar.",href:"/shipping-policy"},
     {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Information om returer och ångerrätt.",href:"/refund-policy"},
     {Icon:LuHeadphones,title:"Kundservice",text:"Hjälp med produktval och beställningar.",href:"/contact"}
-   ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><span className="pawlira-footer-service-icon"><Icon size={34} strokeWidth={1.5} aria-hidden="true"/></span><div><h3>{title}</h3><p>{text}</p></div><span className="pawlira-footer-service-arrow"><LuChevronRight size={13} strokeWidth={2.5} aria-hidden="true"/></span></Link>)}
+   ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><span className="pawlira-footer-service-icon"><Icon size={34} strokeWidth={1.5} aria-hidden="true"/></span><div className="pawlira-service-copy"><span className="pawlira-service-title">{title}</span><span className="pawlira-service-description">{text}</span></div><span className="pawlira-footer-service-arrow"><LuChevronRight size={13} strokeWidth={2.5} aria-hidden="true"/></span></Link>)}
   </div>
  </section>
  </div></div><div className="container pawlira-footer-main">
