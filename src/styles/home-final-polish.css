@@ -165,3 +165,15 @@ body .pawlira-hero-shortcut:hover .pawlira-shortcut-arrow,body .pawlira-footer .
 .pawlira-restored-home .pawlira-routine-copy{padding-top:10px}
 @media(max-width:767px){.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.35;margin:8px 12px 0}}
 @media(prefers-reduced-motion:reduce){body .pawlira-hero-shortcut,body .pawlira-footer .pawlira-footer-confidence-item,body .pawlira-footer .pawlira-footer-service-arrow{transition:none}}
+
+/* Compact home FAQ: use the established type scale, not oversized accordion headings. */
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-main{max-width:920px}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark h2{font-size:var(--pawlira-type-h2,38px)!important;font-weight:500!important;line-height:1.14!important;letter-spacing:-.035em!important;margin-bottom:28px!important}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-header{font-size:18px!important;font-weight:500!important;line-height:1.45!important;letter-spacing:-.015em!important;padding:19px 0;min-height:56px}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-inner,body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-inner p{font-size:var(--pawlira-type-body,16px)!important;line-height:1.62!important;letter-spacing:normal!important;color:#525252!important}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-icon{width:16px;height:16px;flex-shrink:0}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .pawlira-accordion{border-bottom-color:var(--pawlira-neutral-line,#e8e4de)!important}
+@media(max-width:767px){
+ body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark h2{margin-bottom:20px!important}
+ body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-header{font-size:16px!important;padding:15px 0;min-height:52px;gap:12px}
+}
