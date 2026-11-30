@@ -717,3 +717,17 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
 @media(max-width:767px){
  .pawlira-restored-home .pawlira-spotlight-content{gap:12px}
 }
+
+/* Home editorial interlude: a buying decision, not another product grid. */
+.pawlira-restored-home .pawlira-home-decision-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,4vw,60px);background:#f3efe6;border-radius:20px;overflow:hidden;padding:clamp(24px,4vw,56px);min-height:290px}
+.pawlira-restored-home .pawlira-home-decision-copy{max-width:490px}
+.pawlira-restored-home .pawlira-home-decision-copy h2{font-size:clamp(28px,3vw,44px)!important;line-height:1.13!important;letter-spacing:-.04em!important;margin:0}
+.pawlira-restored-home .pawlira-home-decision-copy p{font-size:16px;line-height:1.65;color:#514b43;margin:18px 0 24px;max-width:45ch}
+.pawlira-restored-home .pawlira-home-decision-copy .btn{display:inline-flex;align-items:center;gap:12px}
+.pawlira-restored-home .pawlira-home-decision-art{position:relative;min-width:0;height:clamp(240px,27vw,380px)}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-home-decision-inner{grid-template-columns:1fr;gap:8px;padding:24px;border-radius:16px}
+ .pawlira-restored-home .pawlira-home-decision-art{order:-1;height:clamp(170px,55vw,260px)}
+ .pawlira-restored-home .pawlira-home-decision-copy h2{font-size:28px!important}
+ .pawlira-restored-home .pawlira-home-decision-copy p{font-size:15px;margin:12px 0 18px}
+}
