@@ -20,7 +20,7 @@ const principles=[
 export default function About(){
  return <div className="pawlira-about-launch">
   <PawliraPageHero title="Om Pawlira" className="pal-standard-hero">
-   <div className="pal-hero-art"><Image src="/images/product-trio-transparent.webp" alt="" fill sizes="(max-width:767px) 42vw, 36vw" className="object-contain" priority/></div>
+   <div className="pal-hero-logo"><Image src="/images/pawlira-logo-black.svg" alt="Pawlira – Smart Pet Care" width={300} height={89} unoptimized priority/></div>
   </PawliraPageHero>
   <section className="pal-wrap pal-section">
    <div className="pal-story">
@@ -40,17 +40,17 @@ export default function About(){
   </div></section>
   <section className="pal-wrap pal-section">
    <div className="pal-brand">
-    <div className="pal-brand-heading"><Image src="/images/pawlira-logo-white.svg" alt="Pawlira – Smart Pet Care" width={224} height={67} unoptimized/><h2>Vad vi står för</h2></div>
+    <div className="pal-brand-heading"><h2>Vad vi står för</h2></div>
     <div className="pal-principles">{principles.map(({title,text})=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
    </div>
   </section>
-  <section className="pal-wrap pal-section pal-ambition">
-   <div className="pal-ambition-art"><Image src="/images/product-flow-transparent.webp" alt="" fill sizes="(max-width:767px) 75vw, 42vw" className="object-contain"/></div>
-   <div><h2>Vår ambition</h2><div className="pal-prose">
+  <section className="pal-wrap pal-section pal-story pal-ambition">
+   <h2>Vår ambition</h2>
+   <div className="pal-prose">
     <p>Vi vill utveckla Pawlira till en naturlig destination för kattägare som söker smartare och mer genomtänkta lösningar för vardagen.</p>
     <p>Genom att kontinuerligt utveckla vårt sortiment, förbättra produktinformationen och lyssna på våra kunders behov vill vi skapa en bättre köpupplevelse före, under och efter varje beställning.</p>
     <p>Vår ambition är enkel – att göra modern kattvård mer tillgänglig, begriplig och användbar.</p>
-   </div></div>
+   </div>
   </section>
   <section className="pal-warm pal-section"><div className="pal-wrap pal-story">
    <h2>Teknik med omtanke.</h2>
