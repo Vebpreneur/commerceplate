@@ -79,7 +79,7 @@ function PolicySummary({kind}:{kind:PolicyKind}){
  <div><h3>Ångerrätt och retur</h3><p>Som konsument har du normalt 14 dagars ångerrätt vid distansköp. Vid vanlig ånger står du för den direkta returfrakten. <Link href="/refund-policy">Läs returvillkoren</Link>.</p></div>
  <div><h3>Reklamation</h3><p>Du kan normalt reklamera fel på varan i tre år enligt svensk konsumentköplag. Vid godkänd reklamation står du inte för nödvändiga returkostnader.</p></div>
  </div></section>;
- if(kind==="refundPolicy")return <section className="pawlira-policy-summary"><h2>Så fungerar en retur</h2><div className="pawlira-policy-steps">
+ if(kind==="refundPolicy")return <section className="pawlira-policy-summary"><h2>Så fungerar en retur</h2><p><Link className="underline" href="/angra-kop">Ångra köp här – ångerfunktion och standardformulär</Link></p><div className="pawlira-policy-steps">
  <div><span>01</span><div><h3>Meddela oss</h3><p>Kontakta <Link href="/contact">kundservice</Link> på info@pawlira.se inom ångerfristen och ange ditt ordernummer och vilka varor det gäller.</p></div></div>
  <div><span>02</span><div><h3>Skicka tillbaka varan</h3><p>Följ returinstruktionerna och skicka tillbaka varan senast 14 dagar efter att du meddelat oss om ånger. Du betalar den direkta returfrakten när du ångrar köpet.</p></div></div>
  <div><span>03</span><div><h3>Återbetalning</h3><p>Återbetalning sker enligt ångerrättsreglerna, normalt senast 14 dagar efter ångermeddelandet. Vi får avvakta tills varan kommit tillbaka eller du visat att den skickats.</p></div></div>
