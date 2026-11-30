@@ -1,7 +1,7 @@
 import Logo from "@/components/Logo";
 import type {NavigationCategory} from "@/lib/shopify/navigation";
 import Link from "next/link";
-import {LuArrowUpRight as FiArrowUpRight,LuTruck,LuHeadphones,LuRotateCcw} from "react-icons/lu";
+import {LuArrowUpRight as FiArrowUpRight,LuTruck,LuHeadphones,LuRotateCcw,LuChevronRight} from "react-icons/lu";
 const information=[{title:"Leverans",url:"/shipping-policy"},{title:"Retur och ångerrätt",url:"/refund-policy"},{title:"Köpvillkor",url:"/terms-services"},{title:"Integritetspolicy",url:"/privacy-policy"}];
 const discover=[{title:"Guider",url:"/guider"},{title:"Köpguide",url:"/kopguide"},{title:"Jämför modeller",url:"/compare"}];
 function FooterLinks({title,items}:{title:string;items:{title:string;url:string}[]}){
@@ -15,7 +15,7 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
     {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen fraktavgift på svenska beställningar.",href:"/shipping-policy"},
     {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Information om returer och ångerrätt.",href:"/refund-policy"},
     {Icon:LuHeadphones,title:"Kundservice",text:"Hjälp med produktval och beställningar.",href:"/contact"}
-   ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><Icon size={28} strokeWidth={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div><FiArrowUpRight size={19} strokeWidth={1.5} aria-hidden="true"/></Link>)}
+   ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><span className="pawlira-footer-service-icon"><Icon size={34} strokeWidth={1.5} aria-hidden="true"/></span><div><h3>{title}</h3><p>{text}</p></div><span className="pawlira-footer-service-arrow"><LuChevronRight size={13} strokeWidth={2.5} aria-hidden="true"/></span></Link>)}
   </div>
  </section>
  </div></div><div className="container pawlira-footer-main">

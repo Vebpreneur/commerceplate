@@ -45,3 +45,46 @@
  .pawlira-footer .pawlira-footer-confidence-grid{gap:8px}
  .pawlira-footer .pawlira-footer-confidence-item{padding:14px!important;border-radius:12px}
 }
+
+/* Final visual system: white section canvas, paper used only within surfaces. */
+.pawlira-restored-home .pawlira-home-spotlight-band,.pawlira-restored-home .pawlira-home-faq-band{background:#fff}
+.pawlira-restored-home .pawlira-home-decision-copy{background:var(--pawlira-paper,#faf8f3)}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{background:#fff;border-color:var(--pawlira-neutral-line,#e8e4de);justify-content:center;gap:16px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-stage{border:0}
+.pawlira-restored-home .pawlira-hotspot-icon{background:var(--pawlira-paper,#faf8f3);border:0}
+.pawlira-restored-home .pawlira-home-hotspot-spec{background:var(--pawlira-paper,#faf8f3)}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-model{margin-top:12px;padding-top:16px}
+.pawlira-restored-home .pawlira-hotspot-model-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--pawlira-neutral-line,#e8e4de);border-radius:14px;color:#242222;text-decoration:none;background:#fff}
+.pawlira-restored-home .pawlira-hotspot-model-link:hover{background:var(--pawlira-paper,#faf8f3);border-color:#242222}
+.pawlira-restored-home .pawlira-hotspot-model-name{font-size:17px;font-weight:600;letter-spacing:-.025em}
+.pawlira-restored-home .pawlira-hotspot-model-action{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-interactive{border-radius:20px;overflow:hidden;border-color:var(--pawlira-neutral-line,#e8e4de)}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{background:var(--pawlira-paper,#faf8f3);padding:clamp(24px,4vw,56px);gap:18px}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-photo{background:#fff}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button{border-radius:14px;background:#fff}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button[aria-pressed=true]{background:var(--pawlira-paper,#faf8f3);border-color:#242222}
+.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-cta{min-height:48px}
+.pawlira-footer .pawlira-footer-service-band{background:var(--pawlira-paper,#faf8f3);padding-block:32px;border-bottom:0}
+.pawlira-footer .pawlira-footer-confidence-grid{gap:22px}
+.pawlira-footer .pawlira-footer-confidence-item{min-width:0;min-height:108px;grid-template-columns:88px minmax(0,1fr) 22px;gap:12px;padding:12px 16px 12px 10px!important;background:#fff;color:#242222!important;border:1px solid #e8e4de!important;border-radius:20px;box-shadow:0 6px 20px #1716150a}
+.pawlira-footer .pawlira-footer-confidence-item h3{color:#242222!important;font-size:clamp(15px,1.35vw,19px)!important;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.pawlira-footer .pawlira-footer-confidence-item p{color:#52504d!important;font-size:13px;line-height:1.45}
+.pawlira-footer .pawlira-footer-service-icon{display:grid;place-items:center;width:72px;height:72px;margin-inline:auto;border-radius:12px;background:var(--pawlira-paper,#faf8f3);color:#242222}
+.pawlira-footer .pawlira-footer-service-arrow{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#242222;color:#fff}
+.pawlira-footer .pawlira-footer-confidence-item:hover{background:#faf8f3;border-color:#d4d4d4!important;box-shadow:0 8px 24px #17161512}
+.pawlira-footer .pawlira-footer-confidence-item:hover h3{text-decoration:none}
+.pawlira-footer .pawlira-footer-confidence-item:focus-visible{outline-color:#242222}
+@media(max-width:1023px){
+ .pawlira-footer .pawlira-footer-confidence-grid{gap:12px}
+ .pawlira-footer .pawlira-footer-confidence-item{grid-template-columns:56px minmax(0,1fr) 18px;gap:8px;padding:10px 8px!important}
+ .pawlira-footer .pawlira-footer-service-icon{width:52px;height:52px}
+ .pawlira-footer .pawlira-footer-service-icon svg{width:28px;height:28px}
+}
+@media(max-width:767px){
+ .pawlira-footer .pawlira-footer-confidence-grid{gap:10px}
+ .pawlira-footer .pawlira-footer-confidence-item{min-height:76px;grid-template-columns:64px minmax(0,1fr) 22px;padding:8px 12px!important;border-radius:20px}
+ .pawlira-footer .pawlira-footer-service-icon{width:56px;height:56px}
+ .pawlira-footer .pawlira-footer-service-band{padding-block:24px}
+ .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{padding:24px;gap:12px}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{gap:12px}
+}
