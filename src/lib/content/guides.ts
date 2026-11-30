@@ -23,12 +23,79 @@ export const guideArticles:GuideArticle[]=[
   {title:"Kontrollera pump och underhåll",paragraphs:["Se hur pumpen tas loss och rengörs. Låg vattennivå eller beläggningar kan påverka driften. Koppla från strömmen och följ manualen innan du rengör eller hanterar pumpen."]},
   {title:"Låt katten vänja sig",paragraphs:["Ställ gärna fontänen bredvid kattens vanliga vattenskål i början och låt katten utforska den själv. Behåll tillgång till färskt vatten medan katten vänjer sig vid den nya lösningen."]}
  ]},
- {slug:"introducera-ny-kattprodukt",title:"Så introducerar du en ny kattprodukt",description:"Introducera en ny kattlåda, foderautomat eller vattenfontän i lugn takt och följ alltid produktens instruktioner.",summary:"Låt katten utforska den nya produkten i sin egen takt och behåll trygga rutiner under introduktionen.",category:"Vardag och introduktion",readTime:"4 min",introduction:"En ny produkt kan innebära nya ljud, dofter och rörelser. En lugn introduktion ger katten möjlighet att bekanta sig med förändringen utan att pressas.",sections:[
-  {title:"Läs manualen innan du börjar",paragraphs:["Kontrollera säkerhetsanvisningar, rekommenderad placering och hur produkten ska sättas ihop. Aktivera inte automatiska funktioner innan du följt tillverkarens anvisningar för introduktion."]},
-  {title:"Låt den nya produkten stå framme",paragraphs:["Placera produkten på en lugn plats och låt katten själv undersöka den. Om det går, låt den tidigare lösningen finnas kvar under en övergångsperiod så att katten inte tvingas använda det nya föremålet direkt."]},
-  {title:"Behåll bekanta rutiner",paragraphs:["Undvik att ändra flera saker samtidigt. Behåll vanliga mat- och rengöringsrutiner medan katten lär känna den nya produkten. Använd inte godis, mat eller andra lockmedel på ett sätt som strider mot produktens instruktioner."]},
-  {title:"Följ kattens signaler",paragraphs:["Ge katten tid och avbryt introduktionen om den verkar rädd eller undviker platsen. Om du är orolig för kattens beteende eller välmående, rådgör med veterinär."]}
- ]},
+ {
+  "slug": "introducera-ny-kattprodukt",
+  "title": "Så vänjer du katten vid en ny automatisk produkt",
+  "description": "En praktisk steg-för-steg-guide för att introducera självrengörande kattlådor, foderautomater och vattenfontäner.",
+  "summary": "Förbered hemmet, behåll trygga rutiner och introducera nya funktioner stegvis.",
+  "category": "Tillvänjning",
+  "readTime": "4 min",
+  "introduction": "En ny kattlåda, foderautomat eller vattenfontän kan innebära nya ljud, dofter och rörelser. Målet är att katten ska känna sig trygg och kunna välja själv, inte att den ska använda produkten så snabbt som möjligt. Anpassa stegen nedan efter kattens beteende och produktens manual.",
+  "sections": [
+    {
+      "title": "1. Förbered hemmet",
+      "paragraphs": [
+        "Läs manualen innan du monterar produkten. Kontrollera placering, strömförsörjning och eventuella vikt- och åldersgränser. En automatisk kattlåda kan ha särskilda begränsningar för kattungar och små katter. Använd inte automatiken om katten inte uppfyller kraven.",
+        "Välj en lugn plats där katten kan närma sig produkten och lämna den utan att bli trängd. Undvik att samtidigt ändra alla matplatser, byta strö och förändra andra vardagsrutiner."
+      ],
+      "bullets": [
+        "Kontrollera att produkten står stabilt och är korrekt monterad.",
+        "Behåll den gamla kattlådan, matskålen eller vattenskålen.",
+        "Läs hur automatiska funktioner aktiveras och stängs av."
+      ]
+    },
+    {
+      "title": "2. Låt katten undersöka produkten",
+      "paragraphs": [
+        "Låt katten nosa och undersöka produkten på eget initiativ. Om manualen tillåter det kan en ny kattlåda introduceras utan aktiv rengöringscykel. Tvinga aldrig in katten i en låda och håll den inte kvar vid en produkt som den försöker lämna.",
+        "En del katter närmar sig direkt, andra behöver flera dagar eller längre. Utgå från beteendet i stället för en fast tidsplan. Belöna lugnt och frivilligt utforskande på avstånd från rörliga delar."
+      ]
+    },
+    {
+      "title": "3. Självrengörande kattlådor",
+      "paragraphs": [
+        "Behåll den vanliga kattlådan ren och tillgänglig under hela övergången. Använd en strötyp som både katten känner igen och den nya modellen uttryckligen stödjer. Om ströet behöver bytas kan även den förändringen behöva göras gradvis.",
+        "När katten använder den nya lådan avslappnat kan du introducera rengöringscykeln enligt manualen. Kör inte en cykel medan katten är i lådan eller nära rörliga delar. Observera kattens reaktion på ljudet från tryggt avstånd och gå tillbaka ett steg om den blir rädd.",
+        "Kontrollera avfallsbehållaren och ströbädden regelbundet. Ta inte bort den gamla lådan förrän katten använder den nya pålitligt. I hem med flera katter behöver varje individ ha tillgång till en trygg toalettplats."
+      ]
+    },
+    {
+      "title": "4. Foderautomater",
+      "paragraphs": [
+        "Använd först ett välbekant foder som passar automatens angivna foderstorlek och typ. Behåll de ordinarie måltiderna medan katten bekantar sig med behållaren och skålen.",
+        "Testa utmatningen under uppsikt enligt manualen. Kontrollera den verkliga mängden foder, eftersom en portionsinställning inte alltid motsvarar ett visst antal gram. Se att katten äter som vanligt innan du börjar förlita dig på schemalagda måltider.",
+        "Har du flera katter behöver du kontrollera vem som faktiskt äter. En gemensam automat garanterar inte att varje katt får sin individuella portion."
+      ]
+    },
+    {
+      "title": "5. Vattenfontäner",
+      "paragraphs": [
+        "Placera fontänen där katten kan dricka ostört och behåll en vanlig skål med friskt vatten. Rengör och förbered fontänen enligt manualen före första användningen.",
+        "Vattenflöde och pumpljud kan vara ovana. Låt katten undersöka fontänen utan att lyfta fram den eller blockera vägen bort. Följ instruktionerna för drift och kör aldrig pumpen torr.",
+        "Byt vatten och rengör fontänen regelbundet. Kontrollera att katten faktiskt dricker; en ny fontän ersätter inte behovet av tillsyn eller andra tillgängliga vattenkällor."
+      ]
+    },
+    {
+      "title": "6. Följ kattens signaler",
+      "paragraphs": [
+        "En avslappnad katt som frivilligt närmar sig produkten, använder den och fortsätter sina vanliga rutiner ger bättre vägledning än antalet dagar som gått. Om katten gömmer sig, undviker platsen eller blir rädd av ljudet är det klokt att minska förändringarna och ge mer tid.",
+        "Om katten slutar äta, dricka eller använda kattlådan, kontakta veterinär för råd. Upprepade försök att urinera utan att det kommer urin kan vara akut och kräver omedelbar veterinärvård."
+      ],
+      "bullets": [
+        "Gå vidare först när katten verkar bekväm.",
+        "Behåll fungerande alternativ vid bakslag.",
+        "Avbryt användning vid felmeddelanden eller oväntade rörelser."
+      ]
+    },
+    {
+      "title": "7. När den nya rutinen fungerar",
+      "paragraphs": [
+        "När katten använder produkten regelbundet kan du gradvis anpassa vardagen. Fortsätt kontrollera mat, vatten, toalettvanor, rengöring och produktens funktion varje dag. Automatik är ett hjälpmedel, inte en ersättning för omsorg.",
+        "Spara manualen och kontrollera vilka reservdelar och förbrukningsartiklar som passar modellen. Om du behöver hjälp med inställningar eller produktens funktion kan du kontakta Pawliras kundservice."
+      ]
+    }
+  ]
+},
  {slug:"rengora-automatiska-kattprodukter",title:"Rengöring och skötsel av automatiska kattprodukter",description:"Följ tillverkarens instruktioner för rengöring av kattlådor, foderautomater och vattenfontäner.",summary:"Håll produkten ren utan att skada motorer, elektronik, sensorer eller ytskikt.",category:"Skötsel och underhåll",readTime:"5 min",introduction:"Regelbunden skötsel hjälper produkten att fungera som avsett. Rengöringsmetod och intervall varierar mellan modeller, så manualen är alltid den viktigaste källan.",sections:[
   {title:"Gör produkten strömlös när instruktionen säger det",paragraphs:["Koppla från strömmen innan du rengör eller tar loss delar när manualen kräver det. Håll motorer, nätadaptrar, kontakter och elektronik torra om tillverkaren inte uttryckligen anger något annat."]},
   {title:"Rengör löstagbara delar på rätt sätt",paragraphs:["Kontrollera vilka delar som får sköljas, diskas eller torkas av. Använd endast rekommenderade rengöringsmedel och låt delarna torka enligt instruktionen innan du sätter ihop produkten igen."]},
