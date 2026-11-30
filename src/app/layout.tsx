@@ -9,7 +9,7 @@ import Header from "@/partials/Header";
 import Providers from "@/partials/Providers";
 import {getStoreNavigation,getMenuFavorites} from "@/lib/shopify/navigation";
 import "@/styles/main.css";
-import { GoogleTagManager } from "@next/third-parties/google";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [categories,favorites] = await Promise.all([getStoreNavigation(),getMenuFavorites()]);
@@ -19,10 +19,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html suppressHydrationWarning={true} lang="sv">
-      {/* google tag manager */}
-      {config.google_tag_manager.enable && (
-        <GoogleTagManager gtmId={config.google_tag_manager.gtm_id} />
-      )}
 
       <head>
         {/* responsive meta */}
@@ -74,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <main className="grow">{children}</main>
           <Footer categories={categories} />
         </Providers>
+        <AnalyticsConsent />
         <TwSizeIndicator />
       </body>
     </html>
