@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Footer categories={categories} />
         </Providers>
         <AnalyticsConsent />
-        {process.env.PAWLIRA_ASSISTANT_ENABLED === "true" && <PawliraAssistant />}
+        {(process.env.PAWLIRA_ASSISTANT_ENABLED === "true" || process.env.VERCEL_ENV === "preview") && <PawliraAssistant />}
         <TwSizeIndicator />
       </body>
     </html>
