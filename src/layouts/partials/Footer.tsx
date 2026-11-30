@@ -1,8 +1,9 @@
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import Logo from "@/components/Logo";
 import type {NavigationCategory} from "@/lib/shopify/navigation";
 import Link from "next/link";
 import {LuArrowUpRight as FiArrowUpRight,LuTruck,LuHeadphones,LuRotateCcw,LuChevronRight} from "react-icons/lu";
-const information=[{title:"Leverans",url:"/shipping-policy"},{title:"Retur och ångerrätt",url:"/refund-policy"},{title:"Köpvillkor",url:"/terms-services"},{title:"Integritetspolicy",url:"/privacy-policy"}];
+const information=[{title:"Leverans",url:"/shipping-policy"},{title:"Retur och ångerrätt",url:"/refund-policy"},{title:"Köpvillkor",url:"/terms-services"},{title:"Integritetspolicy",url:"/privacy-policy"},{title:"Cookiepolicy",url:"/cookiepolicy"}];
 const discover=[{title:"Guider",url:"/guider"},{title:"Köpguide",url:"/kopguide"},{title:"Jämför modeller",url:"/compare"}];
 function FooterLinks({title,items}:{title:string;items:{title:string;url:string}[]}){
  return <div><h3>{title}</h3><ul>{items.map(item=><li key={item.url}><Link href={item.url}>{item.title}<FiArrowUpRight size={16} strokeWidth={1.5}/></Link></li>)}</ul></div>;
@@ -12,7 +13,7 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
  <section className="pawlira-footer-confidence" aria-label="Leverans, returer och kundservice">
   <div className="pawlira-footer-confidence-grid">
    {[
-    {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen fraktavgift på svenska beställningar.",href:"/shipping-policy"},
+    {Icon:LuTruck,title:"Fri frakt inom EU",text:"Fri standardfrakt inom EU.",href:"/shipping-policy"},
     {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Information om returer och ångerrätt.",href:"/refund-policy"},
     {Icon:LuHeadphones,title:"Kundservice",text:"Hjälp med produktval och beställningar.",href:"/contact"}
    ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><span className="pawlira-footer-service-icon"><Icon size={34} strokeWidth={1.5} aria-hidden="true"/></span><div className="pawlira-service-copy"><span className="pawlira-service-title">{title}</span><span className="pawlira-service-description">{text}</span></div><span className="pawlira-footer-service-arrow"><LuChevronRight size={13} strokeWidth={2.5} aria-hidden="true"/></span></Link>)}
@@ -26,6 +27,6 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
  <FooterLinks title="Kundservice" items={[{title:"Kontakta oss",url:"/contact"},{title:"Vanliga frågor",url:"/faq"},...information.slice(0,2),{title:"Om Pawlira",url:"/about"}]}/>
  <FooterLinks title="Information" items={information.slice(2)}/>
  </div>
- <div className="pawlira-footer-bottom"><span>© {new Date().getFullYear()} Pawlira</span><div><Link href="/privacy-policy">Integritetspolicy</Link><Link href="/terms-services">Köpvillkor</Link></div><span>Sverige · Svenska · SEK</span></div>
+ <div className="pawlira-footer-bottom"><span>© {new Date().getFullYear()} Pawlira</span><div><Link href="/privacy-policy">Integritetspolicy</Link><Link href="/terms-services">Köpvillkor</Link><CookieSettingsButton/></div><span>Sverige · Svenska · SEK</span></div>
  </div></footer>;
 }
