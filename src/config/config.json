@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Pawlira",
-    "base_url": "https://pawlira.vercel.app/",
+    "base_url": "https://pawlira.se/",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/pawlira-icon.svg",
