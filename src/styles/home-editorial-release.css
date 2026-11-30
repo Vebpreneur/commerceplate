@@ -88,11 +88,11 @@ body .pawlira-choice-grid h3{font-size:clamp(18px,1.6vw,23px)!important;font-wei
 body .pawlira-choice-grid .pawlira-choice-lead h3{font-size:clamp(26px,2.5vw,36px)!important;line-height:1.1!important}
 body .pawlira-choice-card h3,body .pawlira-choice-card p,body .pawlira-choice-card .pawlira-choice-action{color:#fff!important;-webkit-text-fill-color:#fff!important}
 body .pawlira-choice-lead h3,body .pawlira-choice-lead p{color:#242222!important}
-.pawlira-choice-grid p{font-size:clamp(15px,1.2vw,18px);line-height:1.45;margin:0 0 16px}
+.pawlira-choice-grid p{font-size:var(--pawlira-home-body);line-height:var(--pawlira-home-body-leading);margin:0 0 16px}
 .pawlira-choice-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:8px;background:#080808;color:#fff;margin-bottom:8px;position:relative;flex:none}
 .pawlira-choice-lead-icon{background:#242222}
 .pawlira-choice-lead-icon:after{content:"";position:absolute;bottom:-4px;left:50%;width:9px;height:9px;background:#242222;transform:translateX(-50%) rotate(45deg);border-radius:1px}
-.pawlira-choice-action{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;font-size:clamp(16px,1.25vw,18px);font-weight:500}
+.pawlira-choice-action{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;font-size:var(--pawlira-home-action);font-weight:500}
 .pawlira-choice-action>span,.pawlira-choice-lead .pawlira-choice-action>span{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--pawlira-choice-accent);color:#242222!important;-webkit-text-fill-color:#242222!important}
 .pawlira-choice-grid>a:focus-visible{outline:2px solid #242222;outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.pawlira-choice-grid>a:hover{transform:scale(1.045);z-index:2}}
@@ -101,3 +101,49 @@ body .pawlira-choice-lead h3,body .pawlira-choice-lead p{color:#242222!important
 @media(prefers-reduced-motion:reduce){.pawlira-choice-grid>a{transition:none!important;transform:none!important}}
 /* Solid light actions invert without a white perimeter; outlined actions retain their border. */
 body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:is(:hover,:focus-visible){background:#242222!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;filter:none!important}
+
+/* HOME typography pilot. The approved dark guidance cards define the body
+   and action scale. Keep these tokens separate from the site-wide scale until
+   the homepage has been visually approved. */
+body:has(.pawlira-restored-home){
+ --pawlira-home-body:clamp(15px,1.2vw,18px);
+ --pawlira-home-body-leading:1.45;
+ --pawlira-home-action:clamp(16px,1.25vw,18px);
+ --pawlira-home-card-title:clamp(18px,1.6vw,23px);
+ --pawlira-home-feature-title:clamp(26px,2.5vw,36px);
+ --pawlira-home-heading:clamp(28px,3vw,44px);
+ --pawlira-home-meta:clamp(13px,1vw,15px);
+}
+body .pawlira-restored-home{--pawlira-home-heading:clamp(28px,3vw,44px)}
+body .pawlira-restored-home :is(.pawlira-home-section h2,.pawlira-home-brand-banner-content h2,.pawlira-home-faq-band .pawlira-faq-dark h2){
+ font-size:var(--pawlira-home-heading)!important;
+ font-weight:500!important;line-height:1.13!important;letter-spacing:-.035em!important;
+}
+body .pawlira-restored-home :is(.pawlira-choice-grid h3,.pawlira-model-guide-copy h3,.pawlira-home-category-caption h3,.pawlira-clean-product-info h3,.pawlira-hotspot-model-name){
+ font-size:var(--pawlira-home-card-title)!important;font-weight:600!important;line-height:1.22!important;letter-spacing:-.025em!important;
+}
+body .pawlira-restored-home :is(.pawlira-choice-grid .pawlira-choice-lead h3,.pawlira-spotlight-content h3,.pawlira-feature-showcase .pawlira-hotspot-popover h3){
+ font-size:var(--pawlira-home-feature-title)!important;font-weight:600!important;line-height:1.18!important;letter-spacing:-.025em!important;
+}
+body .pawlira-restored-home :is(.pawlira-model-guide-copy p,.pawlira-model-guide-copy li,.pawlira-section-description,.pawlira-choice-grid p,.pawlira-home-acclimation-copy p,.pawlira-spotlight-content>p,.pawlira-hotspot-popover p,.pawlira-home-brand-banner-description,.pawlira-home-offer-action p,.pawlira-home-faq-band .pawlira-faq-dark .accordion-inner,.pawlira-home-faq-band .pawlira-faq-dark .accordion-inner p),
+body:has(.pawlira-restored-home) .caat-integrated-hero-copy p,
+body:has(.pawlira-restored-home) .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-description{
+ font-size:var(--pawlira-home-body)!important;line-height:var(--pawlira-home-body-leading)!important;font-weight:400!important;letter-spacing:normal!important;
+}
+body .pawlira-restored-home :is(.pawlira-choice-action,.btn,.pawlira-home-brand-banner-cta,.pawlira-hotspot-model-action,.pawlira-hotspot-tabs button,.pawlira-spotlight-tabs button,.pawlira-text-link,.pawlira-faq-policy-link a),
+body:has(.pawlira-restored-home) .caat-integrated-hero-cta{
+ font-size:var(--pawlira-home-action)!important;font-weight:500!important;line-height:1.3!important;letter-spacing:normal!important;
+}
+body .pawlira-restored-home :is(.pawlira-catalog-price-value,.pawlira-clean-product-info .pawlira-catalog-price-value){font-size:var(--pawlira-home-body)!important;line-height:1.35!important;font-weight:600!important}
+body .pawlira-restored-home :is(.pawlira-spotlight-counter,.pawlira-catalog-stock,.pawlira-eyebrow,.pawlira-catalog-price-value>span){font-size:var(--pawlira-home-meta)!important}
+body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-header{font-size:var(--pawlira-home-card-title)!important;font-weight:500!important;line-height:1.4!important}
+body:has(.pawlira-restored-home) .pawlira-shortcut-copy>span{font-size:var(--pawlira-home-meta)!important;line-height:1.4}
+body:has(.pawlira-restored-home) :is(.pawlira-shortcut-copy strong,.pawlira-footer .pawlira-footer-confidence-item .pawlira-service-title){font-size:var(--pawlira-home-body)!important;font-weight:600!important;line-height:1.3!important}
+/* Compact labels stay legible in two-column mobile product cards; body copy
+   everywhere else retains the approved 15px minimum. */
+@media(max-width:767px){
+ body .pawlira-restored-home .pawlira-clean-product-info h3{font-size:16px!important}
+ body .pawlira-restored-home .pawlira-clean-product-info .pawlira-catalog-price-value{font-size:15px!important}
+ body .pawlira-restored-home :is(.pawlira-spotlight-tabs button,.pawlira-hotspot-tabs button){font-size:15px!important;white-space:normal;overflow-wrap:anywhere}
+ body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .accordion-header{font-size:18px!important}
+}
