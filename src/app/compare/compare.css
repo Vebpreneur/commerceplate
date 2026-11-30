@@ -71,3 +71,19 @@
 
 /* Repeat field titles in all model columns, preserving row alignment. */
 .pc-row{padding:16px 0}.pc-row dd.pc-grid{gap:0}.pc-row dd.pc-grid>div{padding:0 20px;min-width:0}.pc-row dd.pc-grid>div+div{padding-left:20px}.pc-cell-label{display:block;color:#171615;font-size:15px;font-weight:650;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em}.pc-group>h2{font-weight:600}.pc-row:nth-child(even){background:var(--pawlira-paper,#faf8f3)}.pc-row .pc-missing{font-size:14px}.pc-row .pawlira-detail-values dt{font-weight:600;color:#171615}.pc-categories button[aria-pressed=true]{background:#242222;color:#fff;box-shadow:none}.pc-category-check{color:#fff}.pc-categories button[aria-pressed=true] .pc-category-check{background:#242222}@media(max-width:767px){.pc-row{padding:12px 0}.pc-row dd.pc-grid>div,.pc-row dd.pc-grid>div+div{padding-inline:10px}.pc-cell-label{font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}.pc-row .pc-missing{font-size:12px}}
+
+/* Editorial introduction and comparison group hierarchy. */
+.pc-intro{text-align:center;max-width:760px;margin:0 auto clamp(42px,6vw,80px)}
+body .pc-page .pc-intro h2{font-size:clamp(28px,3vw,44px)!important;font-weight:500;line-height:1.13;letter-spacing:-.035em;text-align:center}
+.pc-intro>p{font-size:17px;line-height:1.6;max-width:58ch;margin:16px auto 24px;color:#625b53}
+.pc-intro-steps{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px}
+.pc-intro-steps span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#242222}
+.pc-intro-steps svg{flex:none}
+.pc-group>h2{display:flex;align-items:center;gap:12px;background:var(--pawlira-paper,#f8f6f1);padding:16px 20px;font-size:21px}
+.pc-group-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#242222;color:#fff;flex:none}
+.pc-row{padding-block:20px}
+.pc-cell-label{font-size:16px;font-weight:650}
+.pc-row:nth-child(even){background:var(--pawlira-paper,#f8f6f1)}
+.pc-categories button{transition:background-color .2s,color .2s,border-color .2s}
+@media(hover:hover) and (pointer:fine){.pc-categories button:not(:disabled):hover{background:#242222;color:#fff;border-color:#242222}.pc-model-select button:not(:disabled):hover{background:#242222;color:#fff;border-color:#242222}}
+@media(max-width:767px){.pc-intro{margin-bottom:36px}.pc-intro>p{font-size:15px;margin-block:12px 20px}.pc-intro-steps{gap:10px 14px}.pc-intro-steps span{font-size:12px}.pc-intro-steps svg{width:16px;height:16px}.pc-group>h2{font-size:17px;padding:12px;gap:9px}.pc-group-icon{width:34px;height:34px}.pc-group-icon svg{width:19px;height:19px}.pc-row{padding-block:15px}.pc-cell-label{font-size:13px}}

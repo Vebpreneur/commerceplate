@@ -3,7 +3,7 @@ import {useState,useTransition} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {useRouter} from "next/navigation";
-import {LuArrowUpRight,LuBox,LuCheck,LuChevronDown,LuPlus,LuX} from "react-icons/lu";
+import {LuArrowUpRight,LuBox,LuCheck,LuChevronDown,LuPlus,LuX,LuListChecks,LuSlidersHorizontal,LuPackage,LuLayers,LuGitCompare} from "react-icons/lu";
 import type {ProductField} from "@/lib/utils/productFields";
 import type {Specification} from "@/lib/utils/productSpecifications";
 import type {Product} from "@/lib/shopify/types";
@@ -46,12 +46,13 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
  const fields=[...new Map(products.flatMap(p=>p.fields.filter(f=>!["spec_json","faq"].includes(f.key))).map(f=>[f.key,f.title])).entries()];
  const details:Row[]=fields.filter(([key,title])=>!optionKeys.has(canonicalKey(title))&&!specs.some(([k])=>k===canonicalKey(title))&&!["pris","tillgänglighet"].includes(canonicalKey(title))).filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":optionLabel(title),detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:[...new Set(s.data?.fields.filter(f=>f.key===key).map(f=>f.value.trim()).filter(valid)||[])].join("\n\n")||null)}));
  const extra=category.products.find(p=>!selectedHandles.includes(p.handle));
- const groups=[{title:"Översikt",rows},{title:"Tekniska specifikationer",rows:technical},{title:"Produktdetaljer",rows:details}].map(g=>({...g,rows:onlyDifferences?g.rows.filter(knownDifference):g.rows})).filter(g=>g.rows.length);
+ const groups=[{title:"Översikt",rows,Icon:LuListChecks},{title:"Tekniska specifikationer",rows:technical,Icon:LuSlidersHorizontal},{title:"Produktdetaljer",rows:details,Icon:LuPackage}].map(g=>({...g,rows:onlyDifferences?g.rows.filter(knownDifference):g.rows})).filter(g=>g.rows.length);
  const gridStyle={ "--pc-columns":slots.length } as React.CSSProperties;
  return <section className="container pc-page">
+  <div className="pc-intro"><h2>Hitta modellen som passar din katt</h2><p>Jämför upp till tre modeller sida vid sida. Se skillnader i pris, funktioner och tekniska specifikationer innan du bestämmer dig.</p><div className="pc-intro-steps"><span><LuLayers size={19}/> Välj kategori</span><span><LuGitCompare size={19}/> Välj modeller</span><span><LuListChecks size={19}/> Jämför detaljer</span></div></div>
   <h2>Välj kategori</h2>
   <div className="pc-categories">{categories.map(c=><button type="button" disabled={pending} key={c.handle} aria-pressed={c.handle===categoryHandle} onClick={()=>go(c.handle,c.products.slice(0,2).map(p=>p.handle))}><span className="pc-category-image">{c.image?.url?<Image src={c.image.url} alt="" fill sizes="100px" className="object-cover"/>:<LuBox size={24}/>}</span><span>{categoryTitle(c.title)}</span>{c.handle===categoryHandle&&<LuCheck className="pc-category-check" size={18}/>}</button>)}</div>
-  <div className="pc-toolbar"><div><h2>Välj modeller</h2><p>Jämför upp till tre modeller från samma kategori.</p></div>{extra&&slots.length<3&&<button type="button" disabled={pending} className="btn btn-outline-primary rounded-full pc-add" onClick={()=>go(categoryHandle,[...selectedHandles,extra.handle])}><LuPlus size={18}/> Lägg till modell</button>}</div>
+  <div className="pc-toolbar"><div><h2>Välj modeller</h2></div>{extra&&slots.length<3&&<button type="button" disabled={pending} className="btn btn-outline-primary rounded-full pc-add" onClick={()=>go(categoryHandle,[...selectedHandles,extra.handle])}><LuPlus size={18}/> Lägg till modell</button>}</div>
   <div className="pc-status" role="status" aria-live="polite">{pending?"Hämtar produktuppgifter…":slots.length+" modeller valda"}</div>
   {slots.length===3&&<p className="pc-mobile-hint">Svep i sidled för att se den tredje modellen, eller ta bort en modell.</p>}
   <div className="pc-scroll" aria-busy={pending} tabIndex={0} aria-label="Produktjämförelse">
@@ -62,7 +63,7 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
       <div className="pc-model-copy"><h3>{shortTitle(data?.title||summary?.title||handle)}</h3><p>{data?price(data)||"Ej tillgängligt":"Ej tillgängligt"}</p><Link className="btn btn-primary rounded-full pc-product-link" href={productHref(handle)}>Visa produkt <LuArrowUpRight size={16}/></Link></div>
     </article>})}</div>
     <div className="pc-difference"><label><input type="checkbox" checked={onlyDifferences} onChange={e=>setOnlyDifferences(e.target.checked)}/> Visa endast skillnader</label></div>
-    {groups.map(g=><section className="pc-group" key={g.title}><h2>{g.title}</h2><dl>{g.rows.map(row=><div className="pc-row" key={row.key}><dt className="sr-only">{row.label}</dt><dd className="pc-grid">{row.values.map((value,i)=><div key={slots[i].handle}><span className="sr-only">{shortTitle(slots[i].data?.title||slots[i].summary?.title||slots[i].handle)}: </span><span className="pc-cell-label" aria-hidden="true">{row.label}</span>{value?(row.detail?<FieldDetails value={value}/>:value):<span className="pc-missing">Ej angivet</span>}</div>)}</dd></div>)}</dl></section>)}
+    {groups.map(g=><section className="pc-group" key={g.title}><h2><span className="pc-group-icon"><g.Icon size={23} strokeWidth={1.6}/></span>{g.title}</h2><dl>{g.rows.map(row=><div className="pc-row" key={row.key}><dt className="sr-only">{row.label}</dt><dd className="pc-grid">{row.values.map((value,i)=><div key={slots[i].handle}><span className="sr-only">{shortTitle(slots[i].data?.title||slots[i].summary?.title||slots[i].handle)}: </span><span className="pc-cell-label" aria-hidden="true">{row.label}</span>{value?(row.detail?<FieldDetails value={value}/>:value):<span className="pc-missing">Ej angivet</span>}</div>)}</dd></div>)}</dl></section>)}
     {!groups.length&&<p className="pc-empty">Inga bekräftade skillnader i de tillgängliga uppgifterna. Visa alla uppgifter för att se hela jämförelsen.</p>}
    </div>
   </div>
