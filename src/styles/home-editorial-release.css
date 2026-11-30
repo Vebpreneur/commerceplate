@@ -62,3 +62,26 @@ body .pawlira-home-offer-action .btn:hover{background:#fff!important;color:#b91c
 .pawlira-home-acclimation-copy p{max-width:43ch}
 @media(min-width:768px) and (max-width:1199px){.pawlira-restored-home .pawlira-routine{grid-template-columns:1fr}.pawlira-restored-home .pawlira-routine-art{min-height:240px}.pawlira-restored-home .pawlira-routine-copy{padding:20px 24px 28px}}
 @media(max-width:767px){.pawlira-home-offer-inner{grid-template-columns:1fr;gap:12px;padding:18px}.pawlira-home-offer-action{padding:12px;flex-direction:column;gap:10px}.pawlira-model-guide-grid{grid-auto-columns:85%;gap:12px}.pawlira-model-guide-copy{padding:22px}.pawlira-restored-home .pawlira-routine{grid-template-columns:1fr}.pawlira-restored-home .pawlira-routine-art{min-height:230px;aspect-ratio:1.4}.pawlira-restored-home .pawlira-routine-copy{padding:18px 24px 26px}.pawlira-home-acclimation{grid-template-columns:1fr;gap:18px}.pawlira-home-acclimation-copy{padding:0 0 12px}.pawlira-home-acclimation-photo{aspect-ratio:1.35}}
+
+/* Editorial choice hub: one double-width light card, three charcoal cards. */
+.pawlira-restored-home .pawlira-choice>h2{text-align:center;margin:0 0 32px}
+.pawlira-choice-grid{display:grid;grid-template-columns:2.08fr repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pawlira-choice-grid>a{min-width:0;min-height:300px;border-radius:20px;text-decoration:none;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s}
+.pawlira-choice-lead{display:grid;grid-template-columns:1.1fr 1fr;background:var(--pawlira-paper,#faf8f3);color:#242222;border:1px solid var(--pawlira-neutral-line,#e8e4de)}
+.pawlira-choice-lead-copy,.pawlira-choice-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2vw,28px);gap:12px}
+.pawlira-choice-lead-copy{padding-right:0;z-index:1}
+.pawlira-choice-art{position:relative;min-width:0;align-self:stretch}
+.pawlira-choice-art img{object-position:center bottom;transform:scale(1.13);transform-origin:center bottom}
+.pawlira-choice-card{background:#242222;color:#fff;border:1px solid #242222}
+body .pawlira-choice-grid h3{font-size:clamp(19px,1.7vw,25px)!important;font-weight:600!important;line-height:1.16!important;letter-spacing:-.025em;margin:0}
+body .pawlira-choice-card h3,body .pawlira-choice-card p,body .pawlira-choice-card .pawlira-choice-action{color:#fff!important;-webkit-text-fill-color:#fff!important}
+body .pawlira-choice-lead h3,body .pawlira-choice-lead p{color:#242222!important}
+.pawlira-choice-grid p{font-size:14px;line-height:1.5;margin:0 0 12px}
+.pawlira-choice-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#101010;color:#fff;margin-bottom:4px}
+.pawlira-choice-action{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;font-size:14px;font-weight:600}
+.pawlira-choice-action>span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#242222;transition:transform .2s}
+.pawlira-choice-lead .pawlira-choice-action>span{background:#242222;color:#fff}
+@media(hover:hover){.pawlira-choice-grid>a:hover{box-shadow:0 8px 20px #00000014;transform:translateY(-2px);border-color:#777}.pawlira-choice-grid>a:hover .pawlira-choice-action>span{transform:translate(2px,-2px)}}
+@media(max-width:1099px){.pawlira-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pawlira-choice-lead{grid-column:1/-1;min-height:250px!important}.pawlira-choice-lead-copy{max-width:360px}.pawlira-choice-art img{transform:none}}
+@media(max-width:767px){.pawlira-restored-home .pawlira-choice>h2{text-align:left;margin-bottom:20px}.pawlira-choice-grid{grid-template-columns:1fr;gap:10px}.pawlira-choice-grid>a{min-height:0;border-radius:16px}.pawlira-choice-lead{grid-column:auto;min-height:220px!important}.pawlira-choice-lead-copy,.pawlira-choice-card{padding:20px;gap:10px}.pawlira-choice-lead-copy{padding-right:0}.pawlira-choice-card{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px}.pawlira-choice-icon{grid-row:1/4}.pawlira-choice-card p,.pawlira-choice-card .pawlira-choice-action{grid-column:2}.pawlira-choice-card p{margin:0}.pawlira-choice-card .pawlira-choice-action{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.pawlira-choice-grid>a,.pawlira-choice-action>span{transition:none!important;transform:none!important}}
