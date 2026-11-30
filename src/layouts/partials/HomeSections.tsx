@@ -37,7 +37,7 @@ function CategoryCard({group}:{group:Group}){
  </Link>;
 }
 function ProductRail({group}:{group:Group}){
- return <section className="container pawlira-home-section pawlira-home-product-rail"><div className="pawlira-section-heading pawlira-home-rail-heading"><h2>{group.category.title}</h2><Link href={collectionPath(group.category)} className="pawlira-text-link">Visa alla<FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
+ return <section className="container pawlira-home-section pawlira-home-product-rail"><div className="pawlira-section-heading pawlira-home-rail-heading"><h2>{group.category.title}</h2><Link href={collectionPath(group.category)} className="btn btn-outline-primary rounded-full pawlira-home-rail-all">Visa alla modeller<FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
   <MerchandiseRail products={group.products.slice(0,6)} label={group.category.title}/>
  </section>;
 }

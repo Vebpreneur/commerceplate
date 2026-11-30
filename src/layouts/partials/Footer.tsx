@@ -12,9 +12,9 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
  <section className="pawlira-footer-confidence" aria-label="Leverans, returer och kundservice">
   <div className="pawlira-footer-confidence-grid">
    {[
-    {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen leveransavgift på beställningar inom Sverige.",href:"/shipping-policy"},
-    {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Läs om hur returer och ångerrätt fungerar.",href:"/refund-policy"},
-    {Icon:LuHeadphones,title:"Hjälp när du behöver den",text:"Frågor om produkter eller beställningar? Kontakta vår kundservice.",href:"/contact"}
+    {Icon:LuTruck,title:"Fri frakt inom Sverige",text:"Ingen fraktavgift på svenska beställningar.",href:"/shipping-policy"},
+    {Icon:LuRotateCcw,title:"Retur och ångerrätt",text:"Information om returer och ångerrätt.",href:"/refund-policy"},
+    {Icon:LuHeadphones,title:"Kundservice",text:"Hjälp med produktval och beställningar.",href:"/contact"}
    ].map(({Icon,title,text,href})=><Link key={href} href={href} className="pawlira-footer-confidence-item"><Icon size={28} strokeWidth={1.5} aria-hidden="true"/><div><h3>{title}</h3><p>{text}</p></div><FiArrowUpRight size={19} strokeWidth={1.5} aria-hidden="true"/></Link>)}
   </div>
  </section>

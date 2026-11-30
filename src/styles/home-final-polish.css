@@ -1,0 +1,47 @@
+
+.pawlira-restored-home .pawlira-home-rail-all{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid #242222;color:#242222;background:transparent}
+.pawlira-restored-home .pawlira-home-rail-all:hover{background:#242222;color:#fff}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-inline{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-stage{aspect-ratio:1.55;border:1px solid #e8e4de;border-radius:20px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-stage>img{padding:18px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{background:#f8f6f1;border:1px solid #e8e4de;border-radius:20px;padding:clamp(24px,3vw,40px);gap:14px;backdrop-filter:none}
+.pawlira-restored-home .pawlira-hotspot-icon{display:grid;place-items:center;width:56px;height:56px;background:#fff;border:1px solid #e3ded5;border-radius:14px;color:#171615}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover h3{font-size:clamp(22px,2.1vw,30px)!important;font-weight:500!important;line-height:1.2!important}
+.pawlira-restored-home .pawlira-home-hotspot-spec{border:0;background:#fff;border-radius:12px;padding:14px 16px;margin:0}
+.pawlira-restored-home .pawlira-home-hotspot-spec span{display:block;font-size:12px;font-weight:600;color:#625b53;margin-bottom:5px}
+.pawlira-restored-home .pawlira-home-hotspot-spec p{margin:0;font-weight:500}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-model{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;margin-top:auto;border-color:#ded9d1;flex-wrap:wrap}
+.pawlira-restored-home .pawlira-hotspot-model-name{font-size:18px;font-weight:600}
+.pawlira-restored-home .pawlira-hotspot-model .btn{gap:9px;white-space:nowrap;padding-inline:20px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs{margin-top:16px;gap:12px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs button{border-radius:14px;justify-content:center;min-height:62px}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot[aria-pressed=false]::after{animation:none}
+.pawlira-restored-home .pawlira-home-brand-banner{align-items:center;background-image:linear-gradient(90deg,rgba(18,12,8,.78),rgba(18,12,8,.36) 43%,rgba(18,12,8,0) 76%),url('/images/pawlira-home-brand-banner.png')}
+.pawlira-restored-home .pawlira-home-brand-banner-content{padding-block:48px}
+.pawlira-restored-home .pawlira-home-brand-banner-content h2{margin-top:0;font-weight:500!important}
+.pawlira-restored-home .pawlira-home-brand-banner-cta{min-width:0;min-height:48px;padding-inline:28px;gap:16px;font-size:14px}
+.pawlira-restored-home .pawlira-home-brand-banner-cta svg{width:18px;height:18px}
+.pawlira-restored-home .pawlira-faq-dark .pawlira-white-link{color:#171615!important;border-bottom-color:#171615}
+.pawlira-restored-home .pawlira-faq-dark .pawlira-white-link svg{color:#171615!important}
+.pawlira-footer .pawlira-footer-service-band{background:#000;padding-block:30px;border-bottom:1px solid #ffffff30}
+.pawlira-footer .pawlira-footer-confidence-grid{gap:16px}
+.pawlira-footer .pawlira-footer-confidence-item{align-items:center;padding:18px!important;border:1px solid #ffffff25!important;border-radius:14px;transition:background-color .2s,border-color .2s}
+.pawlira-footer .pawlira-footer-confidence-item:hover{background:#151515;border-color:#ffffff60!important}
+.pawlira-footer .pawlira-footer-confidence-item h3{margin-bottom:5px}
+.pawlira-footer .pawlira-footer-main{padding-top:36px}
+@media(max-width:1023px){.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-inline{grid-template-columns:1fr}}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-home-rail-heading{align-items:flex-start;flex-wrap:wrap}
+ .pawlira-restored-home .pawlira-home-rail-heading h2{font-size:clamp(22px,6vw,28px)!important}
+ .pawlira-restored-home .pawlira-home-rail-all{min-height:40px;height:auto;padding-inline:14px;font-size:13px}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-stage{aspect-ratio:1.2;border-radius:16px}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-stage>img{padding:12px}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{padding:20px;border-radius:16px;min-height:0}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs{gap:8px;margin-top:12px}
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs button{justify-content:flex-start;min-height:54px}
+ .pawlira-restored-home .pawlira-home-brand-banner{align-items:flex-end;background-image:linear-gradient(0deg,rgba(18,12,8,.94),rgba(18,12,8,.72) 36%,rgba(18,12,8,0) 76%),url('/images/pawlira-home-brand-banner.png')}
+ .pawlira-restored-home .pawlira-home-brand-banner-content{padding:0 24px 36px}
+ .pawlira-footer .pawlira-footer-service-band{padding-block:20px}
+ .pawlira-footer .pawlira-footer-confidence-grid{gap:8px}
+ .pawlira-footer .pawlira-footer-confidence-item{padding:14px!important;border-radius:12px}
+}
