@@ -6,9 +6,9 @@ import {LuPlus,LuMinus,LuArrowUpRight,LuShieldCheck,LuVolume2,LuTrash2,LuLayers}
 import {customerTitle} from "@/lib/utils/customerTitle";
 const features=[
  {title:"Sensorer och säkerhet",text:"Sensorer och stoppfunktioner varierar mellan modeller. Följ modellens angivna vikt- och åldersgränser.",Icon:LuShieldCheck,x:25,y:28},
- {title:"Ljudnivå",text:"Jämför ljudnivån i dB och följ modellens anvisningar för placering.",Icon:LuVolume2,x:75,y:28},
- {title:"Luktkontroll",text:"Avfallet samlas i en behållare. Tätning och filter varierar mellan modeller.",Icon:LuTrash2,x:25,y:73},
- {title:"Sandbädd och rengöring",text:"Rengöringscykel, strötyp och fyllnadsnivå bestäms av modellens konstruktion.",Icon:LuLayers,x:75,y:73}
+ {title:"Ljudnivå",text:"Ljudnivån påverkar var kattlådan passar bäst i hemmet. Jämför angivna dB-värden och följ modellens placeringsanvisningar.",Icon:LuVolume2,x:75,y:28},
+ {title:"Luktkontroll",text:"Avfallet samlas i en separat behållare. Konstruktion, tätning och eventuella filter påverkar hur lukt hanteras.",Icon:LuTrash2,x:25,y:73},
+ {title:"Sandbädd och rengöring",text:"Rengöringsmekanismen separerar avfall från ströet. Använd den strötyp och fyllnadsnivå som anges för modellen.",Icon:LuLayers,x:75,y:73}
 ];
 type Model={title:string;href:string;specs:(string|null)[]};
 export default function FeatureHotspots({image,href,model,showHeadingLink=true}:{image?:{url:string;altText?:string}|null;href:string;model?:Model;showHeadingLink?:boolean}){
@@ -17,8 +17,8 @@ export default function FeatureHotspots({image,href,model,showHeadingLink=true}:
  return <section className="container pawlira-home-section pawlira-feature-showcase">
  <div className="pawlira-section-heading"><div><h2>Kattlådans funktioner</h2></div>{showHeadingLink&&<Link href={href} className="pawlira-text-link">Utforska modeller<LuArrowUpRight size={20} strokeWidth={1.5}/></Link>}</div>
  <div className="pawlira-hotspot-layout pawlira-hotspot-inline"><div className="pawlira-hotspot-stage" style={{background:"#fff"}}>{image?.url&&!failed?<Image src={image.url} alt={image.altText||model?.title||"Självrengörande kattlåda"} fill sizes="(max-width:1023px) 95vw, 900px" className="object-contain" onError={()=>setFailed(true)}/>:<Image src="/images/hero.png" alt="Pawliras produktvärld" fill sizes="100vw" className="object-contain"/>}
- {features.map(({title,x,y},i)=><button type="button" key={title} className="pawlira-hotspot" style={{left:x+"%",top:y+"%"}} aria-label={title} aria-pressed={active===i} aria-controls="pawlira-hotspot-detail" onClick={()=>setActive(i)}>{active===i?<LuMinus size={20} strokeWidth={1.5}/>:<LuPlus size={20} strokeWidth={1.5}/>}</button>)}
- </div><div id="pawlira-hotspot-detail" className="pawlira-hotspot-popover" role="status"><div className="pawlira-hotspot-icon"><f.Icon size={30} strokeWidth={1.5}/></div><h3>{f.title}</h3><p>{f.text}</p>{spec&&<div className="pawlira-home-hotspot-spec"><span>För den här modellen</span><p>{spec}</p></div>}{model&&<div className="pawlira-hotspot-model"><Link href={model.href} className="pawlira-hotspot-model-link"><span className="pawlira-hotspot-model-name">{customerTitle(model.title)}</span><span className="pawlira-hotspot-model-action">Visa produkt<LuArrowUpRight size={18} strokeWidth={1.5}/></span></Link></div>}</div></div>
+ {image?.url&&!failed&&features.map(({title,x,y},i)=><button type="button" key={title} className="pawlira-hotspot" style={{left:x+"%",top:y+"%"}} aria-label={title} aria-pressed={active===i} aria-controls="pawlira-hotspot-detail" onClick={()=>setActive(i)}>{active===i?<LuMinus size={20} strokeWidth={1.5}/>:<LuPlus size={20} strokeWidth={1.5}/>}</button>)}
+ </div><div id="pawlira-hotspot-detail" className="pawlira-hotspot-popover"><div className="pawlira-hotspot-icon"><f.Icon size={30} strokeWidth={1.5}/></div><div className="pawlira-hotspot-description" aria-live="polite"><h3>{f.title}</h3><p>{f.text}</p>{spec&&<div className="pawlira-home-hotspot-spec"><span>För den här modellen</span><p>{spec}</p></div>}</div>{model&&<div className="pawlira-hotspot-model"><Link href={model.href} className="pawlira-hotspot-model-link"><span className="pawlira-hotspot-model-name">{customerTitle(model.title)}</span><span className="pawlira-hotspot-model-action">Visa produkt<LuArrowUpRight size={18} strokeWidth={1.5}/></span></Link></div>}</div></div>
  <div className="pawlira-hotspot-tabs">{features.map(({title,Icon},i)=><button key={title} type="button" aria-pressed={active===i} aria-controls="pawlira-hotspot-detail" onClick={()=>setActive(i)}><Icon size={20} strokeWidth={1.5}/>{title}</button>)}</div>
  </section>;
 }

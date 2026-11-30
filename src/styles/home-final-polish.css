@@ -55,14 +55,14 @@
 .pawlira-restored-home .pawlira-home-hotspot-spec{background:var(--pawlira-paper,#faf8f3)}
 .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-model{margin-top:12px;padding-top:16px}
 .pawlira-restored-home .pawlira-hotspot-model-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--pawlira-neutral-line,#e8e4de);border-radius:14px;color:#242222;text-decoration:none;background:#fff}
-.pawlira-restored-home .pawlira-hotspot-model-link:hover{background:var(--pawlira-paper,#faf8f3);border-color:#242222}
+
 .pawlira-restored-home .pawlira-hotspot-model-name{font-size:17px;font-weight:600;letter-spacing:-.025em}
 .pawlira-restored-home .pawlira-hotspot-model-action{display:inline-flex;align-items:center;gap:8px;font-size:14px}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-interactive{border-radius:20px;overflow:hidden;border-color:var(--pawlira-neutral-line,#e8e4de)}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{background:var(--pawlira-paper,#faf8f3);padding:clamp(24px,4vw,56px);gap:18px}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-photo{background:#fff}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button{border-radius:14px;background:#fff}
-.pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button[aria-pressed=true]{background:var(--pawlira-paper,#faf8f3);border-color:#242222}
+
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-cta{min-height:48px}
 .pawlira-footer .pawlira-footer-service-band{background:var(--pawlira-paper,#faf8f3);padding-block:32px;border-bottom:0}
 .pawlira-footer .pawlira-footer-confidence-grid{gap:22px}
@@ -71,7 +71,7 @@
 .pawlira-footer .pawlira-footer-confidence-item p{color:#52504d!important;font-size:13px;line-height:1.45}
 .pawlira-footer .pawlira-footer-service-icon{display:grid;place-items:center;width:72px;height:72px;margin-inline:auto;border-radius:12px;background:var(--pawlira-paper,#faf8f3);color:#242222}
 .pawlira-footer .pawlira-footer-service-arrow{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#242222;color:#fff}
-.pawlira-footer .pawlira-footer-confidence-item:hover{background:#faf8f3;border-color:#d4d4d4!important;box-shadow:0 8px 24px #17161512}
+
 .pawlira-footer .pawlira-footer-confidence-item:hover h3{text-decoration:none}
 .pawlira-footer .pawlira-footer-confidence-item:focus-visible{outline-color:#242222}
 @media(max-width:1023px){
@@ -118,6 +118,43 @@ body .pawlira-footer .pawlira-footer-confidence-item:is(:hover,:focus-visible) .
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-interactive{align-items:stretch}
 .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content{justify-content:center;align-self:stretch}
 .pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.25;margin:0 12px}
-.pawlira-restored-home .pawlira-routine-art img{transform:scale(1.38);object-position:center 55%}
+.pawlira-restored-home .pawlira-routine-art img{transform:scale(1.25);object-position:center 55%}
 body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link{color:#242222!important;-webkit-text-fill-color:#242222!important}
 @media(max-width:767px){.pawlira-restored-home .pawlira-routine-art{aspect-ratio:1.3;margin:0 10px}}
+
+/* Home release pass: one typography scale, stable interaction states and mobile controls. */
+.pawlira-restored-home{--home-ink:var(--pawlira-charcoal,#242222);--home-line:var(--pawlira-neutral-line,#e8e4de);--home-paper:var(--pawlira-paper,#faf8f3)}
+.pawlira-restored-home .pawlira-section-heading h2,.pawlira-restored-home .pawlira-home-faq-band h2{font-size:var(--pawlira-type-h2)!important;line-height:1.14!important;letter-spacing:-.035em!important;font-weight:500!important}
+.pawlira-restored-home .pawlira-routine-copy p,.pawlira-restored-home .pawlira-home-decision-copy p{font-size:var(--pawlira-type-body);line-height:1.62;color:#525252}
+.pawlira-restored-home .pawlira-home-decision-copy h2{font-size:clamp(28px,3vw,38px)!important}
+.pawlira-restored-home .pawlira-routine-copy h3,.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover h3{font-size:clamp(22px,2.1vw,30px)!important;line-height:1.2!important}
+.pawlira-restored-home .pawlira-routine-copy,.pawlira-restored-home .pawlira-home-decision-copy{min-width:0}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-popover{justify-content:flex-start}
+.pawlira-restored-home .pawlira-hotspot-description{display:grid;gap:12px}
+.pawlira-restored-home .pawlira-hotspot-description>p{margin:0}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-model{margin-top:auto}
+.pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs button:is([aria-pressed=true],:focus-visible){background:var(--home-ink)!important;color:#fff!important;border-color:var(--home-ink)!important}
+.pawlira-restored-home .pawlira-spotlight-thumb{background:#fff;border-radius:8px;overflow:hidden}
+.pawlira-restored-home .pawlira-spotlight-thumb img{padding:3px}
+.pawlira-restored-home .pawlira-spotlight-tabs button{min-height:64px}
+.pawlira-restored-home .pawlira-home-faq-band .pawlira-white-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--home-ink);border-radius:999px;padding:0 20px;text-decoration:none}
+body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link:is(:hover,:focus-visible){background:var(--home-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1}
+body .pawlira-restored-home .pawlira-home-faq-band a.pawlira-white-link:is(:hover,:focus-visible) svg{color:#fff!important}
+.pawlira-restored-home :is(a,button):focus-visible{outline:2px solid var(--home-ink);outline-offset:3px}
+.pawlira-restored-home .pawlira-home-brand-banner a:focus-visible{outline-color:#fff}
+@media(hover:hover) and (pointer:fine){
+ .pawlira-restored-home .pawlira-feature-showcase .pawlira-hotspot-tabs button:hover{background:var(--home-ink)!important;color:#fff!important;border-color:var(--home-ink)!important}
+ .pawlira-restored-home .pawlira-home-category:hover .pawlira-category-arrow{background:var(--home-ink);color:#fff;border-color:var(--home-ink)}
+}
+@media(max-width:767px){
+ .pawlira-restored-home .pawlira-section-heading h2,.pawlira-restored-home .pawlira-home-faq-band h2{font-size:var(--pawlira-type-h2)!important}
+ .pawlira-restored-home .pawlira-home-rail-heading{flex-direction:column;align-items:flex-start;gap:12px}
+ .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+ .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-tabs button{min-width:0;max-width:none;min-height:58px;padding:8px;gap:8px;font-size:13px}
+ .pawlira-restored-home .pawlira-spotlight-showcase .pawlira-spotlight-content .pawlira-spotlight-cta{min-height:44px}
+ .pawlira-restored-home .pawlira-hotspot-model-link{padding:12px;min-height:48px}
+ .pawlira-restored-home .pawlira-hotspot-model-action{font-size:13px}
+ .pawlira-restored-home .pawlira-hotspot-tabs button{font-size:13px;line-height:1.35}
+ .pawlira-restored-home .pawlira-routine-cta{max-width:100%;white-space:normal;text-align:center;padding:10px 16px}
+}
+@media(prefers-reduced-motion:reduce){.pawlira-restored-home :is(a,button,img){transition:none!important;animation:none!important}}
