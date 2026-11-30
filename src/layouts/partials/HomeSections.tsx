@@ -89,7 +89,7 @@ export default async function HomeSections(){
  <div className="pawlira-choice-art"><Image src="/images/product-clean-transparent.webp" alt="" fill sizes="(max-width:767px) 48vw, 260px" className="object-contain"/></div>
  </Link>
  {[
- {title:"Köpguide",text:"Hitta rätt lösning för kattens behov och hemmets utrymme.",href:"/guider/valja-sjalvrengorande-kattlada",cta:"Läs mer",Icon:LuBookOpen},
+ {title:"Köpguide",text:"Hitta rätt lösning för kattens behov och hemmets utrymme.",href:"/kopguide",cta:"Läs mer",Icon:LuBookOpen},
  {title:"Tillvänjning",text:"Hjälp katten att vänja sig vid en ny automatisk produkt i sin egen takt.",href:"/guider/introducera-ny-kattprodukt",cta:"Se guide",Icon:LuCat},
  {title:"App & funktioner",text:"Upptäck vad du kan jämföra när det gäller styrning, sensorer och rengöring.",href:litter&&featuredLitter?"#kattladans-funktioner":"/guider/jamfora-kattprodukter",cta:"Upptäck",Icon:LuSmartphone}
  ].map(({title,text,href,cta,Icon})=><Link key={title} href={href} className="pawlira-choice-card"><span className="pawlira-choice-icon"><Icon size={26} strokeWidth={1.5}/></span><h3>{title}</h3><p>{text}</p><span className="pawlira-choice-action">{cta}<span><FiArrowUpRight size={17}/></span></span></Link>)}
