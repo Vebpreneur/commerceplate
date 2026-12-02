@@ -1,3 +1,4 @@
+import { buildMerchantPolicies } from "@/lib/merchantPolicies";
 import Cart from "@/components/cart/Cart";
 import OpenCart from "@/components/cart/OpenCart";
 import config from "@/config/config.json";
@@ -15,6 +16,7 @@ import PawliraAssistant from "../components/PawliraAssistant";
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [categories,favorites] = await Promise.all([getStoreNavigation(),getMenuFavorites()]);
   // import google font css
+  const { store } = buildMerchantPolicies(config.site.base_url);
   const pf = theme.fonts.font_family.primary;
   const sf = theme.fonts.font_family.secondary;
 
@@ -22,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html suppressHydrationWarning={true} lang="sv">
 
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(store).replace(/</g, "\\u003c") }} />
         {/* responsive meta */}
         <meta
           name="viewport"

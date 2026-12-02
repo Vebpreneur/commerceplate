@@ -1,3 +1,4 @@
+import { buildMerchantPolicies } from "@/lib/merchantPolicies";
 import { AddToCart } from "@/components/cart/AddToCart";
 import LoadingProductGallery from "@/components/loadings/skeleton/SkeletonProductGallery";
 import ProductGallery from "@/components/product/ProductGallery";
@@ -86,9 +87,10 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
 
   const defaultVariantId = active?.id || variants[0]?.id;
   const url=new URL("/products/"+encodeURIComponent(product.handle),config.site.base_url).toString();
+  const { offerPolicy } = buildMerchantPolicies(config.site.base_url);
   const offers=customerVariants(variants).filter(v=>Number.isFinite(Number(v.price.amount))&&Number(v.price.amount)>=0).map(v=>{
     const target=new URL(url);customerOptions(v.selectedOptions).forEach(o=>{if(o.value!=="Default Title")target.searchParams.set(o.name.toLowerCase(),o.value);});
-    return {"@type":"Offer",url:target.toString(),price:v.price.amount,priceCurrency:v.price.currencyCode,availability:v.availableForSale?"https://schema.org/InStock":"https://schema.org/OutOfStock"};
+    return {"@type":"Offer",...offerPolicy,url:target.toString(),price:v.price.amount,priceCurrency:v.price.currencyCode,availability:v.availableForSale?"https://schema.org/InStock":"https://schema.org/OutOfStock"};
   });
   const structuredData={"@context":"https://schema.org","@type":"Product",name:title,description,image:images.map(i=>i.url),url,...(product.vendor?{brand:{"@type":"Brand",name:product.vendor}}:{}),...(offers.length?{offers}:{})};
 
