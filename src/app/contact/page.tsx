@@ -3,6 +3,7 @@ import {LuPackage,LuMail,LuRefreshCcw,LuArrowUpRight,LuShieldCheck,LuMapPin,LuCl
 import PawliraPageHero from "@/partials/PawliraPageHero";
 import {getPage} from "@/lib/shopify";
 import ContactForm from "@/components/ContactForm";
+import AssistantLaunchButton from "../../components/AssistantLaunchButton";
 
 export const dynamic="force-dynamic";
 export const metadata={title:"Kontakta oss | Pawlira",description:"Kontakta Pawliras kundservice med ett meddelande om produkter, beställningar eller andra ärenden."};
@@ -17,6 +18,7 @@ export default async function Contact(){
  ];
  return <div className="pawlira-customer-support-page">
   <PawliraPageHero title="Kundservice"/>
+  {(process.env.PAWLIRA_ASSISTANT_ENABLED === "true" || process.env.VERCEL_ENV === "preview") && <section className="container mt-6"><div className="flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-neutral-200 bg-[#f7f5f0] px-6 py-5 text-neutral-900 sm:flex-row sm:gap-8 sm:px-8"><img src="/images/Pawlira-mascot.png" alt="Pawliras kattmaskot" width={144} height={144} className="h-28 w-28 shrink-0 object-contain sm:h-36 sm:w-36"/><div className="flex-1 text-center sm:text-left"><p className="mb-1 text-xs font-medium uppercase tracking-widest text-neutral-500">Pawlira Assistant</p><h2 className="text-xl font-semibold">Din digitala shoppingassistent</h2><p className="mt-2 text-sm text-neutral-600">Hitta snabba svar på frågor om produkter, leveranser och ditt köp.</p></div><AssistantLaunchButton/></div></section>}
   <section className="container pawlira-home-section"><div className="pawlira-section-heading"><div><h2>Hur kan vi hjälpa dig?</h2><p className="pawlira-section-description">Hitta svar, hantera en beställning eller kontakta oss.</p></div></div><div className="pawlira-support-grid">{[{title:"Vanliga frågor",href:"/faq",detail:"Hitta svar på frågor om produkter och köp."},{title:"Hantera beställning",href:"https://shopify.com/109659980106/account",detail:"Se beställningar, leveransstatus och tillgängliga åtgärder."},{title:"Ångra köp",href:"/angra-kop",detail:"Information och funktion för att utöva ångerrätten."}].map(item=><Link className="pawlira-guide-card" key={item.href} href={item.href}><h3>{item.title}</h3><p>{item.detail}</p><span className="pawlira-text-link">Gå vidare <LuArrowUpRight size={18}/></span></Link>)}</div></section>
   <section id="kontakt" className="container pawlira-home-section scroll-mt-36">
    <div className="pawlira-contact-layout">
