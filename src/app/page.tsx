@@ -14,15 +14,15 @@ function DeliveryIcon(){return <svg width="38" height="38" viewBox="0 0 24 24" f
 export default async function Home(){
  return <>
   <SeoMeta/>
-      <section className="caat-integrated-hero" aria-labelledby="caat-home-heading">
+      <section className="caat-integrated-hero pawlira-photo-hero" aria-labelledby="caat-home-heading">
         <div className="caat-integrated-hero-inner">
           <div className="caat-integrated-hero-copy">
             <div className="pawlira-hero-kicker"><span>Smart teknik för katthem</span><span>Mer tid tillsammans</span></div>
-            <h1 id="caat-home-heading">En enklare vardag med din<br/>katt i centrum</h1>
+            <h1 id="caat-home-heading">En enklare vardag med din katt i centrum</h1>
             <div className="pawlira-hero-actions"><Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link><Link href="/compare" className="caat-integrated-hero-cta pawlira-hero-secondary">Jämför modeller</Link></div>
           </div>
           <div className="caat-integrated-hero-art">
-            <Image src="/images/CFEDE333-F9D9-4FF3-B7C0-3E6C1CF173BF.png" alt="Katt tillsammans med självrengörande kattlåda, foderautomat och vattenfontän i en varm hemmiljö" width={1536} height={864} sizes="(max-width: 767px) 100vw, 65vw" priority style={{borderRadius: 16, transform: "none", objectFit: "contain"}}/>
+            <Image src="/images/CFEDE333-F9D9-4FF3-B7C0-3E6C1CF173BF.png" alt="Katt tillsammans med självrengörande kattlåda, foderautomat och vattenfontän i en varm hemmiljö" fill sizes="100vw" priority/>
           </div>
         </div>
       </section>

@@ -273,3 +273,21 @@ body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14
  body .caat-integrated-hero .pawlira-hero-kicker{font-size:14px}
  body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(30px,8vw,46px)!important}
 }
+
+/* Full-bleed photograph trial: scoped strictly to the homepage hero. */
+body .caat-integrated-hero.pawlira-photo-hero{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#d9c3ac;border-radius:0;width:100%;max-width:none}
+body .pawlira-photo-hero .caat-integrated-hero-inner{position:static;isolation:auto;max-width:none;width:100%;min-height:clamp(520px,48vw,760px);padding:clamp(28px,4vw,60px) 24px 70px;gap:0;justify-content:flex-start}
+body .pawlira-photo-hero .caat-integrated-hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;margin:0;order:0;pointer-events:none}
+body .pawlira-photo-hero .caat-integrated-hero-art img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 55%;transform:none;border-radius:0}
+body .pawlira-photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,249,240,.97) 0%,rgba(255,249,240,.90) 15%,rgba(255,249,240,.62) 30%,rgba(255,249,240,0) 57%)}
+body .pawlira-photo-hero .caat-integrated-hero-copy{position:relative;z-index:2;width:100%;max-width:840px;text-align:center;padding:0}
+body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(42px,4vw,66px)!important;line-height:1.04!important;letter-spacing:-.045em!important;text-wrap:balance;max-width:20ch;margin:0 auto 20px;color:#171615!important}
+body .pawlira-photo-hero .pawlira-hero-kicker{color:#242222}
+@media(max-width:767px){
+ body .pawlira-photo-hero .caat-integrated-hero-inner{min-height:clamp(430px,65svh,580px);padding:24px 18px 58px;gap:0}
+ body .pawlira-photo-hero .caat-integrated-hero-art{inset:0;order:0;margin:0;max-width:none}
+ body .pawlira-photo-hero .caat-integrated-hero-art img{object-position:center bottom}
+ body .pawlira-photo-hero::before{background:linear-gradient(180deg,rgba(255,249,240,.98) 0%,rgba(255,249,240,.93) 17%,rgba(255,249,240,.65) 32%,rgba(255,249,240,0) 58%)}
+ body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(28px,7.2vw,40px)!important;line-height:1.08!important;max-width:19ch;margin:0 auto 12px;text-wrap:balance}
+ body .pawlira-photo-hero .pawlira-hero-kicker{font-size:clamp(11px,3.2vw,14px);gap:8px;margin-bottom:12px;flex-wrap:wrap}
+}
