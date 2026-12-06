@@ -22,7 +22,7 @@ export default async function Home(){
             <div className="pawlira-hero-actions"><Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link><Link href="/compare" className="caat-integrated-hero-cta pawlira-hero-secondary">Jämför modeller</Link></div>
           </div>
           <div className="caat-integrated-hero-art">
-            <Image src="/images/caat-home-hero-premium.png" alt="Självrengörande kattlåda, foderautomat och vattenfontän på podier tillsammans med en katt" width={1448} height={1086} sizes="(max-width: 767px) 100vw, 65vw" priority/>
+            <Image src="/images/CFEDE333-F9D9-4FF3-B7C0-3E6C1CF173BF.png" alt="Katt tillsammans med självrengörande kattlåda, foderautomat och vattenfontän i en varm hemmiljö" width={1536} height={864} sizes="(max-width: 767px) 100vw, 65vw" priority style={{borderRadius: 16, transform: "none", objectFit: "contain"}}/>
           </div>
         </div>
       </section>
