@@ -19,7 +19,6 @@ export default async function Home(){
           <div className="caat-integrated-hero-copy">
             <div className="pawlira-hero-kicker"><span>Smart teknik för katthem</span><span>Mer tid tillsammans</span></div>
             <h1 id="caat-home-heading">En enklare vardag med din<br/>katt i centrum</h1>
-            <div className="pawlira-hero-badges" aria-label="Pawliras sortiment och vägledning">{[{title:"CLEAN",detail:"KATTLÅDOR",tone:"gold"},{title:"FEED",detail:"FODERAUTOMATER",tone:"blue"},{title:"FLOW",detail:"VATTENFONTÄNER",tone:"gold"},{title:"GUIDER",detail:"VÄLJ RÄTT",tone:"dark"}].map(b=><span key={b.title} className={"pawlira-hero-badge pawlira-hero-badge-"+b.tone}><small>PAWLIRA</small><strong>{b.title}</strong><small>{b.detail}</small></span>)}</div>
             <div className="pawlira-hero-actions"><Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link><Link href="/compare" className="caat-integrated-hero-cta pawlira-hero-secondary">Jämför modeller</Link></div>
           </div>
           <div className="caat-integrated-hero-art">
