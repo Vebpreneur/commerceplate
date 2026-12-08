@@ -39,7 +39,7 @@ export function buildMerchantPolicies(baseUrl: string) {
         applicableCountry: EU_COUNTRIES,
         merchantReturnLink: returnUrl,
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-        merchantReturnDays: 14,
+        merchantReturnDays: 30,
         returnMethod: "https://schema.org/ReturnByMail",
         returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
       },
