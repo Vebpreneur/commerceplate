@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {title:"Cookiepolicy | Pawlira",description:"Information om cookies och dina val på Pawlira."};
 export default async function CookiePolicy(){
  const page=await getPage("cookiepolicy").catch(()=>null);
- return <><PawliraPageHero title="Cookiepolicy" description="Du bestämmer hur valfri analys används på webbplatsen."/>
+ return <><PawliraPageHero title="Cookiepolicy"/>
  <section className="container pawlira-home-section"><div className="mx-auto max-w-3xl space-y-8">
  <div className="pawlira-policy-summary"><h2>Dina val</h2><div className="pawlira-policy-summary-grid">
  <div><h3>Nödvändig teknik</h3><p>Butiken behöver teknik för grundläggande funktioner, exempelvis varukorg och hantering av ditt samtyckesval.</p></div>
