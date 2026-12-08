@@ -19,7 +19,7 @@ export default function ContactForm({supportEmail}:{supportEmail:string|null}){
     return;
    }
    setStatus("error");setFeedback(data.message||"Meddelandet kunde inte skickas.");
-  }catch{setStatus("error");setFeedback("Anslutningen misslyckades. Försök igen.");}
+  }catch{setStatus("error");setFeedback("Anslutningen misslyckades. Försök igen eller kontakta oss via e-post.");}
  }
  const change=(key:keyof typeof values,value:string)=>setValues(old=>({...old,[key]:value}));
  const field="pawlira-contact-input";
@@ -36,5 +36,6 @@ export default function ContactForm({supportEmail}:{supportEmail:string|null}){
   <div className="pawlira-contact-form-submit"><button type="submit" className="btn btn-primary rounded-full" disabled={status==="sending"}>{status==="sending"?"Skickar…":"Skicka meddelande"}</button><p>Vi använder dina uppgifter för att besvara din förfrågan. <a href="/privacy-policy">Integritetspolicy</a>.</p></div>
   {status==="success"&&<p role="status" className="pawlira-contact-success">Tack! Ditt meddelande har skickats.</p>}
   {feedback&&<p role={status==="error"?"alert":"status"} className={status==="error"?"pawlira-contact-error":"pawlira-contact-notice"}>{feedback}</p>}
+  {status==="error"&&supportEmail&&<p><a className="underline" href={"mailto:"+supportEmail+"?subject="+encodeURIComponent("Pawlira: "+values.topic)+"&body="+encodeURIComponent("Namn: "+values.name+"\nE-post: "+values.email+(values.order?"\nOrdernummer: "+values.order:"")+"\n\n"+values.message)}>Skicka meddelandet via e-post i stället</a></p>}
  </form>;
 }
