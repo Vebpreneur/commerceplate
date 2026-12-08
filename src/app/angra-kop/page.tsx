@@ -5,7 +5,7 @@ export const dynamic="force-dynamic";
 export const metadata={title:"Ångra köp | Pawlira",description:"Så meddelar du Pawlira att du vill ångra ett köp eller returnera en vara."};
 export default async function Withdrawal(){
  const page=await getPage("angerratt-aterbetalningar").catch(()=>null);
- return <><PawliraPageHero title="Ångra köp" description="Vi hjälper dig med nästa steg om du vill returnera en vara."/>
+ return <><PawliraPageHero title="Ångra köp"/>
  <section className="container pawlira-home-section"><div className="mx-auto max-w-3xl space-y-8">
  <div className="pawlira-policy-summary"><h2>Så gör du</h2><p>Du behöver inte logga in för att meddela att du ångrar ditt köp. Pawlira erbjuder 30 dagars öppet köp enligt returvillkoren, utöver din lagstadgade ångerrätt.</p>
  <div className="pawlira-policy-steps">
