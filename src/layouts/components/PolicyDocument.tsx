@@ -55,10 +55,10 @@ function PaymentMethods(){
 function TermsHighlights({kind}:{kind:PolicyKind}){
  const highlights=kind==="termsOfService"?[
   {Icon:LuTruck,title:"Fri frakt",description:"Vi erbjuder fri standardfrakt inom Sverige och övriga EU."},
-  {Icon:LuRotateCcw,title:"14 dagars ångerrätt",description:"Vid distansköp gäller som huvudregel 14 dagars ångerrätt från mottagandet."},
+  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Pawlira erbjuder 30 dagars öppet köp. Din lagstadgade ångerrätt vid distansköp gäller som tidigare."},
   {Icon:LuShieldCheck,title:"Reklamationsrätt",description:"I Sverige kan konsumenter normalt reklamera ursprungliga fel i upp till tre år."}
  ]:kind==="refundPolicy"?[
-  {Icon:LuRotateCcw,title:"14 dagars ångerrätt",description:"Ångerfristen är normalt 14 dagar från att du fått varan."},
+  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Du har 30 dagars öppet köp enligt våra returvillkor. Din lagstadgade ångerrätt påverkas inte."},
   {Icon:LuPackage,title:"Returfrakt vid ånger",description:"Du som kund betalar de direkta kostnaderna för returfrakten när du ångrar köpet."},
   {Icon:LuShieldCheck,title:"Felaktig vara",description:"Vid godkänd reklamation ska du inte stå för nödvändiga returkostnader."}
  ]:kind==="shippingPolicy"?[
@@ -76,12 +76,12 @@ function PolicySummary({kind}:{kind:PolicyKind}){
  if(kind==="termsOfService")return <section className="pawlira-policy-summary"><h2>Det viktigaste om ditt köp</h2><div className="pawlira-policy-summary-grid">
  <div><h3>Priser och beställning</h3><p>Priser och eventuella rabatter visas i kassan innan beställningen slutförs. Bekräftelsen skickas till den e-postadress du anger.</p></div>
  <div><h3>Leverans</h3><p>Vi erbjuder fri standardfrakt inom EU. Läs mer om leveransalternativ och orderinformation på <Link href="/shipping-policy">leveranssidan</Link>.</p></div>
- <div><h3>Ångerrätt och retur</h3><p>Som konsument har du normalt 14 dagars ångerrätt vid distansköp. Vid vanlig ånger står du för den direkta returfrakten. <Link href="/refund-policy">Läs returvillkoren</Link>.</p></div>
+ <div><h3>Ångerrätt och retur</h3><p>Pawlira erbjuder 30 dagars öppet köp. Som konsument har du dessutom normalt 14 dagars lagstadgad ångerrätt vid distansköp. Vid vanlig retur står du för den direkta returfrakten. <Link href="/refund-policy">Läs returvillkoren</Link>.</p></div>
  <div><h3>Reklamation</h3><p>Du kan normalt reklamera fel på varan i tre år enligt svensk konsumentköplag. Vid godkänd reklamation står du inte för nödvändiga returkostnader.</p></div>
  </div></section>;
  if(kind==="refundPolicy")return <section className="pawlira-policy-summary"><h2>Så fungerar en retur</h2><p><Link className="underline" href="/angra-kop">Ångra köp här – ångerfunktion och standardformulär</Link></p><div className="pawlira-policy-steps">
- <div><span>01</span><div><h3>Meddela oss</h3><p>Kontakta <Link href="/contact">kundservice</Link> på info@pawlira.se inom ångerfristen och ange ditt ordernummer och vilka varor det gäller.</p></div></div>
- <div><span>02</span><div><h3>Skicka tillbaka varan</h3><p>Följ returinstruktionerna och skicka tillbaka varan senast 14 dagar efter att du meddelat oss om ånger. Du betalar den direkta returfrakten när du ångrar köpet.</p></div></div>
+ <div><span>01</span><div><h3>Meddela oss</h3><p>Kontakta <Link href="/contact">kundservice</Link> på info@pawlira.se inom den tillämpliga retur- eller ångerfristen. Ange ditt ordernummer och vilka varor det gäller.</p></div></div>
+ <div><span>02</span><div><h3>Skicka tillbaka varan</h3><p>Följ returinstruktionerna. Vid lagstadgad ångerrätt ska varan skickas tillbaka senast 14 dagar efter ditt ångermeddelande. Vid öppet köp gäller butikens returvillkor. Du betalar den direkta returfrakten vid vanlig retur.</p></div></div>
  <div><span>03</span><div><h3>Återbetalning</h3><p>Återbetalning sker enligt ångerrättsreglerna, normalt senast 14 dagar efter ångermeddelandet. Vi får avvakta tills varan kommit tillbaka eller du visat att den skickats.</p></div></div>
  </div><p className="pawlira-policy-summary-note"><LuShieldCheck size={18} aria-hidden="true"/> Om varan är felaktig gäller reglerna för reklamation i stället. Vid godkänd reklamation ska du inte betala nödvändig returfrakt.</p></section>;
  if(kind==="shippingPolicy")return <section className="pawlira-policy-summary"><h2>Leverans och frakt</h2><div className="pawlira-policy-summary-grid"><div><h3>Fri frakt</h3><p>Standardleverans inom EU är kostnadsfri.</p></div><div><h3>Din beställning</h3><p>Du får orderinformation via den e-postadress du anger i kassan.</p></div><div><h3>Leveransbesked</h3><p>Beräknad leveranstid är 2–7 arbetsdagar från beställning, inklusive orderbehandling.</p></div><div><h3>Problem med leveransen?</h3><p>Kontakta oss på <a href="mailto:info@pawlira.se">info@pawlira.se</a> och ange ditt ordernummer.</p></div></div></section>;
@@ -96,7 +96,7 @@ export default function PolicyDocument({kind,body}:{kind:PolicyKind;body:string|
   {kind==="termsOfService"&&<PaymentMethods/>}
   {kind==="privacyPolicy"&&<div className="pawlira-policy-privacy-contact"><strong>Kontakt för frågor om personuppgifter</strong><a href="mailto:info@pawlira.se">info@pawlira.se</a></div>}
   <div className="pawlira-policy-original">
-   <div className="pawlira-policy-original-heading"><div><p className="pawlira-policy-kicker">Villkorsinformation</p><h2>{kind==="termsOfService"?"Fullständiga köpvillkor":kind==="refundPolicy"?"Fullständiga returvillkor":kind==="shippingPolicy"?"Leveransvillkor":"Integritetspolicy"}</h2><p>Informationen nedan hämtas från butikens villkor och visas med tydligare avsnitt och avgränsningar.</p></div></div>
+   <div className="pawlira-policy-original-heading"><div><p className="pawlira-policy-kicker">Villkorsinformation</p><h2>{kind==="termsOfService"?"Fullständiga köpvillkor":kind==="refundPolicy"?"Fullständiga returvillkor":kind==="shippingPolicy"?"Leveransvillkor":"Integritetspolicy"}</h2><p>Här hittar du de fullständiga villkoren för ditt köp.</p></div></div>
    {hasOriginal?<div className="pawlira-policy-document-layout">
     {sections.length>1&&<nav className="pawlira-policy-toc" aria-label="På den här sidan"><h3>Innehåll</h3>{sections.map((item,i)=><a key={i} href={"#villkor-"+i}><span className="pawlira-policy-toc-index">{String(i+1).padStart(2,"0")}</span><span>{item.title}</span></a>)}</nav>}
     <div className="pawlira-policy-sections">{sections.map((item,i)=><section className="pawlira-policy-section" id={"villkor-"+i} key={i}><div className="pawlira-policy-section-number">{String(i+1).padStart(2,"0")}</div><div className="pawlira-policy-section-text"><h3>{item.title}</h3><div className="content pawlira-policy-shopify-html" dangerouslySetInnerHTML={{__html:item.html}}/></div></section>)}</div>
