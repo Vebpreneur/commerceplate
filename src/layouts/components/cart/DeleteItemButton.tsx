@@ -17,15 +17,16 @@ function SubmitButton() {
         if (pending) e.preventDefault();
       }}
       aria-label="Ta bort produkt"
+      title="Ta bort produkt"
       aria-disabled={pending}
       disabled={pending}
-      className={`ease flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-100 hover:border-neutral-400 transition-all duration-200 ${pending ? "cursor-not-allowed px-0" : ""
+      className={`ease flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 hover:border-[#a9210c] hover:bg-[#a9210c]/5 hover:text-[#a9210c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171615] transition-colors duration-200 ${pending ? "cursor-not-allowed px-0" : ""
         }`}
     >
       {pending ? (
         <LoadingDots className="bg-neutral-800" />
       ) : (
-        <FaXmark className=" mx-[1px] h-4 w-4 text-neutral-800" />
+        <FaXmark className="h-4 w-4" aria-hidden="true" />
       )}
     </button>
   );

@@ -576,7 +576,7 @@ body .pawlira-catalog-page .pawlira-catalog-product .pawlira-catalog-price{margi
 .pawlira-customer-faq-page .pawlira-faq-topic-tabs button{padding:12px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#262323;font-size:20px;font-weight:500;line-height:26px;letter-spacing:-.02em;cursor:pointer}
 .pawlira-customer-faq-page .pawlira-faq-topic-tabs button[aria-pressed=true]{border-bottom-color:#262323}
 .pawlira-customer-faq-page .pawlira-faq-topic-tabs button:hover{color:#595959}
-@media(max-width:767px){.pawlira-customer-faq-page .pawlira-faq-search{margin-bottom:18px}.pawlira-customer-faq-page .pawlira-faq-topic-tabs{gap:12px}.pawlira-customer-faq-page .pawlira-faq-topic-tabs button{font-size:17px;line-height:24px;padding:10px 0}}
+@media(max-width:767px){.pawlira-customer-faq-page .pawlira-faq-search{margin-bottom:18px}.pawlira-customer-faq-page .pawlira-faq-topic-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:18px}.pawlira-customer-faq-page .pawlira-faq-topic-tabs::-webkit-scrollbar{display:none}.pawlira-customer-faq-page .pawlira-faq-topic-tabs button{font-size:15px;line-height:22px;padding:10px 0;white-space:nowrap;flex-shrink:0}}
 
 /* Standalone editorial pages share the same in-hero breadcrumb and content rhythm as policy pages. */
 .pawlira-catalog-breadcrumb .pawlira-breadcrumb-part{display:inline-flex;align-items:center;gap:8px}
@@ -603,7 +603,10 @@ body .pawlira-catalog-page .pawlira-catalog-product .pawlira-catalog-price{margi
 @media(max-width:767px){.pawlira-product-breadcrumb{font-size:14px;margin-bottom:18px}.pawlira-guide-article-content{padding-block:32px 48px}.pawlira-guide-article-section{padding-block:20px}.pawlira-guide-article-cta{align-items:flex-start;flex-direction:column}.pawlira-guide-article-cta .flex{width:100%}}
 
 /* Editorial and support pages follow the established policy-page hero. */
-.pawlira-content-hero{background:#faf8f3}
+.pawlira-content-hero{background:#faf8f3;min-height:clamp(160px,16vw,220px);padding-block:clamp(40px,4.5vw,64px)}
+.pawlira-content-hero h1{margin-bottom:0!important}
+@media(max-width:767px){.pawlira-content-hero{min-height:132px;padding-block:32px;text-align:left}}
+@media(min-width:768px){.pawlira-guides-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 .pawlira-content-hero.pawlira-campaign-hero{background:linear-gradient(100deg,#cb2410,#a31400)}
 .pawlira-editorial-page .pawlira-home-black,.pawlira-about-page .pawlira-home-black{background:#000}
 
@@ -640,7 +643,7 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
 /* Support + About: scoped refinements, approved HOME / product catalog untouched. */
 .pawlira-customer-support-page .pawlira-content-hero,
 .pawlira-about-page .pawlira-content-hero,
-.pawlira-customer-faq-page .pawlira-content-hero{min-height:clamp(215px,23vw,320px);padding-block:clamp(54px,6vw,88px)}
+.pawlira-customer-faq-page .pawlira-content-hero{min-height:clamp(160px,16vw,220px);padding-block:clamp(40px,4.5vw,64px)}
 .pawlira-customer-support-page .pawlira-content-hero h1,
 .pawlira-about-page .pawlira-content-hero h1,
 .pawlira-customer-faq-page .pawlira-content-hero h1{margin-bottom:0!important}
@@ -657,6 +660,8 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
 .pawlira-contact-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .pawlira-contact-form label{display:flex;flex-direction:column;gap:9px;color:#242222;font-size:15px;font-weight:600;line-height:1.4}
 .pawlira-contact-form label>span{color:#a7221b}
+.pawlira-contact-form label>.pawlira-contact-label{display:inline;color:#242222}
+.pawlira-contact-form label>.pawlira-contact-label>span{color:#a7221b}
 .pawlira-contact-input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:50px;background:#fff;color:#242222;border:1px solid #d5d5d5;border-radius:9px;padding:12px 14px;font:inherit;font-size:16px;font-weight:400;line-height:1.5;transition:border-color .2s,box-shadow .2s}
 .pawlira-contact-input::placeholder{color:#777}
 .pawlira-contact-input:focus{outline:none;border-color:#242222;box-shadow:0 0 0 2px rgba(36,34,34,.13)}
@@ -690,7 +695,7 @@ body main .pawlira-pdp-showcase-copy h2{font-size:clamp(36px,4.5vw,72px)!importa
 .pawlira-about-process article p{font-size:16px;line-height:1.65;color:#525252;margin:0}
 .pawlira-about-final{background:var(--pawlira-paper,#faf8f3)}
 @media(max-width:900px){.pawlira-contact-layout{grid-template-columns:1fr}.pawlira-contact-introduction>p{max-width:70ch}.pawlira-about-principle-row{grid-template-columns:38px minmax(140px,.75fr) minmax(0,1.4fr);gap:20px}}
-@media(max-width:767px){.pawlira-customer-support-page .pawlira-content-hero,.pawlira-about-page .pawlira-content-hero,.pawlira-customer-faq-page .pawlira-content-hero{min-height:190px;padding-block:38px}.pawlira-contact-form-fields{grid-template-columns:1fr;gap:17px}.pawlira-contact-layout{gap:28px}.pawlira-contact-introduction>.pawlira-large-heading{margin-bottom:14px}.pawlira-contact-form{padding:20px 16px;gap:18px}.pawlira-about-principle-row{grid-template-columns:32px minmax(0,1fr);gap:8px 14px}.pawlira-about-principle-row p{grid-column:2}.pawlira-about-process{grid-template-columns:1fr}.pawlira-about-process article{min-height:0}.pawlira-about-process-index{margin-bottom:18px}}
+@media(max-width:767px){.pawlira-customer-support-page .pawlira-content-hero,.pawlira-about-page .pawlira-content-hero,.pawlira-customer-faq-page .pawlira-content-hero{min-height:132px;padding-block:32px}.pawlira-contact-form-fields{grid-template-columns:1fr;gap:17px}.pawlira-contact-layout{gap:28px}.pawlira-contact-introduction>.pawlira-large-heading{margin-bottom:14px}.pawlira-contact-form{padding:20px 16px;gap:18px}.pawlira-about-principle-row{grid-template-columns:32px minmax(0,1fr);gap:8px 14px}.pawlira-about-principle-row p{grid-column:2}.pawlira-about-process{grid-template-columns:1fr}.pawlira-about-process article{min-height:0}.pawlira-about-process-index{margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.pawlira-contact-input{transition:none}}
 
 /* Buying guide: content-first model-selection advice, using the established Pawlira scale. */
@@ -789,4 +794,42 @@ body .pawlira-footer{padding-top:0}
 @media(max-width:767px){
  .pawlira-restored-home .pawlira-home-rail-heading h2{font-size:clamp(20px,5.5vw,25px)!important}
  .pawlira-restored-home .pawlira-home-rail-heading a{font-size:13px;gap:5px}
+}
+
+/* Buying guide live category products and clear outline button contrast on light summary cards. */
+.pawlira-guide-products{margin-top:clamp(36px,4.5vw,56px)}
+.pawlira-guide-products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pawlira-guide-product-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e2dc;border-radius:18px;overflow:hidden;text-decoration:none;color:#171615;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pawlira-guide-product-card:hover{border-color:#171615;box-shadow:0 8px 24px #1716150d;transform:translateY(-2px)}
+.pawlira-guide-product-photo{position:relative;aspect-ratio:1/1;background:#faf8f3;display:grid;place-items:center;overflow:hidden}
+.pawlira-guide-product-photo img{padding:14px}
+.pawlira-guide-product-meta{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}
+.pawlira-guide-product-meta h3{font-size:16px!important;font-weight:600!important;line-height:1.3!important;margin:0;color:#171615}
+.pawlira-guide-product-meta p{font-size:15px;font-weight:600;color:#242222;margin:0 0 6px}
+.pawlira-guide-product-meta .pawlira-text-link{margin-top:auto;font-size:13px}
+.pawlira-policy-summary .btn-outline-primary{border:1px solid #242222;color:#242222}
+.pawlira-policy-summary .btn-outline-primary:hover{background:#242222;color:#fff}
+@media(max-width:1023px){.pawlira-guide-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:767px){.pawlira-guide-product-card{border-radius:14px}.pawlira-guide-product-meta{padding:12px}}
+@media(prefers-reduced-motion:reduce){.pawlira-guide-product-card{transition:none;transform:none}}
+
+/* Equalized card proportions, single-line-friendly headings, and aligned link baselines across informational pages. */
+.pawlira-support-grid{align-items:stretch;gap:18px}
+.pawlira-support-grid .pawlira-guide-card{display:flex;flex-direction:column;height:100%;padding:24px;gap:10px;background:#faf8f3;border:1px solid #e8e4de;border-radius:18px;text-decoration:none}
+.pawlira-support-grid .pawlira-guide-card:hover{background:#fff;border-color:#171615}
+.pawlira-support-grid .pawlira-guide-card h3{font-size:18px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:-.02em;margin:0;color:#171615}
+.pawlira-support-grid .pawlira-guide-card p{font-size:15px!important;line-height:1.58!important;color:#524e49;margin:0}
+.pawlira-support-grid .pawlira-guide-card .pawlira-text-link{margin-top:auto;padding-top:8px;font-size:14px}
+.pawlira-guides-page .pawlira-editorial-grid{align-items:stretch;gap:20px}
+.pawlira-guides-page .pawlira-editorial-tile{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden}
+.pawlira-guides-page .pawlira-editorial-tile-photo{aspect-ratio:16/10}
+.pawlira-guides-page .pawlira-editorial-tile-caption{display:flex;flex-direction:column;flex:1;padding:22px;gap:10px}
+.pawlira-guides-page .pawlira-editorial-tile-caption h3{font-size:19px!important;line-height:1.28!important;margin:0}
+.pawlira-guides-page .pawlira-editorial-tile-caption>p:not(.pawlira-eyebrow){font-size:15px!important;line-height:1.58!important;margin:0}
+.pawlira-guides-page .pawlira-editorial-tile-caption .pawlira-text-link{margin-top:auto;padding-top:6px;font-size:14px}
+@media(max-width:767px){
+ .pawlira-support-grid{gap:12px}
+ .pawlira-support-grid .pawlira-guide-card{padding:20px;border-radius:14px}
+ .pawlira-guides-page .pawlira-editorial-tile{border-radius:14px}
+ .pawlira-guides-page .pawlira-editorial-tile-caption{padding:18px}
 }

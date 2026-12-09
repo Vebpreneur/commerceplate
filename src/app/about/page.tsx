@@ -54,7 +54,7 @@ export default function About(){
   </section>
   <section className="pal-warm pal-section"><div className="pal-wrap pal-story">
    <h2>Teknik med omtanke.</h2>
-   <div className="pal-prose"><p>Teknik kan underlätta vardagens rutiner, men den kan aldrig ersätta relationen mellan en katt och dess människa eller behovet av regelbunden tillsyn och omsorg.</p><p>För oss handlar smart kattvård om att skapa bättre förutsättningar för omsorg, närvaro och en harmonisk vardag.</p><p>Har du frågor om våra produkter eller behöver hjälp att hitta rätt? Vi finns här för att hjälpa dig.</p><Link href="/contact" className="btn btn-primary rounded-full pal-contact">Kontakta oss<LuArrowUpRight size={18} strokeWidth={1.5}/></Link></div>
+   <div className="pal-prose"><p>Teknik kan underlätta vardagens rutiner, men den kan aldrig ersätta relationen mellan en katt och dess människa eller behovet av regelbunden tillsyn och omsorg.</p><p>För oss handlar smart kattvård om att skapa bättre förutsättningar för omsorg, närvaro och en harmonisk vardag.</p><p>Har du frågor om våra produkter eller behöver hjälp att hitta rätt? Vi finns här för att hjälpa dig.</p><div className="mt-2 flex flex-wrap items-center gap-3"><Link href="/products" className="btn btn-primary rounded-full pal-contact">Utforska sortimentet<LuArrowUpRight size={18} strokeWidth={1.5}/></Link><Link href="/contact" className="btn btn-outline-primary rounded-full border-[#242222] text-[#242222] pal-contact">Kontakta oss<LuArrowUpRight size={18} strokeWidth={1.5}/></Link></div></div>
   </div></section>
  </div>;
 }

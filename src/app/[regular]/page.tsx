@@ -1,5 +1,4 @@
 import { getShopPolicy } from "@/lib/shopify";
-import Link from "next/link";
 import MDXContent from "@/helpers/MDXContent";
 import { getSinglePage } from "@/lib/contentParser";
 import PageHeader from "@/partials/PageHeader";

@@ -8,6 +8,7 @@ import type {ProductField} from "@/lib/utils/productFields";
 import type {Specification} from "@/lib/utils/productSpecifications";
 import type {Product} from "@/lib/shopify/types";
 import {modelName} from "@/lib/utils/modelName";
+import {customerOptionValue,isSupplierTechnicalOption} from "@/lib/utils/customerProduct";
 import FieldDetails from "./FieldDetails";
 
 type ImageData={url:string;altText?:string}|null;
@@ -22,6 +23,7 @@ const valid=(value:string)=>!!value.trim()&&!/^(default title|ej angivet|ej spec
 const joinValues=(values:string[])=>{const unique=new Map<string,string>();for(const value of values){if(valid(value)&&!unique.has(fieldKey(value)))unique.set(fieldKey(value),value.trim())}return [...unique.values()].join(", ")||null};
 const shortTitle=(title:string)=>modelName(title).match(/(?:CLEAN|FEED|FLOW)\s+\d+(?:\s+(?:Pro|Vision|Pure))?/i)?.[0]||modelName(title);
 const categoryTitle=(title:string)=>/kattlå|kattla|litter/i.test(title)?"Kattlådor":title;
+const colorLabelPattern=/^(vit|svart|grå|rosa|blå|grön|ljusgrå|mörkgrå|grå\/vit|vit\/brun|mörkgrå\/vit)$/i;
 const normalize=(value:string)=>value.trim().toLocaleLowerCase("sv-SE").replace(/\s+/g," ");
 const productHref=(handle:string)=>"/products/"+encodeURIComponent(handle);
 function price(p:Compared){
@@ -36,12 +38,21 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
  const category=categories.find(c=>c.handle===categoryHandle)!;
  const slots=selectedHandles.map(handle=>({handle,data:products.find(p=>p.handle===handle),summary:category.products.find(p=>p.handle===handle)}));
  const go=(handle:string,next:string[])=>{const params=new URLSearchParams({c:handle});next.forEach(p=>params.append("product",p));startTransition(()=>router.replace("/compare?"+params.toString(),{scroll:false}))};
- const optionNames=[...new Map(products.flatMap(p=>p.options.filter(o=>o.values.some(valid)).map(o=>[canonicalKey(o.name),optionLabel(o.name)] as const))).entries()].filter(([key])=>!["pris","tillgänglighet"].includes(key));
+ const optionNames=[...new Map(products.flatMap(p=>p.options.filter(o=>!isSupplierTechnicalOption(o.name)&&o.values.some(v=>valid(v)&&!isSupplierTechnicalOption(o.name,v))).map(o=>[canonicalKey(o.name),optionLabel(o.name)] as const))).entries()].filter(([key])=>!["pris","tillgänglighet"].includes(key));
  const optionKeys=new Set(optionNames.map(([key])=>key));
  const specs=[...new Map(products.flatMap(p=>p.specs.filter(s=>valid(s.value)).map(s=>[canonicalKey(s.label),optionLabel(s.label)] as const))).entries()].filter(([key])=>!optionKeys.has(key)&&!["pris","tillgänglighet"].includes(key));
  const specValue=(p:Compared|undefined,key:string)=>joinValues(p?.specs.filter(s=>canonicalKey(s.label)===key).map(s=>s.value)||[]);
- const optionValue=(p:Compared|undefined,key:string)=>joinValues(p?.options.filter(o=>canonicalKey(o.name)===key).flatMap(o=>o.values)||[])||specValue(p,key);
- const rows:Row[]=[{key:"price",label:"Pris",values:slots.map(s=>s.data?price(s.data):null)},{key:"availability",label:"Tillgänglighet",values:slots.map(s=>s.data?s.data.availableForSale?"Tillgänglig att beställa":"Ej tillgänglig att beställa":null)},...optionNames.map(([key,label])=>({key:"option-"+key,label,values:slots.map(s=>optionValue(s.data,key))}))];
+ const optionValue=(p:Compared|undefined,key:string)=>joinValues(p?.options.filter(o=>canonicalKey(o.name)===key&&!isSupplierTechnicalOption(o.name)).flatMap(o=>o.values.filter(v=>valid(v)&&!isSupplierTechnicalOption(o.name,v)).map(customerOptionValue))||[])||specValue(p,key);
+ const displayOptionLabel=(key:string,label:string)=>{
+  if(key!=="färg")return label;
+  const allValues=products.flatMap(p=>p.options.filter(o=>canonicalKey(o.name)===key).flatMap(o=>o.values.filter(valid).map(customerOptionValue)));
+  if(!allValues.length)return label;
+  const hasColors=allValues.some(v=>colorLabelPattern.test(v));
+  const hasNonColors=allValues.some(v=>!colorLabelPattern.test(v));
+  if(hasNonColors)return hasColors?"Utförande / Färg":"Utförande";
+  return label;
+ };
+ const rows:Row[]=[{key:"price",label:"Pris",values:slots.map(s=>s.data?price(s.data):null)},{key:"availability",label:"Tillgänglighet",values:slots.map(s=>s.data?s.data.availableForSale?"Tillgänglig att beställa":"Ej tillgänglig att beställa":null)},...optionNames.map(([key,label])=>({key:"option-"+key,label:displayOptionLabel(key,label),values:slots.map(s=>optionValue(s.data,key))}))];
  const technical:Row[]=specs.map(([key,label])=>({key:"spec-"+key,label,values:slots.map(s=>specValue(s.data,key))}));
  const fields=[...new Map(products.flatMap(p=>p.fields.filter(f=>!["spec_json","faq"].includes(f.key))).map(f=>[f.key,f.title])).entries()];
  const details:Row[]=fields.filter(([key,title])=>!optionKeys.has(canonicalKey(title))&&!specs.some(([k])=>k===canonicalKey(title))&&!["pris","tillgänglighet"].includes(canonicalKey(title))).filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":optionLabel(title),detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:[...new Set(s.data?.fields.filter(f=>f.key===key).map(f=>f.value.trim()).filter(valid)||[])].join("\n\n")||null)}));
@@ -67,7 +78,5 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
     {!groups.length&&<p className="pc-empty">Inga bekräftade skillnader i de tillgängliga uppgifterna. Visa alla uppgifter för att se hela jämförelsen.</p>}
    </div>
   </div>
-  <p className="pc-note">”Ej angivet” betyder att uppgiften saknas i produktinformationen, inte att funktionen saknas. Kontrollera alltid den valda modellens specifikationer och användningsgränser innan köp.</p>
-  <div className="pc-help"><div><h2>Behöver du hjälp att välja?</h2><p>Kontakta oss om du har frågor om vilken modell som passar din katt.</p></div><Link href="/contact" className="btn btn-primary rounded-full">Kontakta oss <LuArrowUpRight size={17}/></Link></div>
  </section>;
 }

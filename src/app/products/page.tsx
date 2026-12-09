@@ -36,7 +36,7 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   ["Hur väljer jag rätt självrengörande kattlåda?","Utgå från kattens storlek, lådans öppning och innermått. Jämför kapacitet, rengöringsfunktioner och modellens angivna vikt- och åldersgränser på produktsidan."],
   ["Vilken kattsand kan jag använda?","Kompatibla strötyper varierar mellan modeller. Produktinformationen och manualen anger rekommenderad strötyp, kornstorlek och fyllnadsnivå."],
   ["Hur vänjer jag min katt vid en självrengörande kattlåda?","Placera den nya lådan på en lugn plats, gärna nära kattens tidigare låda i början. Låt katten utforska i sin egen takt och följ modellens instruktioner för introduktion."],
-  ["Vad ingår när jag beställer och hur fungerar leveransen?","På respektive produktsida ser du vad som ingår i förpackningen. Alltid fri frakt vid leverans inom Sverige."]
+  ["Vad ingår när jag beställer och hur fungerar leveransen?","På respektive produktsida ser du vad som ingår i förpackningen. Alltid fri standardfrakt vid leverans inom EU."]
  ]:isFeeder?[
   ["Vilken foderautomat passar min katt?","Jämför behållarens volym i liter, portionsinställningar, foderstorlek och antalet måltider som går att schemalägga per dygn."],
   ["Behöver en foderautomat Wi-Fi eller app?","Vissa modeller har appstyrning via Wi-Fi medan andra programmeras direkt på enheten med knappar och display. Se respektive produkts specifikationer."],
@@ -46,11 +46,11 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   ["Hur väljer jag rätt vattenfontän?","Jämför vattenvolym, material (exempelvis rostfritt stål eller BPA-fri plast), ljudnivå och filterlösning utifrån kattens drickvanor."],
   ["Hur ofta behöver vatten och filter bytas?","Fyll på och byt vatten regelbundet samt rengör pump och skål enligt manualen. Byt filter enligt tillverkarens rekommenderade intervall."],
   ["Hur låter en vattenfontän i hemmet?","Vattenfontäner är konstruerade för tyst drift i hemmiljö. Om ljudnivån ökar beror det ofta på att vattennivån är låg eller att pumpen behöver sköljas ren."],
-  ["Vad kostar frakten inom Sverige?","Frakten är alltid kostnadsfri vid beställning inom Sverige. Se våra leveransvillkor för mer information."]
+  ["Vad kostar frakten inom EU?","Frakten är alltid kostnadsfri vid beställning inom EU. Se våra leveransvillkor för mer information."]
  ]:[
   ["Hur väljer jag rätt produkt för min katt och mitt hem?","Utgå från kattens storlek, ålder och dagliga rutiner samt var i hemmet produkten ska placeras. På varje produktsida finns mått, kapacitet och tekniska specifikationer."],
   ["Kan produkterna styras via app eller direkt på enheten?","Beroende på modell sker styrningen via app, kontrollpanel på produkten eller automatiska sensorer. Kontrollera alltid specifikationen på produktsidan."],
-  ["Hur fungerar leverans och fri frakt inom Sverige?","Vi erbjuder kostnadsfri frakt på beställningar inom Sverige. Leveransvillkor och spårningsinformation finns i kassan och på vår leveranssida."],
+  ["Hur fungerar leverans och fri frakt inom EU?","Vi erbjuder kostnadsfri standardfrakt på alla beställningar inom EU. Leveransvillkor och spårningsinformation finns i kassan och på vår leveranssida."],
   ["Hur fungerar ångerrätt, retur och kundservice?","Läs våra fullständiga villkor under Retur och ångerrätt samt Köpvillkor. Vår kundservice hjälper dig gärna med både produktval och orderfrågor."]
  ];
  const editorialRows=[
@@ -99,7 +99,7 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   {
    title:"Fri frakt, villkor och kundservice",
    paragraphs:[
-    <>Alla beställningar hos Pawlira levereras med fri frakt inom Sverige. Information om leverans, spårning och aktuella villkor hittar du under <Link href="/shipping-policy">Leverans</Link> samt <Link href="/refund-policy">Retur och ångerrätt</Link>.</>,
+    <>Alla beställningar hos Pawlira levereras med fri standardfrakt inom EU. Information om leverans, spårning och aktuella villkor hittar du under <Link href="/shipping-policy">Leverans</Link> samt <Link href="/refund-policy">Retur och ångerrätt</Link>.</>,
     <>Har du frågor om en specifik modell, underhåll eller din beställning är du alltid välkommen att kontakta vår <Link href="/contact">kundservice</Link>.</>
    ]
   }

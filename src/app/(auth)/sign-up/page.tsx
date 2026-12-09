@@ -21,7 +21,7 @@ const SignUp = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [errorMessages, setErrorMessages] = useState([]);
+  const [errorMessages, setErrorMessages] = useState<CustomerError[]>([]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     setFormData({
@@ -35,6 +35,7 @@ const SignUp = () => {
 
     try {
       setLoading(true);
+      setErrorMessages([]);
 
       const response = await fetch("/api/customer/sign-up", {
         method: "POST",
@@ -53,108 +54,112 @@ const SignUp = () => {
         router.push("/");
       } else {
         const errors = responseData.errors || [];
-        setErrorMessages(errors);
+        setErrorMessages(errors.length ? errors : [{ code: "SIGNUP_FAILED", field: [], message: "Kontot kunde inte skapas. Kontrollera dina uppgifter och försök igen." }]);
       }
-    } catch (error) {
-      console.error("Error during sign-up:", error);
+    } catch {
+      setErrorMessages([{ code: "NETWORK_ERROR", field: [], message: "Kunde inte ansluta just nu. Försök igen om en stund." }]);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="section">
+    <section className="py-14 sm:py-20">
       <div className="container">
-        <div className="row">
-          <div className="col-11 sm:col-9 md:col-7 lg:col-5 mx-auto">
-            <div className="mb-10 text-center">
-              <h1 className="mb-3">Skapa konto</h1>
-              <p className="text-neutral-600">
-                Fyll i dina uppgifter för att skapa ett kundkonto hos Pawlira.
-              </p>
+        <div className="mx-auto max-w-md rounded-3xl border border-[#e8e4de] bg-[#faf8f3] p-7 sm:p-10">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-medium tracking-tight text-[#171615] mb-2">Skapa konto</h1>
+            <p className="text-sm leading-relaxed text-[#524e49]">
+              Fyll i dina uppgifter för att skapa ett kundkonto hos Pawlira.
+            </p>
+          </div>
+
+          <form onSubmit={handleSignUp} className="space-y-5">
+            <div>
+              <label htmlFor="signup-name" className="block text-sm font-semibold text-[#242222] mb-2">Namn</label>
+              <input
+                id="signup-name"
+                name="firstName"
+                className="pawlira-contact-input"
+                placeholder="Ditt namn"
+                type="text"
+                autoComplete="given-name"
+                required
+                value={formData.firstName || ""}
+                onChange={handleChange}
+              />
             </div>
 
-            <form onSubmit={handleSignUp} className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium mb-2">Namn</label>
-                <input
-                  name="firstName"
-                  className="form-input border border-neutral-300 rounded-xl bg-white px-4 py-3.5"
-                  placeholder="Ditt namn"
-                  type="text"
-                  required
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">E-postadress</label>
-                <input
-                  name="email"
-                  className="form-input border border-neutral-300 rounded-xl bg-white px-4 py-3.5"
-                  placeholder="namn@exempel.se"
-                  type="email"
-                  required
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">Lösenord</label>
-                <input
-                  name="password"
-                  className="form-input border border-neutral-300 rounded-xl bg-white px-4 py-3.5"
-                  placeholder="••••••••"
-                  type="password"
-                  required
-                  onChange={handleChange}
-                />
-              </div>
-
-              {errorMessages.map((error: CustomerError) => (
-                <p
-                  key={error.code}
-                  className="font-medium text-red-600 text-sm mt-2"
-                >
-                  *{error.message}
-                </p>
-              ))}
-
-              <button
-                type="submit"
-                className="btn btn-primary rounded-full w-full mt-4"
-              >
-                {loading ? (
-                  <BiLoaderAlt className="animate-spin mx-auto" size={22} />
-                ) : (
-                  "Skapa konto"
-                )}
-              </button>
-            </form>
-
-            <div className="flex flex-wrap justify-center gap-x-1.5 text-sm mt-6">
-              <p className="text-neutral-600">
-                Genom att skapa ett konto godkänner du våra
-              </p>
-              <Link
-                className="underline font-medium text-black"
-                href="/terms-services"
-              >
-                köpvillkor
-              </Link>
+            <div>
+              <label htmlFor="signup-email" className="block text-sm font-semibold text-[#242222] mb-2">E-postadress</label>
+              <input
+                id="signup-email"
+                name="email"
+                className="pawlira-contact-input"
+                placeholder="namn@exempel.se"
+                type="email"
+                autoComplete="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+              />
             </div>
 
-            <div className="flex justify-center gap-x-2 text-sm mt-3">
-              <p className="text-neutral-600">
-                Har du redan ett konto?
-              </p>
-              <Link
-                className="underline font-medium text-black"
-                href="/login"
-              >
-                Logga in
-              </Link>
+            <div>
+              <label htmlFor="signup-password" className="block text-sm font-semibold text-[#242222] mb-2">Lösenord</label>
+              <input
+                id="signup-password"
+                name="password"
+                className="pawlira-contact-input"
+                placeholder="Minst 5 tecken"
+                type="password"
+                autoComplete="new-password"
+                minLength={5}
+                required
+                value={formData.password}
+                onChange={handleChange}
+              />
             </div>
+
+            {errorMessages.length > 0 && (
+              <div role="alert" className="rounded-xl border border-[#dfaaa4] bg-white px-4 py-3 text-sm text-[#8e251d]">
+                {errorMessages.map((error: CustomerError, i: number) => (
+                  <p key={(error.code || "err") + i} className="m-0">
+                    {error.message || "Kontot kunde inte skapas."}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-primary rounded-full w-full py-3.5 cursor-pointer"
+            >
+              {loading ? (
+                <BiLoaderAlt className="animate-spin mx-auto" size={22} />
+              ) : (
+                "Skapa konto"
+              )}
+            </button>
+          </form>
+
+          <p className="mt-5 text-center text-xs leading-relaxed text-[#625b53]">
+            Genom att skapa ett konto godkänner du våra{" "}
+            <Link className="underline text-[#171615]" href="/terms-services">
+              köpvillkor
+            </Link>{" "}
+            och vår{" "}
+            <Link className="underline text-[#171615]" href="/privacy-policy">
+              integritetspolicy
+            </Link>.
+          </p>
+
+          <div className="mt-5 border-t border-[#e5e0d8] pt-5 flex justify-center gap-x-2 text-sm">
+            <p className="text-[#524e49]">Har du redan ett konto?</p>
+            <Link className="underline font-semibold text-[#171615]" href="/login">
+              Logga in
+            </Link>
           </div>
         </div>
       </div>

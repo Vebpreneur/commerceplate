@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {LuArrowUpRight,LuBox,LuCheck,LuCreditCard,LuHeadset,LuPackage,LuRotateCcw,LuShieldCheck,LuTruck} from "react-icons/lu";
+import {LuArrowUpRight,LuCreditCard,LuHeadset,LuPackage,LuRotateCcw,LuShieldCheck,LuTruck} from "react-icons/lu";
 import {SiKlarna,SiVisa,SiMastercard,SiPaypal,SiShopify} from "react-icons/si";
 
 export type PolicyKind="privacyPolicy"|"termsOfService"|"refundPolicy"|"shippingPolicy";
@@ -54,23 +54,23 @@ function PaymentMethods(){
 
 function TermsHighlights({kind}:{kind:PolicyKind}){
  const highlights=kind==="termsOfService"?[
-  {Icon:LuTruck,title:"Fri frakt",description:"Vi erbjuder fri standardfrakt inom Sverige och övriga EU."},
-  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Pawlira erbjuder 30 dagars öppet köp. Din lagstadgade ångerrätt vid distansköp gäller som tidigare."},
-  {Icon:LuShieldCheck,title:"Reklamationsrätt",description:"I Sverige kan konsumenter normalt reklamera ursprungliga fel i upp till tre år."}
+  {Icon:LuTruck,title:"Fri frakt",description:"Fri standardfrakt inom Sverige och övriga EU på alla beställningar."},
+  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Öppet köp i 30 dagar utöver din lagstadgade ångerrätt vid distansköp."},
+  {Icon:LuShieldCheck,title:"Reklamationsrätt",description:"Du kan normalt reklamera ursprungliga fel i upp till tre år i Sverige."}
  ]:kind==="refundPolicy"?[
-  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Du har 30 dagars öppet köp enligt våra returvillkor. Din lagstadgade ångerrätt påverkas inte."},
-  {Icon:LuPackage,title:"Returfrakt vid ånger",description:"Du som kund betalar de direkta kostnaderna för returfrakten när du ångrar köpet."},
-  {Icon:LuShieldCheck,title:"Felaktig vara",description:"Vid godkänd reklamation ska du inte stå för nödvändiga returkostnader."}
+  {Icon:LuRotateCcw,title:"30 dagars öppet köp",description:"Öppet köp i 30 dagar enligt våra returvillkor och gällande ångerrätt."},
+  {Icon:LuPackage,title:"Returfrakt vid ånger",description:"Vid vanlig retur står du som kund för den direkta returfrakten."},
+  {Icon:LuShieldCheck,title:"Felaktig vara",description:"Vid godkänd reklamation står du inte för nödvändiga returkostnader."}
  ]:kind==="shippingPolicy"?[
-  {Icon:LuTruck,title:"Fri frakt inom EU",description:"Fri standardfrakt utan minsta ordervärde inom EU."},
-  {Icon:LuPackage,title:"Leveransinformation",description:"Beräknad leveranstid är 2–7 arbetsdagar från beställning, inklusive orderbehandling."},
-  {Icon:LuHeadset,title:"Hjälp med en order",description:"Kontakta kundservice och ange gärna ditt ordernummer."}
+  {Icon:LuTruck,title:"Fri frakt inom EU",description:"Standardleverans inom Sverige och övriga EU är alltid kostnadsfri."},
+  {Icon:LuPackage,title:"Leveranstid",description:"Beräknad leveranstid är 2–7 arbetsdagar inklusive orderbehandling."},
+  {Icon:LuHeadset,title:"Hjälp med din order",description:"Kontakta kundservice och ange ditt ordernummer så hjälper vi dig."}
  ]:kind==="privacyPolicy"?[
-  {Icon:LuShieldCheck,title:"Personuppgifter",description:"Här beskrivs hur uppgifter behandlas i anslutning till köp och kundservice."},
-  {Icon:LuCreditCard,title:"Säkra betalningar",description:"Betalningsuppgifter hanteras av betalningsleverantörer vid köpet."},
-  {Icon:LuHeadset,title:"Frågor",description:"Kontakta oss på info@pawlira.se om frågor om dina uppgifter."}
+  {Icon:LuShieldCheck,title:"Personuppgifter",description:"Så behandlar vi dina uppgifter i samband med köp och kundservice."},
+  {Icon:LuCreditCard,title:"Säkra betalningar",description:"Betalningsuppgifter hanteras direkt av anslutna betalningsleverantörer."},
+  {Icon:LuHeadset,title:"Frågor om integritet",description:"Kontakta oss på info@pawlira.se om du har frågor om dina uppgifter."}
  ]:[];
- return <div className="pawlira-policy-highlights">{highlights.map(({Icon,title,description})=><div className="pawlira-policy-highlight" key={title}><Icon size={24} strokeWidth={1.5} aria-hidden="true"/><h2>{title}</h2><p>{description}</p></div>)}</div>;
+ return <div className="pawlira-policy-highlights">{highlights.map(({Icon,title,description})=><div className="pawlira-policy-highlight" key={title}><div className="pawlira-policy-highlight-head"><span className="pawlira-policy-highlight-icon"><Icon size={20} strokeWidth={1.6} aria-hidden="true"/></span><h2>{title}</h2></div><p>{description}</p></div>)}</div>;
 }
 function PolicySummary({kind}:{kind:PolicyKind}){
  if(kind==="termsOfService")return <section className="pawlira-policy-summary"><h2>Det viktigaste om ditt köp</h2><div className="pawlira-policy-summary-grid">

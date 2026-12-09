@@ -1,7 +1,7 @@
 const Price = ({
   amount,
   className,
-  currencyCode = "USD",
+  currencyCode = "SEK",
   currencyCodeClassName,
 }: {
   amount: string;

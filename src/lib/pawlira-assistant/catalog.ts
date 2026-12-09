@@ -1,6 +1,7 @@
 import { getProducts, getProduct, getShopPolicy } from "@/lib/shopify";
+import { customerOptionSummary, customerText } from "@/lib/utils/customerProduct";
 
-const clean = (s: string, n: number) => s.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const clean = (s: string, n: number) => customerText(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
 export async function assistantCatalog() {
   const { products } = await getProducts({});
@@ -12,7 +13,10 @@ export async function assistantCatalog() {
     price: p.priceRange.minVariantPrice,
     maxPrice: p.priceRange.maxVariantPrice,
     image: p.featuredImage?.url || p.images[0]?.url || null,
-    variants: p.variants.filter(v => v.availableForSale).map(v => ({ title: v.title, price: v.price }))
+    variants: p.variants.filter(v => v.availableForSale).map(v => {
+      const labels = customerOptionSummary(v.selectedOptions || []);
+      return { title: labels.join(" / ") || "Standard", price: v.price };
+    })
   }));
 }
 

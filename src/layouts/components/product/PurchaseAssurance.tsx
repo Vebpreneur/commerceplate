@@ -1,3 +1,9 @@
-import {LuTruck,LuShieldCheck,LuCreditCard} from "react-icons/lu";
+import {LuTruck,LuRotateCcw,LuShieldCheck} from "react-icons/lu";
 import Link from "next/link";
-export default function PurchaseAssurance(){return <div className="flex flex-col items-center gap-3 text-neutral-800 my-6" style={{fontSize:"15px",lineHeight:"1.4"}}><div className="flex flex-wrap justify-center gap-x-6 gap-y-3"><Link className="inline-flex items-center gap-2" href="/shipping-policy"><LuTruck size={22} strokeWidth={2}/> Fri frakt inom Sverige</Link><Link className="inline-flex items-center gap-2" href="/refund-policy"><LuShieldCheck size={22} strokeWidth={2}/> Retur och reklamation</Link></div><span className="inline-flex items-center gap-2"><LuCreditCard size={22} strokeWidth={2}/> Betalningsalternativ i kassan</span></div>}
+export default function PurchaseAssurance(){
+ return <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-neutral-200 pt-5 text-neutral-800" style={{fontSize:"13px",lineHeight:"1.35"}}>
+  <Link className="flex items-center justify-center gap-2 rounded-xl bg-[#faf8f3] px-3 py-2.5 text-center font-medium transition-colors hover:bg-[#f1ede4]" href="/shipping-policy"><LuTruck size={18} strokeWidth={1.6} className="shrink-0"/><span>Fri frakt inom EU</span></Link>
+  <Link className="flex items-center justify-center gap-2 rounded-xl bg-[#faf8f3] px-3 py-2.5 text-center font-medium transition-colors hover:bg-[#f1ede4]" href="/refund-policy"><LuRotateCcw size={18} strokeWidth={1.6} className="shrink-0"/><span>30 dagars öppet köp</span></Link>
+  <span className="flex items-center justify-center gap-2 rounded-xl bg-[#faf8f3] px-3 py-2.5 text-center font-medium"><LuShieldCheck size={18} strokeWidth={1.6} className="shrink-0"/><span>Trygg kassa</span></span>
+ </div>;
+}

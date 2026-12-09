@@ -185,13 +185,10 @@ const reshapeCollections = (collections: ShopifyCollection[]) => {
 const reshapeImages = (images: Connection<Image>, productTitle: string) => {
   const flattened = removeEdgesAndNodes(images);
 
-  return flattened.map((image) => {
-    const filename = image.url.match(/.*\/(.*)\..*/)?.[1] || "produktbild";
-    return {
-      ...image,
-      altText: image.altText || `${productTitle} - ${filename}`,
-    };
-  });
+  return flattened.map((image) => ({
+    ...image,
+    altText: image.altText || productTitle,
+  }));
 };
 
 const reshapeProduct = (

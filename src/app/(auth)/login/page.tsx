@@ -15,7 +15,7 @@ const Login = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [errorMessages, setErrorMessages] = useState([]);
+  const [errorMessages, setErrorMessages] = useState<CustomerError[]>([]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     setFormData({
@@ -29,6 +29,7 @@ const Login = () => {
 
     try {
       setLoading(true);
+      setErrorMessages([]);
 
       const response = await fetch("/api/customer/login", {
         method: "POST",
@@ -47,87 +48,94 @@ const Login = () => {
         router.push("/");
       } else {
         const errors = responseData.errors || [];
-        setErrorMessages(errors);
+        setErrorMessages(errors.length ? errors : [{ code: "LOGIN_FAILED", field: [], message: "Inloggningen misslyckades. Kontrollera dina uppgifter och försök igen." }]);
       }
-    } catch (error) {
-      console.error("Error during login:", error);
+    } catch {
+      setErrorMessages([{ code: "NETWORK_ERROR", field: [], message: "Kunde inte ansluta just nu. Försök igen om en stund." }]);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="section">
+    <section className="py-14 sm:py-20">
       <div className="container">
-        <div className="row">
-          <div className="col-11 sm:col-9 md:col-7 lg:col-5 mx-auto">
-            <div className="mb-10 text-center">
-              <h1 className="mb-3">Logga in</h1>
-              <p className="text-neutral-600">
-                Ange din e-postadress och ditt lösenord för att logga in.
-              </p>
+        <div className="mx-auto max-w-md rounded-3xl border border-[#e8e4de] bg-[#faf8f3] p-7 sm:p-10">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-medium tracking-tight text-[#171615] mb-2">Logga in</h1>
+            <p className="text-sm leading-relaxed text-[#524e49]">
+              Ange din e-postadress och ditt lösenord för att logga in på ditt Pawlira-konto.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label htmlFor="login-email" className="block text-sm font-semibold text-[#242222] mb-2">E-postadress</label>
+              <input
+                id="login-email"
+                className="pawlira-contact-input"
+                placeholder="namn@exempel.se"
+                type="email"
+                autoComplete="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                name="email"
+              />
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium mb-2">E-postadress</label>
-                <input
-                  className="form-input border border-neutral-300 rounded-xl bg-white px-4 py-3.5"
-                  placeholder="namn@exempel.se"
-                  type="email"
-                  required
-                  onChange={handleChange}
-                  name="email"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">Lösenord</label>
-                <input
-                  className="form-input border border-neutral-300 rounded-xl bg-white px-4 py-3.5"
-                  placeholder="••••••••"
-                  type="password"
-                  required
-                  onChange={handleChange}
-                  name="password"
-                />
-              </div>
-
-              {errorMessages.map((error: CustomerError) => (
-                <p
-                  key={error.code}
-                  className="font-medium text-red-600 text-sm mt-2"
-                >
-                  *
-                  {error.code === "UNIDENTIFIED_CUSTOMER"
-                    ? "Felaktig e-postadress eller lösenord."
-                    : error.message || "Felaktig e-postadress eller lösenord."}
-                </p>
-              ))}
-
-              <button
-                type="submit"
-                className="btn btn-primary rounded-full w-full mt-4"
-              >
-                {loading ? (
-                  <BiLoaderAlt className="animate-spin mx-auto" size={22} />
-                ) : (
-                  "Logga in"
-                )}
-              </button>
-            </form>
-
-            <div className="flex justify-center gap-x-2 text-sm mt-6">
-              <p className="text-neutral-600">
-                Har du inget konto?
-              </p>
-              <Link
-                className="underline font-medium text-black"
-                href="/sign-up"
-              >
-                Skapa konto
-              </Link>
+            <div>
+              <label htmlFor="login-password" className="block text-sm font-semibold text-[#242222] mb-2">Lösenord</label>
+              <input
+                id="login-password"
+                className="pawlira-contact-input"
+                placeholder="••••••••"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                name="password"
+              />
             </div>
+
+            {errorMessages.length > 0 && (
+              <div role="alert" className="rounded-xl border border-[#dfaaa4] bg-white px-4 py-3 text-sm text-[#8e251d]">
+                {errorMessages.map((error: CustomerError, i: number) => (
+                  <p key={(error.code || "err") + i} className="m-0">
+                    {error.code === "UNIDENTIFIED_CUSTOMER"
+                      ? "Felaktig e-postadress eller lösenord."
+                      : error.message || "Felaktig e-postadress eller lösenord."}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-primary rounded-full w-full py-3.5 cursor-pointer"
+            >
+              {loading ? (
+                <BiLoaderAlt className="animate-spin mx-auto" size={22} />
+              ) : (
+                "Logga in"
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 flex justify-center gap-x-2 text-sm">
+            <p className="text-[#524e49]">Har du inget konto?</p>
+            <Link className="underline font-semibold text-[#171615]" href="/sign-up">
+              Skapa konto
+            </Link>
+          </div>
+
+          <div className="mt-5 border-t border-[#e5e0d8] pt-5 text-center text-xs text-[#625b53]">
+            Frågor om en beställning?{" "}
+            <Link href="/contact" className="underline text-[#171615]">
+              Kontakta kundservice
+            </Link>
           </div>
         </div>
       </div>
