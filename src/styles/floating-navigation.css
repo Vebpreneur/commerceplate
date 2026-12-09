@@ -274,3 +274,6 @@ header.caat-floating-header .pawlira-cart-count{position:absolute;top:-9px;right
  .pawlira-mobile-app-menu .pawlira-app-menu-payment{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 4px 11px;border-bottom:1px solid #e8e4de;color:#625b53;font-size:12px;line-height:1.4}
  .pawlira-mobile-app-menu .pawlira-app-menu-klarna{display:inline-block;background:#ffb3c7;color:#171615;border-radius:4px;padding:2px 6px;font-size:13px;font-weight:700;line-height:1.4}
 }
+
+/* Keep the live cart count visible on the light navigation pill. */
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions .pawlira-cart-count{background:#a9210c;color:#fff!important;border-color:#fff;min-width:19px;height:19px;font-size:11px!important;top:-9px;right:-9px;z-index:5}
