@@ -52,46 +52,33 @@
  .pawlira-about-launch .pal-standard-hero h1,.pawlira-about-launch .pal-standard-hero nav{max-width:100%}
 }
 
-/* Final About polish: editorial philosophy layout, ambition commitments, and clean footer separation. */
-.pawlira-about-launch .pal-principle{display:grid;grid-template-columns:30px minmax(0,1fr);gap:18px;align-items:start}
-.pawlira-about-launch .pal-principle-icon{color:#f5f2ec;margin-top:1px;flex-shrink:0}
-.pawlira-about-launch .pal-kicker{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#77716a;margin:0 0 12px}
-.pawlira-about-launch .pal-philosophy-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(28px,3.5vw,44px)}
+/* Restrained Scandinavian editorial rhythm for Om Pawlira. */
+.pawlira-about-launch .pal-principle{display:grid;grid-template-columns:28px minmax(0,1fr);gap:18px;align-items:start}
+.pawlira-about-launch .pal-principle-icon{color:#f5f2ec;margin-top:2px;flex-shrink:0}
+.pawlira-about-launch .pal-philosophy-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
 .pawlira-about-launch .pal-philosophy-head .pal-lead{margin:0}
-.pawlira-about-launch .pal-philosophy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pawlira-about-launch .pal-value-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);background:#fff;border:1px solid #e8e4de;border-radius:24px;overflow:hidden}
-.pawlira-about-launch .pal-value-lead .pal-value-image{aspect-ratio:auto;min-height:360px}
-.pawlira-about-launch .pal-value-lead .pal-value-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,52px)}
-.pawlira-about-launch .pal-value-lead h3{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.16!important}
-.pawlira-about-launch .pal-value-lead p{font-size:16px;line-height:1.7;margin:14px 0 0;color:#514b43}
-.pawlira-about-launch .pal-value-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e8e4de;border-radius:22px;overflow:hidden}
-.pawlira-about-launch .pal-value-card .pal-value-image{aspect-ratio:16/10}
-.pawlira-about-launch .pal-value-card .pal-value-copy{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.5vw,32px)}
-.pawlira-about-launch .pal-value-card p{font-size:15px;line-height:1.65;margin:10px 0 0;color:#514b43}
-.pawlira-about-launch .pal-value-image img{transition:transform .45s ease}
-.pawlira-about-launch :is(.pal-value-lead,.pal-value-card):hover .pal-value-image img{transform:scale(1.035)}
-.pawlira-about-launch .pal-value-meta{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#77716a;margin-bottom:10px}
-.pawlira-about-launch .pal-ambition-section{padding-top:0}
-.pawlira-about-launch .pal-ambition-head{max-width:740px}
-.pawlira-about-launch .pal-commitments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid #e6e2dc}
-.pawlira-about-launch .pal-commitment{display:flex;flex-direction:column;gap:10px}
-.pawlira-about-launch .pal-commitment-index{font-size:13px;font-weight:600;color:#827c74;font-variant-numeric:tabular-nums}
-.pawlira-about-launch .pal-commitment h3{font-size:19px!important;font-weight:600!important;line-height:1.25!important}
-.pawlira-about-launch .pal-commitment p{font-size:15px;line-height:1.62;color:#524e49;margin:0}
-.pawlira-about-launch .pal-closing-section{padding-block:clamp(16px,2vw,32px) clamp(64px,8vw,112px)}
-.pawlira-about-launch .pal-closing-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start;background:#faf8f3;border:1px solid #e8e4de;border-radius:24px;padding:clamp(28px,5vw,60px)}
+.pawlira-about-launch .pal-values-editorial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,32px)}
+.pawlira-about-launch .pal-value-item{display:flex;flex-direction:column}
+.pawlira-about-launch .pal-value-item .pal-value-image{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#eee7dd}
+.pawlira-about-launch .pal-value-item .pal-value-image img{transition:transform .45s ease}
+.pawlira-about-launch .pal-value-item:hover .pal-value-image img{transform:scale(1.03)}
+.pawlira-about-launch .pal-value-item .pal-value-copy{padding:20px 2px 0}
+.pawlira-about-launch .pal-value-item h3{font-size:clamp(19px,1.55vw,22px)!important;font-weight:600!important;line-height:1.25!important;letter-spacing:-.02em;color:#171615}
+.pawlira-about-launch .pal-value-item p{font-size:15px;line-height:1.65;color:#514b43;margin:10px 0 0}
+.pawlira-about-launch .pal-closing-section{padding-block:clamp(12px,2vw,24px) clamp(72px,9vw,120px)}
+.pawlira-about-launch .pal-closing-editorial{border-top:1px solid #e6e2dc;padding-top:clamp(40px,5vw,68px)}
+.pawlira-about-launch .pal-closing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}
+.pawlira-about-launch .pal-closing-actions .pal-contact{margin-top:0}
 @media(max-width:991px){
- .pawlira-about-launch .pal-philosophy-head,.pawlira-about-launch .pal-value-lead,.pawlira-about-launch .pal-closing-card{grid-template-columns:1fr}
- .pawlira-about-launch .pal-value-lead .pal-value-image{aspect-ratio:16/10;min-height:0}
- .pawlira-about-launch .pal-commitments{grid-template-columns:1fr;gap:20px}
+ .pawlira-about-launch .pal-philosophy-head{grid-template-columns:1fr;gap:14px}
 }
 @media(max-width:767px){
  .pawlira-about-launch .pal-principle{grid-template-columns:25px minmax(0,1fr);gap:12px}
  .pawlira-about-launch .pal-principle-icon{width:24px;height:24px}
- .pawlira-about-launch .pal-philosophy-grid{grid-template-columns:1fr;gap:14px}
- .pawlira-about-launch .pal-value-lead,.pawlira-about-launch .pal-value-card,.pawlira-about-launch .pal-closing-card{border-radius:18px}
- .pawlira-about-launch .pal-value-lead .pal-value-copy,.pawlira-about-launch .pal-value-card .pal-value-copy{padding:22px}
- .pawlira-about-launch .pal-closing-section{padding-block:12px 56px}
- .pawlira-about-launch .pal-closing-card{padding:26px 22px;gap:20px}
+ .pawlira-about-launch .pal-values-editorial{grid-template-columns:1fr;gap:32px}
+ .pawlira-about-launch .pal-value-item .pal-value-image{aspect-ratio:16/10;border-radius:14px}
+ .pawlira-about-launch .pal-value-item .pal-value-copy{padding:16px 0 0}
+ .pawlira-about-launch .pal-closing-section{padding-block:8px 64px}
+ .pawlira-about-launch .pal-closing-editorial{padding-top:36px}
 }
-@media(prefers-reduced-motion:reduce){.pawlira-about-launch .pal-value-image img{transition:none;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.pawlira-about-launch .pal-value-item .pal-value-image img{transition:none;transform:none!important}}
