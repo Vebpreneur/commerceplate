@@ -87,21 +87,27 @@ function PolicySummary({kind}:{kind:PolicyKind}){
  if(kind==="shippingPolicy")return <section className="pawlira-policy-summary"><h2>Leverans och frakt</h2><div className="pawlira-policy-summary-grid"><div><h3>Fri frakt</h3><p>Standardleverans inom EU är kostnadsfri.</p></div><div><h3>Din beställning</h3><p>Du får orderinformation via den e-postadress du anger i kassan.</p></div><div><h3>Leveransbesked</h3><p>Beräknad leveranstid är 2–7 arbetsdagar från beställning, inklusive orderbehandling.</p></div><div><h3>Problem med leveransen?</h3><p>Kontakta oss på <a href="mailto:info@pawlira.se">info@pawlira.se</a> och ange ditt ordernummer.</p></div></div></section>;
  return null;
 }
-export default function PolicyDocument({kind,body}:{kind:PolicyKind;body:string|null|undefined}){
+export function PolicyDocumentSections({kicker="Villkorsinformation",heading,intro,body,missingMessage="Den fullständiga texten är för närvarande inte tillgänglig i denna vy."}:{kicker?:string;heading:string;intro:string;body:string|null|undefined;missingMessage?:string}){
  const sections=sectionsFromShopify(body||"");
  const hasOriginal=sections.length>0;
+ return <div className="pawlira-policy-original">
+  <div className="pawlira-policy-original-heading"><div><p className="pawlira-policy-kicker">{kicker}</p><h2>{heading}</h2><p>{intro}</p></div></div>
+  {hasOriginal?<div className="pawlira-policy-document-layout">
+   {sections.length>1&&<nav className="pawlira-policy-toc" aria-label="På den här sidan"><h3>Innehåll</h3>{sections.map((item,i)=><a key={i} href={"#villkor-"+i}><span className="pawlira-policy-toc-index">{String(i+1).padStart(2,"0")}</span><span>{item.title}</span></a>)}</nav>}
+   <div className="pawlira-policy-sections">{sections.map((item,i)=><section className="pawlira-policy-section" id={"villkor-"+i} key={i}><div className="pawlira-policy-section-number">{String(i+1).padStart(2,"0")}</div><div className="pawlira-policy-section-text"><h3>{item.title}</h3><div className="content pawlira-policy-shopify-html" dangerouslySetInnerHTML={{__html:item.html}}/></div></section>)}</div>
+  </div>:<div className="pawlira-policy-missing"><p>{missingMessage}</p><Link href="/contact">Kontakta oss för information <LuArrowUpRight size={17}/></Link></div>}
+ </div>;
+}
+export function PolicyContactFooter({title="Behöver du hjälp?",description="Frågor om betalning, beställning, leverans eller retur? Vår kundservice hjälper dig vidare."}:{title?:string;description?:string}){
+ return <section className="pawlira-policy-contact-footer"><div><h2>{title}</h2><p>{description}</p><a href="mailto:info@pawlira.se">info@pawlira.se</a></div><Link href="/contact" className="btn btn-primary rounded-full">Kontakta oss <LuArrowUpRight size={18}/></Link></section>;
+}
+export default function PolicyDocument({kind,body}:{kind:PolicyKind;body:string|null|undefined}){
  return <div className="pawlira-policy-page-content">
   <TermsHighlights kind={kind}/>
   <PolicySummary kind={kind}/>
   {kind==="termsOfService"&&<PaymentMethods/>}
   {kind==="privacyPolicy"&&<div className="pawlira-policy-privacy-contact"><strong>Kontakt för frågor om personuppgifter</strong><a href="mailto:info@pawlira.se">info@pawlira.se</a></div>}
-  <div className="pawlira-policy-original">
-   <div className="pawlira-policy-original-heading"><div><p className="pawlira-policy-kicker">Villkorsinformation</p><h2>{kind==="termsOfService"?"Fullständiga köpvillkor":kind==="refundPolicy"?"Fullständiga returvillkor":kind==="shippingPolicy"?"Leveransvillkor":"Integritetspolicy"}</h2><p>Här hittar du de fullständiga villkoren för ditt köp.</p></div></div>
-   {hasOriginal?<div className="pawlira-policy-document-layout">
-    {sections.length>1&&<nav className="pawlira-policy-toc" aria-label="På den här sidan"><h3>Innehåll</h3>{sections.map((item,i)=><a key={i} href={"#villkor-"+i}><span className="pawlira-policy-toc-index">{String(i+1).padStart(2,"0")}</span><span>{item.title}</span></a>)}</nav>}
-    <div className="pawlira-policy-sections">{sections.map((item,i)=><section className="pawlira-policy-section" id={"villkor-"+i} key={i}><div className="pawlira-policy-section-number">{String(i+1).padStart(2,"0")}</div><div className="pawlira-policy-section-text"><h3>{item.title}</h3><div className="content pawlira-policy-shopify-html" dangerouslySetInnerHTML={{__html:item.html}}/></div></section>)}</div>
-   </div>:<div className="pawlira-policy-missing"><p>Den fullständiga texten från butikens policy är för närvarande inte tillgänglig i denna vy.</p><Link href="/contact">Kontakta oss för information <LuArrowUpRight size={17}/></Link></div>}
-  </div>
-  <section className="pawlira-policy-contact-footer"><div><h2>Behöver du hjälp?</h2><p>Frågor om betalning, beställning, leverans eller retur? Vår kundservice hjälper dig vidare.</p><a href="mailto:info@pawlira.se">info@pawlira.se</a></div><Link href="/contact" className="btn btn-primary rounded-full">Kontakta oss <LuArrowUpRight size={18}/></Link></section>
+  <PolicyDocumentSections heading={kind==="termsOfService"?"Fullständiga köpvillkor":kind==="refundPolicy"?"Fullständiga returvillkor":kind==="shippingPolicy"?"Leveransvillkor":"Integritetspolicy"} intro="Här hittar du de fullständiga villkoren för ditt köp." body={body} missingMessage="Den fullständiga texten från butikens policy är för närvarande inte tillgänglig i denna vy."/>
+  <PolicyContactFooter/>
  </div>;
 }

@@ -133,7 +133,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
 
               <PurchaseAssurance/>
               </div>
-              <div className="pawlira-purchase-facts">{[{Icon:FiPackage,title:"Leverans",href:"/shipping-policy"},{Icon:FiRefreshCcw,title:"Retur",href:"/refund-policy"},{Icon:FiHelpCircle,title:"Kundservice",href:"/contact"}].map(({Icon,title,href})=><Link href={href} key={href}><Icon size={20} strokeWidth={1.5}/><span>{title}</span><LuChevronRight size={18} strokeWidth={1.5}/></Link>)}</div></div>
+              <div className="pawlira-purchase-facts-list">{[{Icon:FiPackage,title:"Leverans & frakt",detail:"Fri standardfrakt inom EU, 2–7 arbetsdagar",href:"/shipping-policy"},{Icon:FiRefreshCcw,title:"Retur & öppet köp",detail:"30 dagars öppet köp enligt returvillkor",href:"/refund-policy"},{Icon:FiHelpCircle,title:"Kundservice",detail:"Personlig hjälp med produktval och order",href:"/contact"}].map(({Icon,title,detail,href})=><Link href={href} key={href} className="pawlira-purchase-fact-row"><span className="pawlira-purchase-fact-icon"><Icon size={18} strokeWidth={1.6} aria-hidden="true"/></span><span className="pawlira-purchase-fact-copy"><strong>{title}</strong><small>{detail}</small></span><LuChevronRight size={17} strokeWidth={1.6} className="pawlira-purchase-fact-arrow" aria-hidden="true"/></Link>)}</div></div>
             </div>
           </div>
         </div>

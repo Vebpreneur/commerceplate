@@ -63,7 +63,7 @@
 .pawlira-policy-contact-footer p{font-size:16px;line-height:1.6;color:#514d49;max-width:48ch;margin:0 0 16px}
 .pawlira-policy-contact-footer a:not(.btn){color:#242222;text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .pawlira-policy-contact-footer .btn{flex-shrink:0}
-.pawlira-policy-privacy-contact{display:flex;justify-content:space-between;gap:14px;padding:24px 30px;border-radius:12px;background:#faf8f3}
+.pawlira-policy-privacy-contact{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;border-radius:16px;border:1px solid #e8e4de;background:#faf8f3}
 .pawlira-policy-privacy-contact a{text-decoration:underline;color:#242222}
 .pawlira-contact-form-panel{background:#faf8f3;border:1px solid #e6e2dc;border-radius:18px;overflow:hidden}
 .pawlira-contact-form-panel-heading{padding:30px clamp(22px,3vw,42px) 0}
