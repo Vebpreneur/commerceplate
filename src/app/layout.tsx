@@ -24,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html suppressHydrationWarning={true} lang="sv">
 
       <head>
+        <meta name="p:domain_verify" content="9fedf7fbcdae81346c516b35df007076" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(store).replace(/</g, "\\u003c") }} />
         {/* responsive meta */}
         <meta
