@@ -5,7 +5,7 @@ import { LuChevronRight } from "react-icons/lu";
 const PageHeader = ({ title }: { title: string }) => {
   const cleanTitle = humanize(title);
   return (
-    <section className="pawlira-catalog-intro" style={{ background: "#faf8f3" }}>
+    <section className="pawlira-catalog-intro pawlira-content-hero" style={{ background: "#faf8f3" }}>
       <div className="container">
         <nav aria-label="Brödsmulor" className="pawlira-catalog-breadcrumb">
           <Link href="/">Hem</Link>

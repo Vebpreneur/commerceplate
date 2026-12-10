@@ -115,7 +115,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
               <div className="my-6"><Suspense><VariantSelector options={options} variants={variants} images={images} mode="price" /></Suspense></div>
 
               <PurchaseContent raw={accessoryCopy||read("cta_content")} fallback={read("short_description")||description} guideFields={guideFields} guideLabel={family==="litter"?"Kattguide":guideLabel} guideImage={categoryGuideImages[family]} guideImageAlt={family==="litter"?"Katter vid en självrengörande kattlåda":family==="feeder"?"Katter vid en foderautomat":family==="water"?"Katt vid en vattenfontän":""}/>
-              <div className="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 mt-6">
+              <div className="rounded-[20px] border border-[#e6e1d8] bg-white p-5 sm:p-6 mt-6">
               <Suspense><VariantSelector options={options} variants={variants} images={images} mode="options" /></Suspense>
               <div className="flex gap-4 mt-4 min-w-0">
                 <Suspense>
