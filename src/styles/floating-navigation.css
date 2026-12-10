@@ -124,13 +124,13 @@ main:has(> .caat-integrated-hero) > .pawlira-hero-shortcuts .pawlira-hero-shortc
 .pawlira-restored-home .pawlira-clean-category{border-radius:20px;overflow:hidden;background:var(--pawlira-paper,#faf8f3);border:1px solid #e8e4de;transition:box-shadow .25s,border-color .25s}
 .pawlira-restored-home .pawlira-clean-category .pawlira-home-category-photo{overflow:hidden}
 .pawlira-restored-home .pawlira-clean-category .pawlira-home-category-photo img{transition:transform .35s ease}
-.pawlira-restored-home .pawlira-clean-category:hover{box-shadow:0 10px 30px #1716150b;border-color:#d8d1c7}
-.pawlira-restored-home .pawlira-clean-category:hover .pawlira-home-category-photo img{transform:scale(1.035)}
+.pawlira-restored-home .pawlira-clean-category:hover{box-shadow:none;border-color:#c9c2b6}
+.pawlira-restored-home .pawlira-clean-category:hover .pawlira-home-category-photo img{transform:scale(1.03)}
 .pawlira-restored-home .pawlira-clean-category .pawlira-home-category-caption{min-height:84px}
 .pawlira-restored-home .pawlira-clean-category .pawlira-category-arrow{transition:background .2s,color .2s,border-color .2s}
 .pawlira-restored-home .pawlira-clean-category:hover .pawlira-category-arrow{background:#171615;color:#fff;border-color:#171615}
-.pawlira-restored-home .pawlira-clean-product{border:1px solid #ece8e2;border-radius:20px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.pawlira-restored-home .pawlira-clean-product:hover{border-color:#d8d1c7;box-shadow:0 8px 26px #1716150b}
+.pawlira-restored-home .pawlira-clean-product{border:1px solid #ece8e2;border-radius:20px;overflow:hidden;transition:border-color .2s}
+.pawlira-restored-home .pawlira-clean-product:hover{border-color:#c9c2b6;box-shadow:none}
 body .pawlira-restored-home .pawlira-clean-product-info{background:var(--pawlira-paper,#faf8f3)}
 @media(min-width:1024px){
  .pawlira-restored-home #kategorier{padding-top:48px}

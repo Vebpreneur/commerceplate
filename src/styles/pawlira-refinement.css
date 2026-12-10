@@ -43,16 +43,16 @@ body .btn.btn-inverse:hover,body .pawlira-footer .pawlira-footer-cta:hover{backg
 
 /* Predictive search reuses current Shopify navigation data, without extra round trips. */
 .pawlira-live-search{position:relative;min-width:0}
-.pawlira-search-results{position:absolute;top:calc(100% + 10px);right:0;width:min(440px,calc(100vw - 32px));background:#fff;border:1px solid #e5e5e5;border-radius:14px;color:#0a0a0a;z-index:65;box-shadow:0 16px 48px #0003;overflow:hidden}
+.pawlira-search-results{position:absolute;top:calc(100% + 10px);right:0;width:min(440px,calc(100vw - 32px));background:#fff;border:1px solid #e6e1d8;border-radius:18px;color:#171615;z-index:65;box-shadow:0 12px 32px rgba(23,22,21,.08);overflow:hidden}
 .pawlira-search-results-scroll{max-height:min(54vh,460px);overflow:auto;overscroll-behavior:contain;padding:10px}
-.pawlira-search-group>p{font-size:12px;color:#525252;padding:8px 10px;font-weight:600}
-.pawlira-search-group a,.pawlira-search-all{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:8px;text-align:left;color:#0a0a0a!important;font-size:14px;text-decoration:none}
+.pawlira-search-group>p{font-size:12px;color:#625b53;padding:8px 10px;font-weight:600}
+.pawlira-search-group a,.pawlira-search-all{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;text-align:left;color:#171615!important;font-size:14px;text-decoration:none}
 .pawlira-search-product>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}
-.pawlira-search-product small{display:block;color:#525252;margin-top:4px;font-size:12px}
-.pawlira-search-thumb{display:grid;place-items:center;width:56px;height:56px;background:#f5f5f7;border-radius:8px;flex-shrink:0}
+.pawlira-search-product small{display:block;color:#625b53;margin-top:4px;font-size:12px}
+.pawlira-search-thumb{display:grid;place-items:center;width:56px;height:56px;background:#faf8f3;border-radius:10px;flex-shrink:0;padding:4px}
 .pawlira-search-thumb img{width:100%;height:100%;object-fit:contain}
-.pawlira-search-results a:hover,.pawlira-search-results a:focus-visible{background:#f5f5f7;outline:1px solid #d4d4d4}
-.pawlira-search-all{border-top:1px solid #e5e5e5;border-radius:0;padding:15px 20px;font-weight:600}
+.pawlira-search-results a:hover,.pawlira-search-results a:focus-visible{background:#faf8f3;outline:none}
+.pawlira-search-all{border-top:1px solid #ece7de;border-radius:0;padding:14px 20px;font-weight:600}
 .pawlira-search-empty{padding:12px;color:#525252}
 .pawlira-search-results svg{flex-shrink:0;color:#0a0a0a!important}
 .pawlira-menu-dialog .pawlira-menu-all{display:flex;width:100%;box-sizing:border-box;background:#f5f5f7!important;color:#0a0a0a!important;border-color:#e5e5e5!important;border-radius:10px;justify-content:flex-start;padding:12px;min-height:50px}
@@ -799,8 +799,8 @@ body .pawlira-footer{padding-top:0}
 /* Buying guide live category products and clear outline button contrast on light summary cards. */
 .pawlira-guide-products{margin-top:clamp(36px,4.5vw,56px)}
 .pawlira-guide-products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pawlira-guide-product-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e2dc;border-radius:18px;overflow:hidden;text-decoration:none;color:#171615;transition:border-color .2s,box-shadow .2s,transform .2s}
-.pawlira-guide-product-card:hover{border-color:#171615;box-shadow:0 8px 24px #1716150d;transform:translateY(-2px)}
+.pawlira-guide-product-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e1d8;border-radius:18px;overflow:hidden;text-decoration:none;color:#171615;transition:border-color .2s}
+.pawlira-guide-product-card:hover{border-color:#171615;box-shadow:none;transform:none}
 .pawlira-guide-product-photo{position:relative;aspect-ratio:1/1;background:#faf8f3;display:grid;place-items:center;overflow:hidden}
 .pawlira-guide-product-photo img{padding:14px}
 .pawlira-guide-product-meta{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}
@@ -867,4 +867,39 @@ body .pawlira-footer{padding-top:0}
  .pawlira-cat-matcher{padding:20px;border-radius:16px}
  .pawlira-cat-matcher-tabs{width:100%}
  .pawlira-cat-matcher-tabs button{font-size:13px;padding:8px 14px}
+}
+
+/* PDP Related products: warm studio media tile so white-background hardware photos stand cleanly against the white section canvas. */
+#relaterade .pawlira-clean-product{background:transparent!important;border-radius:0!important}
+#relaterade .pawlira-clean-product .pawlira-card-media,
+#relaterade .pawlira-clean-product .pawlira-card-photo{background:#f3f0e6!important;border-radius:16px;transition:background-color .2s ease}
+#relaterade .pawlira-clean-product:hover .pawlira-card-media,
+#relaterade .pawlira-clean-product:hover .pawlira-card-photo{background:#faf5e9!important}
+#relaterade .pawlira-clean-product .pawlira-clean-product-info{background:transparent!important;padding:14px 2px 0!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+#relaterade .pawlira-clean-product .pawlira-clean-product-info h3 a{min-height:0!important;-webkit-line-clamp:2}
+#relaterade .pawlira-clean-product .pawlira-clean-product-info .pawlira-catalog-price{text-align:left!important}
+
+/* Holistic polish for /kopguide dark split panel, category selector, and /guider tool cards. */
+.pawlira-guide-choice-grid{gap:12px;margin-bottom:20px}
+.pawlira-guide-choice-grid>button{border:1px solid #e6e1d8;border-radius:16px;padding:14px 16px;background:#fff;color:#171615;box-shadow:none!important;transition:border-color .18s,background-color .18s}
+.pawlira-guide-choice-grid>button:hover{border-color:#171615;box-shadow:none!important}
+.pawlira-guide-choice-grid>button[aria-pressed=true]{border-color:#171615;background:#faf8f3;box-shadow:inset 0 0 0 1px #171615!important}
+.pawlira-guide-choice-image{border-radius:10px;background:#f5f2ea;padding:4px}
+.pawlira-guide-choice-icon{border-color:#dfd9ce;color:#171615}
+.pawlira-guide-choice-grid>button[aria-pressed=true] .pawlira-guide-choice-icon{background:#171615;border-color:#171615;color:#fff}
+.pawlira-guide-detail{border:1px solid #e6e1d8;border-radius:20px;background:#fff}
+.pawlira-guide-detail-intro{background:#171615;color:#f5f4f1}
+.pawlira-guide-checklist>div{border-bottom-color:#ece7de}
+.pawlira-guide-checklist>div:last-child{border-bottom:0;padding-bottom:0}
+.pawlira-guide-number{font-size:14px;font-weight:600;color:#8a837a;font-variant-numeric:tabular-nums;padding-top:3px;min-width:28px}
+.pawlira-guides-tools>a{background:#faf8f3;border:1px solid #e6e1d8;border-radius:18px;padding:24px;align-items:center;box-shadow:none!important;transition:border-color .18s,background-color .18s}
+.pawlira-guides-tools>a:hover{background:#fff;border-color:#171615;box-shadow:none!important}
+.pawlira-guides-tools>a>svg:first-child{color:#171615;margin-top:2px;align-self:flex-start}
+@media(min-width:768px) and (max-width:1023px){
+ .pawlira-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pawlira-guides-page .pawlira-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+ .pawlira-guide-detail{border-radius:16px}
+ .pawlira-guides-tools>a{padding:20px;border-radius:14px}
 }
