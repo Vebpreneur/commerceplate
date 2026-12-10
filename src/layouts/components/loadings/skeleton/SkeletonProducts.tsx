@@ -1,39 +1,38 @@
 const SkeletonProducts = () => {
   return (
-    <section className="pt-14 xl:pt-28">
-      <div className="container">
-        <div className="row gy-4">
-          <div className="col-12 lg:col-3">
-            <div className="hidden lg:block h-8 mb-4 rounded-md animate-pulse bg-neutral-200 dark:bg-neutral-700" />
-            <div className="hidden lg:block h-full rounded-md animate-pulse bg-neutral-200 dark:bg-neutral-700" />
+    <div className="pawlira-catalog-page">
+      <section className="pawlira-catalog-intro">
+        <div className="container pawlira-catalog-width">
+          <div className="h-11 w-56 rounded-xl animate-pulse bg-[#ece7dd]" />
+          <div className="mt-3 h-5 w-80 max-w-full rounded-lg animate-pulse bg-[#ece7dd]" />
+        </div>
+      </section>
+      <div className="container pawlira-catalog-width pawlira-catalog-whisker-section">
+        <div className="pawlira-catalog-top-row">
+          <div className="hidden md:block h-8 w-36 rounded-lg animate-pulse bg-[#ece7dd]" />
+          <div className="h-11 w-36 rounded-[10px] animate-pulse bg-[#ece7dd] ml-auto" />
+        </div>
+        <div className="pawlira-catalog-whisker-layout">
+          <div className="hidden md:flex flex-col gap-3">
+            {Array(5).fill(0).map((_, i) => (
+              <div key={i} className="h-12 w-full rounded-lg animate-pulse bg-[#f0ece3]" />
+            ))}
           </div>
-
-          <div className="col-12 lg:col-9">
-            <div>
-              <div className="flex justify-between">
-                <div className="h-8 w-2/12 mb-4 rounded-md animate-pulse bg-neutral-200 dark:bg-neutral-700" />
-                <div className="h-8 w-3/12 mb-4 rounded-md animate-pulse bg-neutral-200 dark:bg-neutral-700" />
+          <div className="pawlira-catalog-grid">
+            {Array(6).fill(0).map((_, index) => (
+              <div key={index}>
+                <div className="aspect-[5/6] w-full rounded-[15px] animate-pulse bg-[#f0ece3]" />
+                <div className="pt-3.5 space-y-2">
+                  <div className="h-5 w-3/4 rounded-md animate-pulse bg-[#ece7dd]" />
+                  <div className="h-3.5 w-11/12 rounded-md animate-pulse bg-[#f0ece3]" />
+                  <div className="h-4 w-24 rounded-md animate-pulse bg-[#ece7dd]" />
+                </div>
               </div>
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                {Array(9)
-                  .fill(0)
-                  .map((_, index) => {
-                    return (
-                      <div key={index}>
-                        <div className="h-[150px] md:h-[269px] rounded-md animate-pulse bg-neutral-200 dark:bg-neutral-700" />
-                        <div className="flex flex-col justify-center items-center">
-                          <div className="mt-4 w-24 h-3 rounded-full animate-pulse bg-neutral-200 dark:bg-neutral-700"></div>
-                          <div className="mt-2 w-16 h-2 rounded-full animate-pulse bg-neutral-200 dark:bg-neutral-700"></div>
-                        </div>
-                      </div>
-                    );
-                  })}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

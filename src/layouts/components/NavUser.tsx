@@ -102,9 +102,11 @@ const NavUser = () => {
 
       {dropdownOpen && (
         <div className="pawlira-account-dropdown">
+          {user?.email && <p className="mb-2.5 truncate border-b border-[#ece7de] pb-2 text-xs text-[#625b53] m-0">{user.email}</p>}
           <button
+            type="button"
             onClick={handleLogout}
-            className="btn btn-primary max-md:btn-sm mt-2"
+            className="btn btn-primary rounded-full w-full !min-h-[38px] !py-2 !text-xs cursor-pointer"
           >
             Logga ut
           </button>

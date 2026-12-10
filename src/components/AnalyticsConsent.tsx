@@ -57,12 +57,12 @@ export default function AnalyticsConsent() {
     <>
       {stored === "accepted" && <GoogleAnalytics gaId="G-2WJPE3XFD8" />}
       {open ? (
-        <section aria-label="Cookieinställningar" className="fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-lg rounded-2xl border border-[#e8e4de] bg-white p-5 text-neutral-900 shadow-xl">
-          <h2 className="text-lg font-semibold">Dina cookieinställningar</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">Vi använder nödvändig teknik för att butiken ska fungera. Med ditt godkännande använder vi också Google Analytics för att förstå hur webbplatsen används. Du kan ändra ditt val när som helst. <Link href="/cookiepolicy" className="underline text-neutral-900">Läs vår cookiepolicy.</Link></p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => choose("rejected")} className="flex-1 cursor-pointer rounded-full border border-neutral-900 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-neutral-100">Avvisa alla valfria</button>
-            <button type="button" onClick={() => choose("accepted")} className="flex-1 cursor-pointer rounded-full border border-neutral-900 bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800">Acceptera alla</button>
+        <section aria-label="Cookieinställningar" className="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] max-w-[440px] rounded-[20px] border border-[#e6e1d8] bg-white p-5 sm:p-6 text-[#171615] shadow-[0_14px_38px_rgba(23,22,21,0.1)]">
+          <h2 className="!text-[17px] !font-semibold !tracking-[-0.02em] text-[#171615] m-0">Dina cookieinställningar</h2>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-[#524e49] m-0">Vi använder nödvändig teknik för att butiken ska fungera. Med ditt godkännande använder vi även Google Analytics för att förstå hur webbplatsen används. Du kan ändra ditt val när som helst. <Link href="/cookiepolicy" className="underline font-medium text-[#171615]">Läs cookiepolicyn</Link>.</p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <button type="button" onClick={() => choose("rejected")} className="flex-1 cursor-pointer rounded-full border border-[#d8d2c8] bg-white px-4 py-2.5 text-[13.5px] font-medium text-[#171615] transition-colors hover:border-[#171615]">Endast nödvändiga</button>
+            <button type="button" onClick={() => choose("accepted")} className="flex-1 cursor-pointer rounded-full border border-[#171615] bg-[#171615] px-4 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-[#2a2826]">Acceptera alla</button>
           </div>
         </section>
       ) : null}

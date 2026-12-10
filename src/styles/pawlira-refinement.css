@@ -903,3 +903,32 @@ body .pawlira-footer{padding-top:0}
  .pawlira-guide-detail{border-radius:16px}
  .pawlira-guides-tools>a{padding:20px;border-radius:14px}
 }
+
+/* PDP buy-box stepper, accessory bump, gallery overlay controls, and lightbox refinement. */
+.pawlira-quantity-row{margin-bottom:14px}
+.pawlira-quantity-row>span{color:#171615;font-size:14.5px;font-weight:600}
+.pawlira-quantity-stepper{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #dfd9ce;border-radius:999px;background:#fff}
+.pawlira-quantity-stepper button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#171615;cursor:pointer;transition:background-color .18s,color .18s}
+.pawlira-quantity-stepper button:not(:disabled):hover{background:#171615;color:#fff}
+.pawlira-quantity-stepper output{min-width:30px;text-align:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:#171615}
+.pawlira-order-bump{border:1px solid #e6e1d8;border-radius:16px;padding:12px 14px;margin:14px 0;background:#faf8f3;transition:border-color .18s,background-color .18s}
+.pawlira-order-bump:hover{border-color:#bfb8ac}
+.pawlira-order-bump:has(input:checked){border-color:#171615;background:#fff;box-shadow:inset 0 0 0 1px #171615}
+.pawlira-order-bump strong{font-size:13.5px;font-weight:600;line-height:1.3;color:#171615}
+.pawlira-order-bump small{font-size:12.5px;color:#5c5750;margin-top:2px}
+.pawlira-gallery-counter{top:14px;left:14px;border:1px solid #e6e1d8;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:#171615;padding:5px 12px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.pawlira-gallery-expand,.pawlira-gallery-arrow{border:1px solid #e6e1d8;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:#171615;width:40px;height:40px}
+.pawlira-gallery-expand{top:14px;right:14px}
+.pawlira-gallery-arrow.prev{left:14px}
+.pawlira-gallery-arrow.next{right:14px}
+.pawlira-gallery-expand:hover,.pawlira-gallery-arrow:hover{background:#171615;border-color:#171615;color:#fff}
+.pawlira-lightbox{background:#faf8f3}
+.pawlira-lightbox-head{background:#fff;border-bottom:1px solid #e6e1d8;padding:16px 24px}
+.pawlira-lightbox-head p{font-size:15px;font-weight:600;color:#171615;margin:0}
+.pawlira-lightbox-head span{font-size:12.5px;color:#625b53}
+.pawlira-lightbox-head button,.pawlira-lightbox-foot>button{border:1px solid #dfd9ce;background:#fff;color:#171615;width:40px;height:40px;transition:background-color .18s,border-color .18s,color .18s}
+.pawlira-lightbox-head button:hover,.pawlira-lightbox-foot>button:hover{background:#171615;border-color:#171615;color:#fff}
+.pawlira-lightbox-foot{background:#fff;border-top:1px solid #e6e1d8;padding:12px 18px}
+.pawlira-lightbox-thumbs button{border:1px solid #e6e1d8;border-radius:10px;background:#faf8f3;padding:4px}
+.pawlira-lightbox-thumbs button[aria-pressed=true]{border-color:#171615;background:#fff;box-shadow:inset 0 0 0 1px #171615}
+.pawlira-account-dropdown{min-width:190px;padding:12px;background:#fff;color:#171615;border:1px solid #e6e1d8;border-radius:16px;box-shadow:0 12px 32px rgba(23,22,21,.08)}

@@ -29,7 +29,7 @@ export default function ProductLayouts(){
  };
  return <div ref={root} className="pawlira-whisker-sort">
   <button type="button" className="pawlira-whisker-sort-trigger" aria-haspopup="listbox" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
-   <span>Sortera</span>
+   <span>{currentSlug?currentItem.title:"Sortera"}</span>
    <LuChevronDown size={18} strokeWidth={1.75} className={open?"rotate-180":""}/>
   </button>
   {open&&<div role="listbox" aria-label="Sortera produkter" className="pawlira-whisker-sort-menu">
