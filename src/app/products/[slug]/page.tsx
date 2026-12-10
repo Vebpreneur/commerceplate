@@ -15,7 +15,7 @@ import {compatibleAccessories} from "@/lib/shopify/accessories";
 import ProductStory,{type ProductFamily} from "@/components/product/ProductStory";
 import {getStoreNavigation} from "@/lib/shopify/navigation";
 import {LuBookOpen} from "react-icons/lu";
-import {LuPackage as FiPackage,LuRefreshCcw as FiRefreshCcw,LuCircleHelp as FiHelpCircle,LuArrowUpRight as FiArrowUpRight,LuChevronRight} from "react-icons/lu";
+import {LuArrowUpRight as FiArrowUpRight,LuChevronRight} from "react-icons/lu";
 import { notFound } from "next/navigation";
 import { Suspense, cache } from "react";
 import config from "@/config/config.json";
@@ -117,7 +117,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
               <PurchaseContent raw={accessoryCopy||read("cta_content")} fallback={read("short_description")||description} guideFields={guideFields} guideLabel={family==="litter"?"Kattguide":guideLabel} guideImage={categoryGuideImages[family]} guideImageAlt={family==="litter"?"Katter vid en självrengörande kattlåda":family==="feeder"?"Katter vid en foderautomat":family==="water"?"Katt vid en vattenfontän":""}/>
               <div className="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 mt-6">
               <Suspense><VariantSelector options={options} variants={variants} images={images} mode="options" /></Suspense>
-              <div className="flex gap-4 mt-4 mb-4 min-w-0">
+              <div className="flex gap-4 mt-4 min-w-0">
                 <Suspense>
                   <AddToCart
                     variants={product?.variants}
@@ -132,8 +132,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
               </div>
 
               <PurchaseAssurance/>
-              </div>
-              <div className="pawlira-purchase-facts-list">{[{Icon:FiPackage,title:"Leverans",detail:"Fri frakt inom EU · 2–7 arbetsdagar",href:"/shipping-policy"},{Icon:FiRefreshCcw,title:"Retur",detail:"30 dagars öppet köp",href:"/refund-policy"},{Icon:FiHelpCircle,title:"Kundservice",detail:"Hjälp med produktval & order",href:"/contact"}].map(({Icon,title,detail,href})=><Link href={href} key={href} className="pawlira-purchase-fact-row"><Icon size={17} strokeWidth={1.6} className="pawlira-purchase-fact-icon" aria-hidden="true"/><span className="pawlira-purchase-fact-copy"><strong>{title}</strong><small>{detail}</small></span><LuChevronRight size={16} strokeWidth={1.6} className="pawlira-purchase-fact-arrow" aria-hidden="true"/></Link>)}</div></div>
+              </div></div>
             </div>
           </div>
         </div>

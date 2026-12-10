@@ -1,5 +1,5 @@
 "use client";
-import {useState,useTransition} from "react";
+import {useEffect,useRef,useState,useTransition} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {useRouter} from "next/navigation";
@@ -35,6 +35,22 @@ function price(p:Compared){
 function knownDifference(row:Row){const known=row.values.filter((v):v is string=>!!v&&!/^(ej angivet|ej specificerat|okänt|saknas)$/i.test(v.trim()));return new Set(known.map(normalize)).size>1}
 export default function FullComparison({categories,categoryHandle,selectedHandles,products}:{categories:Category[];categoryHandle:string;selectedHandles:string[];products:Compared[]}){
  const router=useRouter();const [pending,startTransition]=useTransition();const [onlyDifferences,setOnlyDifferences]=useState(false);
+ const [stickyTop,setStickyTop]=useState<number|null>(null);
+ const modelsRef=useRef<HTMLDivElement>(null),matrixRef=useRef<HTMLDivElement>(null),scrollRef=useRef<HTMLDivElement>(null),stickyScrollRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  let frame=0;
+  const measure=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+   const models=modelsRef.current,matrix=matrixRef.current;if(!models||!matrix)return;
+   const header=document.querySelector<HTMLElement>(".pawlira-polished-header");
+   const hRect=header?.getBoundingClientRect();
+   const top=hRect&&header&&["sticky","fixed"].includes(getComputedStyle(header).position)?Math.max(0,hRect.bottom):0;
+   const mRect=models.getBoundingClientRect(),xRect=matrix.getBoundingClientRect();
+   setStickyTop(mRect.bottom<=top&&xRect.bottom>top+120?top:null);
+   if(stickyScrollRef.current&&scrollRef.current)stickyScrollRef.current.scrollLeft=scrollRef.current.scrollLeft;
+  })};
+  window.addEventListener("scroll",measure,{passive:true});window.addEventListener("resize",measure);measure();
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",measure);window.removeEventListener("resize",measure)};
+ },[selectedHandles,categoryHandle,onlyDifferences]);
  const category=categories.find(c=>c.handle===categoryHandle)!;
  const slots=selectedHandles.map(handle=>({handle,data:products.find(p=>p.handle===handle),summary:category.products.find(p=>p.handle===handle)}));
  const go=(handle:string,next:string[])=>{const params=new URLSearchParams({c:handle});next.forEach(p=>params.append("product",p));startTransition(()=>router.replace("/compare?"+params.toString(),{scroll:false}))};
@@ -55,7 +71,7 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
  const rows:Row[]=[{key:"price",label:"Pris",values:slots.map(s=>s.data?price(s.data):null)},{key:"availability",label:"Tillgänglighet",values:slots.map(s=>s.data?s.data.availableForSale?"Tillgänglig att beställa":"Ej tillgänglig att beställa":null)},...optionNames.map(([key,label])=>({key:"option-"+key,label:displayOptionLabel(key,label),values:slots.map(s=>optionValue(s.data,key))}))];
  const technical:Row[]=specs.map(([key,label])=>({key:"spec-"+key,label,values:slots.map(s=>specValue(s.data,key))}));
  const fields=[...new Map(products.flatMap(p=>p.fields.filter(f=>!["spec_json","faq"].includes(f.key))).map(f=>[f.key,f.title])).entries()];
- const details:Row[]=fields.filter(([key,title])=>!optionKeys.has(canonicalKey(title))&&!specs.some(([k])=>k===canonicalKey(title))&&!["pris","tillgänglighet"].includes(canonicalKey(title))).filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":optionLabel(title),detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:[...new Set(s.data?.fields.filter(f=>f.key===key).map(f=>f.value.trim()).filter(valid)||[])].join("\n\n")||null)}));
+ const details:Row[]=fields.filter(([_key,title])=>!optionKeys.has(canonicalKey(title))&&!specs.some(([k])=>k===canonicalKey(title))&&!["pris","tillgänglighet"].includes(canonicalKey(title))).filter(([key])=>key!=="spec"||slots.some(s=>s.data?.fields.some(f=>f.key==="spec")&&!s.data.specs.length)).map(([key,title])=>({key:"field-"+key,label:key==="included"?"Ingår i paketet":optionLabel(title),detail:true,values:slots.map(s=>key==="spec"&&s.data?.specs.length?null:[...new Set(s.data?.fields.filter(f=>f.key===key).map(f=>f.value.trim()).filter(valid)||[])].join("\n\n")||null)}));
  const extra=category.products.find(p=>!selectedHandles.includes(p.handle));
  const groups=[{title:"Översikt",rows,Icon:LuListChecks},{title:"Tekniska specifikationer",rows:technical,Icon:LuSlidersHorizontal},{title:"Produktdetaljer",rows:details,Icon:LuPackage}].map(g=>({...g,rows:onlyDifferences?g.rows.filter(knownDifference):g.rows})).filter(g=>g.rows.length);
  const gridStyle={ "--pc-columns":slots.length } as React.CSSProperties;
@@ -66,9 +82,10 @@ export default function FullComparison({categories,categoryHandle,selectedHandle
   <div className="pc-toolbar"><div><h2>Välj modeller</h2></div>{extra&&slots.length<3&&<button type="button" disabled={pending} className="btn btn-outline-primary rounded-full pc-add" onClick={()=>go(categoryHandle,[...selectedHandles,extra.handle])}><LuPlus size={18}/> Lägg till modell</button>}</div>
   <div className="pc-status" role="status" aria-live="polite">{pending?"Hämtar produktuppgifter…":slots.length+" modeller valda"}</div>
   {slots.length===3&&<p className="pc-mobile-hint">Svep i sidled för att se den tredje modellen, eller ta bort en modell.</p>}
-  <div className="pc-scroll" aria-busy={pending} tabIndex={0} aria-label="Produktjämförelse">
-   <div className="pc-matrix" style={gridStyle}>
-    <div className="pc-models pc-grid">{slots.map(({handle,data,summary},i)=>{const photo=data?.featuredImage||summary?.featuredImage;return <article className="pc-model" key={handle}>
+  {stickyTop!==null&&<div className="pc-sticky-bar" style={{paddingTop:stickyTop+4}} aria-hidden="true"><div className="container"><div className="pc-sticky-scroll" ref={stickyScrollRef}><div className={"pc-sticky-grid"+(slots.length===3?" is-three":"")} style={gridStyle}>{slots.map(({handle,data,summary})=><div key={"sticky-"+handle} className="pc-sticky-cell"><strong>{shortTitle(data?.title||summary?.title||handle)}</strong><span>{data?price(data)||"":""}</span><Link href={productHref(handle)} tabIndex={-1}>Visa →</Link></div>)}</div></div></div></div>}
+  <div className="pc-scroll" ref={scrollRef} onScroll={e=>{if(stickyScrollRef.current)stickyScrollRef.current.scrollLeft=e.currentTarget.scrollLeft}} aria-busy={pending} tabIndex={0} aria-label="Produktjämförelse">
+   <div className="pc-matrix" ref={matrixRef} style={gridStyle}>
+    <div className="pc-models pc-grid" ref={modelsRef}>{slots.map(({handle,data,summary},i)=>{const photo=data?.featuredImage||summary?.featuredImage;return <article className="pc-model" key={handle}>
       <div className="pc-model-select"><label><span className="sr-only">Välj modell {i+1}</span><select value={handle} disabled={pending} onChange={e=>go(categoryHandle,selectedHandles.map((p,n)=>n===i?e.target.value:p))}>{category.products.map(p=><option key={p.handle} value={p.handle} disabled={p.handle!==handle&&selectedHandles.includes(p.handle)}>{shortTitle(p.title)}</option>)}</select><LuChevronDown size={16} aria-hidden="true"/></label>{slots.length>2&&<button type="button" disabled={pending} aria-label={"Ta bort "+shortTitle(data?.title||summary?.title||handle)} onClick={()=>go(categoryHandle,selectedHandles.filter(p=>p!==handle))}><LuX size={18}/></button>}</div>
       <Link className="pc-product-image" href={productHref(handle)}>{photo?.url?<Image src={photo.url} alt={shortTitle(data?.title||summary?.title||handle)} fill sizes="(max-width:767px) 46vw, 350px" className="object-contain"/>:<LuBox size={32}/>}</Link>
       <div className="pc-model-copy"><h3>{shortTitle(data?.title||summary?.title||handle)}</h3><p>{data?price(data)||"Ej tillgängligt":"Ej tillgängligt"}</p><Link className="btn btn-primary rounded-full pc-product-link" href={productHref(handle)}>Visa produkt <LuArrowUpRight size={16}/></Link></div>

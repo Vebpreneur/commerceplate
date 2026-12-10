@@ -834,14 +834,37 @@ body .pawlira-footer{padding-top:0}
  .pawlira-guides-page .pawlira-editorial-tile-caption{padding:18px}
 }
 
-/* Understated borderless hairline links below the PDP buy box: calm, zero surface competition. */
-.pawlira-purchase-facts-list{margin-top:16px;border-top:1px solid #e6e2dc;border-bottom:1px solid #e6e2dc}
-.pawlira-purchase-fact-row{display:flex;align-items:center;gap:12px;padding:12px 2px;text-decoration:none;color:#171615;transition:color .18s ease}
-.pawlira-purchase-fact-row+.pawlira-purchase-fact-row{border-top:1px solid #ece8e2}
-.pawlira-purchase-fact-icon{flex-shrink:0;color:#524e49}
-.pawlira-purchase-fact-copy{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;flex:1}
-.pawlira-purchase-fact-copy strong{font-size:13.5px;font-weight:600;line-height:1.3;color:#171615;white-space:nowrap}
-.pawlira-purchase-fact-copy small{font-size:12.5px;line-height:1.35;color:#625b53;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pawlira-purchase-fact-arrow{flex-shrink:0;color:#77716a;transition:transform .18s ease,color .18s ease}
-.pawlira-purchase-fact-row:hover .pawlira-purchase-fact-arrow{transform:translateX(2px);color:#171615}
-@media(prefers-reduced-motion:reduce){.pawlira-purchase-fact-row,.pawlira-purchase-fact-arrow{transition:none;transform:none}}
+/* Unified buy-box assurance rows inside the PDP purchase card: single source of truth, zero repetition. */
+.pawlira-buybox-assurance{margin-top:18px;padding-top:6px;border-top:1px solid #ece8e2;display:flex;flex-direction:column}
+.pawlira-buybox-assurance-row{display:flex;align-items:center;gap:10px;padding:9px 8px;margin:0 -8px;border-radius:10px;text-decoration:none;color:#171615;transition:background-color .16s ease}
+.pawlira-buybox-assurance-row:hover{background:#faf8f3}
+.pawlira-buybox-assurance-icon{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:8px;background:#faf8f3;color:#242222;transition:background-color .16s ease}
+.pawlira-buybox-assurance-row:hover .pawlira-buybox-assurance-icon{background:#f0ece3}
+.pawlira-buybox-assurance-title{font-size:13.5px;font-weight:600;line-height:1.3;color:#171615;white-space:nowrap}
+.pawlira-buybox-assurance-detail{margin-left:auto;font-size:12.5px;line-height:1.3;color:#625b53;white-space:nowrap}
+.pawlira-buybox-assurance-arrow{flex-shrink:0;color:#8a837a;transition:transform .16s ease,color .16s ease}
+.pawlira-buybox-assurance-row:hover .pawlira-buybox-assurance-arrow{transform:translateX(2px);color:#171615}
+@media(max-width:389px){
+ .pawlira-buybox-assurance-title{font-size:12.5px}
+ .pawlira-buybox-assurance-detail{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.pawlira-buybox-assurance-row,.pawlira-buybox-assurance-icon,.pawlira-buybox-assurance-arrow{transition:none;transform:none}}
+
+/* Inline cat & home profile matcher in /kopguide: calm pill tabs, zero quiz friction. */
+.pawlira-cat-matcher{margin-top:clamp(32px,4vw,48px);padding:clamp(24px,3.2vw,38px);border-radius:20px;background:#faf8f3;border:1px solid #e6e2dc}
+.pawlira-cat-matcher-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:22px;border-bottom:1px solid #e6e2dc}
+.pawlira-cat-matcher-head h2{font-size:clamp(21px,2.1vw,28px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.03em;margin:0;color:#171615}
+.pawlira-cat-matcher-head p{font-size:15px!important;line-height:1.5!important;color:#5c5750;margin:6px 0 0}
+.pawlira-cat-matcher-tabs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.pawlira-cat-matcher-tabs button{padding:9px 16px;border-radius:999px;border:1px solid #d8d2c8;background:#fff;color:#242222;font-size:13.5px;font-weight:500;line-height:1.2;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.pawlira-cat-matcher-tabs button:hover{border-color:#171615}
+.pawlira-cat-matcher-tabs button[aria-pressed=true]{background:#171615;border-color:#171615;color:#fff}
+.pawlira-cat-matcher-body{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;padding-top:22px}
+.pawlira-cat-matcher-copy{max-width:64ch}
+.pawlira-cat-matcher-copy h3{font-size:19px!important;font-weight:600!important;line-height:1.3!important;margin:0 0 8px;color:#171615}
+.pawlira-cat-matcher-copy p{font-size:15.5px!important;line-height:1.65!important;color:#4a4641;margin:0}
+@media(max-width:767px){
+ .pawlira-cat-matcher{padding:20px;border-radius:16px}
+ .pawlira-cat-matcher-tabs{width:100%}
+ .pawlira-cat-matcher-tabs button{font-size:13px;padding:8px 14px}
+}
