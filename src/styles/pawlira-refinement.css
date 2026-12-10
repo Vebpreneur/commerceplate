@@ -931,4 +931,11 @@ body .pawlira-footer{padding-top:0}
 .pawlira-lightbox-foot{background:#fff;border-top:1px solid #e6e1d8;padding:12px 18px}
 .pawlira-lightbox-thumbs button{border:1px solid #e6e1d8;border-radius:10px;background:#faf8f3;padding:4px}
 .pawlira-lightbox-thumbs button[aria-pressed=true]{border-color:#171615;background:#fff;box-shadow:inset 0 0 0 1px #171615}
+/* Accessibility: skip link and consistent keyboard focus ring. */
+.pawlira-skip-link{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 20px;border-radius:999px;background:#171615;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none;transition:top .18s ease}
+.pawlira-skip-link:focus{top:16px;outline:2px solid #fff;outline-offset:2px}
+main:focus{outline:none}
+:is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid #171615;outline-offset:3px}
+.pawlira-footer :is(a,button,summary):focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){.pawlira-skip-link{transition:none}html{scroll-behavior:auto!important}}
 .pawlira-account-dropdown{min-width:190px;padding:12px;background:#fff;color:#171615;border:1px solid #e6e1d8;border-radius:16px;box-shadow:0 12px 32px rgba(23,22,21,.08)}
