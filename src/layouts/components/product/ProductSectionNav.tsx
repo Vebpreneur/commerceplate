@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState,useRef,useMemo,type MouseEvent} from "react";
+import {createPortal} from "react-dom";
 import {modelName} from "@/lib/utils/modelName";
 type Item={id:string;label:string};
 export default function ProductSectionNav({title,hasFaq,hasRelated}:{title:string;hasFaq:boolean;hasRelated:boolean}){
@@ -12,8 +13,10 @@ export default function ProductSectionNav({title,hasFaq,hasRelated}:{title:strin
  ],[hasFaq,hasRelated]);
  const [active,setActive]=useState("pdp-oversikt");
  const [docked,setDocked]=useState(false);
+ const [portalReady,setPortalReady]=useState(false);
  const nav=useRef<HTMLElement>(null);
  const short=modelName(title);
+ useEffect(()=>setPortalReady(true),[]);
  useEffect(()=>{
   const ids=items.map(item=>item.id);
   let frame=0;
@@ -50,12 +53,12 @@ export default function ProductSectionNav({title,hasFaq,hasRelated}:{title:strin
     <a className="pawlira-pdp-nav-buy" href="#kop" onClick={e=>jump(e,"kop")}>Handla nu</a>
    </div>
   </nav>
-  {docked&&<div className="pawlira-pdp-floating-dock" role="region" aria-label="Snabbnavigering för produkt">
+  {docked&&portalReady&&createPortal(<div className="pawlira-pdp-floating-dock" role="region" aria-label="Snabbnavigering för produkt">
    <div className="pawlira-pdp-floating-dock-inner">
     <span className="pawlira-pdp-floating-dock-title" title={title}>{short}</span>
     <div className="pawlira-pdp-floating-dock-links">{items.map(item=><a key={"dock-"+item.id} href={"#"+item.id} onClick={e=>jump(e,item.id)} aria-current={active===item.id?"location":undefined}>{item.label}</a>)}</div>
     <a className="pawlira-pdp-floating-dock-buy" href="#kop" onClick={e=>jump(e,"kop")}>Handla nu</a>
    </div>
-  </div>}
+  </div>,document.body)}
  </>;
 }

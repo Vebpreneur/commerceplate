@@ -181,16 +181,18 @@ body .pawlira-restored-home .pawlira-home-faq-band .pawlira-faq-dark .pawlira-ac
 /* Architectural footer monolith, mobile footer accordions, and clean tonal surfaces (no drop shadows or boxed catalog tiles). */
 body .pawlira-footer{background:var(--pawlira-paper,#faf8f3)!important;color:#f5f4f1}
 .pawlira-footer .pawlira-footer-service-band{border-top:1px solid #ece7de;padding-block:clamp(26px,3vw,36px)}
-.pawlira-footer .pawlira-footer-monolith{background:#121110;color:#f5f4f1;border-radius:28px 28px 0 0;overflow:hidden}
+.pawlira-footer .pawlira-footer-monolith{background:#171615;color:#f5f4f1;border-radius:28px 28px 0 0;overflow:hidden}
 .pawlira-footer .pawlira-footer-intro{border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:32px}
 .pawlira-footer .pawlira-footer-bottom{border-top:1px solid rgba(255,255,255,.12);color:#b9b4ac;padding:22px 0 28px}
-.pawlira-footer .pawlira-footer-bottom a,.pawlira-footer .pawlira-footer-bottom button{color:#d8d4cd!important;font-size:12.5px;line-height:1.5;background:transparent;border:0;padding:0}
+.pawlira-footer .pawlira-footer-bottom a,.pawlira-footer .pawlira-footer-bottom button{color:#c9c5be!important;font-size:12.5px;line-height:1.5;background:transparent;border:0;padding:0}
 .pawlira-footer .pawlira-footer-bottom a:hover,.pawlira-footer .pawlira-footer-bottom button:hover{color:#fff!important;text-decoration:underline;text-underline-offset:3px}
 .pawlira-footer .pawlira-footer-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-size:15px;font-weight:600;color:#fff;cursor:pointer}
 .pawlira-footer .pawlira-footer-accordion summary::-webkit-details-marker{display:none}
 .pawlira-footer .pawlira-footer-accordion summary svg{transition:transform .2s ease;color:#c9c5be}
 .pawlira-footer .pawlira-footer-accordion[open] summary svg{transform:rotate(180deg);color:#fff}
 .pawlira-footer .pawlira-footer-accordion ul{padding:0 0 14px;margin:0;display:grid;gap:10px}
+.pawlira-footer .pawlira-footer-cta:hover{background:#ece7de!important;border-color:#ece7de!important;color:#171615!important}
+.pawlira-footer .pawlira-footer-cta:hover svg{color:#171615!important}
 @media(min-width:640px) and (max-width:1023px){
  .pawlira-footer .pawlira-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px;padding:34px 0}
 }

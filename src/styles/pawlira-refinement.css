@@ -932,6 +932,12 @@ body .pawlira-footer{padding-top:0}
 .pawlira-lightbox-thumbs button{border:1px solid #e6e1d8;border-radius:10px;background:#faf8f3;padding:4px}
 .pawlira-lightbox-thumbs button[aria-pressed=true]{border-color:#171615;background:#fff;box-shadow:inset 0 0 0 1px #171615}
 /* Accessibility: skip link and consistent keyboard focus ring. */
+/* Touch devices: no always-visible image pager over catalog and related tiles. */
+@media(hover:none),(pointer:coarse){
+ .pawlira-catalog-product .pawlira-card-image-controls,#relaterade .pawlira-card-image-controls,.pawlira-restored-home .pawlira-card-image-controls{display:none}
+}
+/* Sold-out badge: quiet pill that fits the warm studio tile. */
+.pawlira-card-soldout{background:rgba(255,255,255,.94);border:1px solid #e6e1d8;color:#4a4641;font-weight:500;letter-spacing:.01em;left:12px;top:12px}
 .pawlira-skip-link{position:fixed;left:16px;top:-80px;z-index:200;padding:12px 20px;border-radius:999px;background:#171615;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none;transition:top .18s ease}
 .pawlira-skip-link:focus{top:16px;outline:2px solid #fff;outline-offset:2px}
 main:focus{outline:none}
