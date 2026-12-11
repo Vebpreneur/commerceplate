@@ -34,6 +34,6 @@ export default function Footer({categories=[]}:{categories?:NavigationCategory[]
  <FooterLinks title="Kundservice" items={[{title:"Kundservice",url:"/contact"},{title:"Vanliga frågor",url:"/faq"},{title:"Mina beställningar",url:"https://shopify.com/109659980106/account"},...information.slice(0,2),{title:"Ångra köp",url:"/angra-kop"}]}/>
  <FooterLinks title="Information" items={information.slice(2)}/>
  </div>
- <div className="pawlira-footer-bottom"><span>© {new Date().getFullYear()} Pawlira</span><div><Link href="/privacy-policy">Integritetspolicy</Link><Link href="/terms-services">Köpvillkor</Link><CookieSettingsButton/></div><span>Sverige · Svenska · SEK</span></div>
+ <div className="pawlira-footer-bottom"><span>© {new Date().getFullYear()} Pawlira</span><div><Link href="/privacy-policy">Integritetspolicy</Link><Link href="/terms-services">Köpvillkor</Link><Link href="/foretagsinformation">Företagsinformation</Link><CookieSettingsButton/></div><span>Sverige · Svenska · SEK</span></div>
  </div></div></footer>;
 }

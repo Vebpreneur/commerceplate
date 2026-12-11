@@ -23,7 +23,7 @@ export default async function CookiePolicy(){
 
      <div className="mt-12 border-t border-[#dedbd5] pt-10">
       {page?.body?(
-       <div className="content pawlira-policy-shopify-html" dangerouslySetInnerHTML={{__html:page.body}}/>
+       <div className="content pawlira-policy-shopify-html" dangerouslySetInnerHTML={{__html:page.body.replace(/href=["']%20info@pawlira\.se%20["']/gi,'href="mailto:info@pawlira.se"')}}/>
       ):(
        <div className="pawlira-policy-summary-grid">
         <div><h3>Nödvändig teknik</h3><p>Butiken behöver grundläggande teknik för varukorg och för att spara ditt samtyckesval.</p></div>
