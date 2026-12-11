@@ -5,10 +5,10 @@ import Link from "next/link";
 import {LuPlus,LuMinus,LuArrowUpRight,LuShieldCheck,LuVolume2,LuTrash2,LuLayers} from "react-icons/lu";
 import {customerTitle} from "@/lib/utils/customerTitle";
 const features=[
- {title:"Sensorer och säkerhet",text:"Rörelse- och viktsensorer känner av när katten närmar sig eller kliver in och pausar cykeln omedelbart för trygg användning.",Icon:LuShieldCheck,x:25,y:28},
- {title:"Tyst i hemmiljö",text:"Utformad för lugn drift i vardagen så att lådan kan stå naturligt i badrum eller hall utan att störa katten eller hemmet.",Icon:LuVolume2,x:74,y:28},
- {title:"Sluten luktkontroll",text:"Klumpar förs automatiskt ned i en avskild avfallsbehållare som minskar lukt i rummet mellan tömningarna.",Icon:LuTrash2,x:50,y:78},
- {title:"Alltid ren sandbädd",text:"Rengöringscykeln separerar klumpar från den rena kattsanden så att katten alltid möts av en fräsch låda.",Icon:LuLayers,x:54,y:46}
+ {title:"Sensorer och säkerhet",text:"Kontrollera vilka sensorer modellen har och hur automatiken fungerar. Följ tillverkarens användningsgränser och säkerhetsinstruktioner.",Icon:LuShieldCheck,x:25,y:28},
+ {title:"Ljudnivå",text:"Jämför eventuell angiven ljudnivå och läs modellens felsökningsråd om ljudet förändras under användning.",Icon:LuVolume2,x:74,y:28},
+ {title:"Luktfilter",text:"Kontrollera om modellen har luktfilter och vad tillverkaren anger om skötsel och byte.",Icon:LuTrash2,x:50,y:78},
+ {title:"Rengöring",text:"Ta reda på hur modellens rengöring fungerar och vilka delar som behöver underhåll. Följ anvisningarna i manualen.",Icon:LuLayers,x:54,y:46}
 ];
 type Model={title:string;href:string;specs:(string|null)[]};
 export default function FeatureHotspots({image,href,model,showHeadingLink=true}:{image?:{url:string;altText?:string}|null;href:string;model?:Model;showHeadingLink?:boolean}){

@@ -16,20 +16,20 @@ const catProfiles=(category:Category)=>{
  const text=(category.title+" "+category.handle).toLowerCase();
  const compareUrl="/compare?c="+encodeURIComponent(category.handle);
  if(/kattlå|kattla|litter|toalett/.test(text))return [
-  {label:"Stor katt",heading:"Generöst utrymme och bekväm ingång",body:"Prioritera rymlig trumvolym (75–76 L) och en öppen eller bred ingång så att katten kan vända sig naturligt. Kontrollera alltid modellens angivna maxvikt.",linkLabel:"Jämför volym och mått",linkHref:compareUrl},
-  {label:"Försiktig katt",heading:"Lugn tillvänjning i kattens egen takt",body:"Låt den nya kattlådan stå avstängd bredvid den gamla de första dagarna. Lägg gärna i en skopa använd sand för välbekant doft innan du slår på automatisk rengöring.",linkLabel:"Läs introduktionsguiden",linkHref:"/guider/introducera-ny-kattprodukt"},
-  {label:"Flera katter",heading:"Högre avfallskapacitet och tydlig sensorik",body:"I hem med två eller flera katter gör en större avfallsbehållare (11–13 L) och pålitliga vikt- och rörelsesensorer vardagen märkbart enklare.",linkLabel:"Jämför kattlådor sida vid sida",linkHref:compareUrl},
-  {label:"Mindre badrum",heading:"Planera golvyta och utrymme för tömning",body:"Mät bredd, djup och höjd där lådan ska stå – och lämna några centimeters fri luft runt enheten så att sensorer och avfallsbehållare arbetar ostört.",linkLabel:"Se alla yttermått i jämförelsen",linkHref:compareUrl}
+  {label:"Stor katt",heading:"Jämför utrymmet med kattens storlek",body:"Kontrollera öppning och invändiga mått. Följ de vikt- och åldersgränser som anges för den modell du överväger.",linkLabel:"Jämför volym och mått",linkHref:compareUrl},
+  {label:"Försiktig katt",heading:"Lugn tillvänjning i kattens egen takt",body:"Ge katten tid att utforska den nya kattlådan. Behåll den tidigare lösningen under introduktionen och följ modellens instruktioner för att aktivera automatiska funktioner.",linkLabel:"Läs introduktionsguiden",linkHref:"/guider/introducera-ny-kattprodukt"},
+  {label:"Flera katter",heading:"Jämför kapacitet och funktioner",body:"Kontrollera avfallsbehållarens kapacitet och vilka funktioner modellen faktiskt har. Se också hur tillverkaren beskriver användning i hushåll med flera katter.",linkLabel:"Jämför kattlådor sida vid sida",linkHref:compareUrl},
+  {label:"Mindre badrum",heading:"Mät platsen innan du väljer",body:"Mät bredd, djup och höjd där lådan ska stå. Kontrollera även modellens anvisningar för placering och det utrymme som behövs vid användning och rengöring.",linkLabel:"Se mått och modeller",linkHref:compareUrl}
  ];
  if(/foder|mat|feed/.test(text))return [
-  {label:"Fasta tider",heading:"Jämna portioner över hela dygnet",body:"Dela upp dagsransonen i flera mindre måltider så får katten en lugn och förutsägbar rutin både tidiga morgnar och när du är borta några timmar.",linkLabel:"Läs guiden om foderautomater",linkHref:"/guider/valja-foderautomat"},
-  {label:"Enkel disk",heading:"Löstagbara delar och rostfritt stål",body:"Om enkel rengöring är viktigast i vardagen är en modell med löstagbar rostfri matskål extra tålig, hygienisk och lätt att diska.",linkLabel:"Läs vår skötselguide",linkHref:"/guider/rengora-automatiska-kattprodukter"},
-  {label:"App eller knappar",heading:"Välj den styrning som passar dig",body:"Knappstyrning ger snabb inställning direkt på automaten utan Wi-Fi, medan app- och kameramodeller ger överblick och notiser i mobilen.",linkLabel:"Jämför foderautomater",linkHref:compareUrl}
+  {label:"Måltidsrutiner",heading:"Kontrollera vilka inställningar modellen stöder",body:"Jämför portionsinställningar och eventuella schemaläggningsfunktioner med rutinen du vill använda. Följ produktens instruktioner när du provar utmatningen.",linkLabel:"Läs guiden om foderautomater",linkHref:"/guider/valja-foderautomat"},
+  {label:"Enkel rengöring",heading:"Se vilka delar som kan tas loss",body:"Kontrollera vilka delar som går att ta loss, hur de ska rengöras och vilka material som anges i produktinformationen.",linkLabel:"Läs vår skötselguide",linkHref:"/guider/rengora-automatiska-kattprodukter"},
+  {label:"App eller knappar",heading:"Jämför styrning och anslutning",body:"Se om modellen styrs via knappar, app eller båda, och kontrollera eventuella krav på Wi-Fi och vilka appfunktioner som ingår.",linkLabel:"Jämför foderautomater",linkHref:compareUrl}
  ];
  if(/vatten|fontän|fontan|water|fountain/.test(text))return [
-  {label:"Dricker lite",heading:"Rörelse i vattnet väcker nyfikenhet",body:"Många katter föredrar färskt vatten i mjuk rörelse framför stillastående skålar. Placera fontänen lugnt och en bit ifrån matskålen.",linkLabel:"Läs guiden om vattenfontäner",linkHref:"/guider/valja-vattenfontan"},
-  {label:"Tyst hemma",heading:"Jämn vattennivå ger tystast drift",body:"Moderna fontäner är konstruerade för tyst inomhusmiljö. Om ljudet ökar beror det nästan alltid på att det är dags att fylla på vatten eller skölja pumpen.",linkLabel:"Jämför vattenfontäner",linkHref:compareUrl},
-  {label:"Enkel skötsel",heading:"Få delar och regelbundet filterbyte",body:"Jämför hur snabbt skål och pump plockas isär vid veckovis rengöring samt vilka utbytesfilter som hör till modellen.",linkLabel:"Läs vår skötselguide",linkHref:"/guider/rengora-automatiska-kattprodukter"}
+  {label:"Drickvanor",heading:"Behåll en trygg vattenrutin",body:"Låt kattens vanliga vattenkälla finnas kvar medan den utforskar fontänen. Följ upp att katten faktiskt dricker och kontakta veterinär om du är orolig för intaget.",linkLabel:"Läs guiden om vattenfontäner",linkHref:"/guider/valja-vattenfontan"},
+  {label:"Ljudnivå",heading:"Kontrollera uppgifter om driftljud",body:"Jämför eventuell angiven ljudnivå och läs modellens felsökningsråd om ljudet förändras under användning.",linkLabel:"Jämför vattenfontäner",linkHref:compareUrl},
+  {label:"Enkel skötsel",heading:"Jämför delar, filter och rengöring",body:"Kontrollera vilka delar som kan tas loss, vilket filter som passar och vilka rengöringsintervall tillverkaren anger.",linkLabel:"Läs vår skötselguide",linkHref:"/guider/rengora-automatiska-kattprodukter"}
  ];
  return [];
 };

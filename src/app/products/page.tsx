@@ -38,18 +38,18 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   ["Hur vänjer jag min katt vid en självrengörande kattlåda?","Placera den nya lådan på en lugn plats, gärna nära kattens tidigare låda i början. Låt katten utforska i sin egen takt och följ modellens instruktioner för introduktion."],
   ["Vad ingår när jag beställer och hur fungerar leveransen?","På respektive produktsida ser du vad som ingår i förpackningen. Alltid fri standardfrakt vid leverans inom EU."]
  ]:isFeeder?[
-  ["Vilken foderautomat passar min katt?","Jämför behållarens volym i liter, portionsinställningar, foderstorlek och antalet måltider som går att schemalägga per dygn."],
-  ["Behöver en foderautomat Wi-Fi eller app?","Vissa modeller har appstyrning via Wi-Fi medan andra programmeras direkt på enheten med knappar och display. Se respektive produkts specifikationer."],
+  ["Vilken foderautomat passar min katt?","Jämför behållarens volym, portionsinställningar och kompatibel foderstorlek. Kontrollera vilka uppgifter som gäller för respektive modell."],
+  ["Behöver en foderautomat Wi-Fi eller app?","Styrning och anslutningskrav varierar mellan modeller. Se respektive produkts specifikationer för app, knappar och eventuell Wi-Fi-anslutning."],
   ["Hur rengör jag foderautomaten?","Löstagbara matskålar och foderbehållare rengörs enligt modellens manual. Basenheten med elektronik och motor ska hållas torr."],
-  ["Fungerar foderautomaten vid strömavbrott?","Många modeller har plats för reservbatterier som komplement till nätadaptern. Kontrollera strömförsörjningen i produktens tekniska specifikationer."]
+  ["Fungerar foderautomaten vid strömavbrott?","Reservström och batteristöd varierar mellan modeller. Kontrollera strömförsörjningen i produktens tekniska specifikationer."]
  ]:isWater?[
-  ["Hur väljer jag rätt vattenfontän?","Jämför vattenvolym, material (exempelvis rostfritt stål eller BPA-fri plast), ljudnivå och filterlösning utifrån kattens drickvanor."],
+  ["Hur väljer jag rätt vattenfontän?","Jämför vattenvolym, material, eventuell ljudnivå och filterlösning utifrån kattens drickvanor. Kontrollera modellens produktuppgifter."],
   ["Hur ofta behöver vatten och filter bytas?","Fyll på och byt vatten regelbundet samt rengör pump och skål enligt manualen. Byt filter enligt tillverkarens rekommenderade intervall."],
-  ["Hur låter en vattenfontän i hemmet?","Vattenfontäner är konstruerade för tyst drift i hemmiljö. Om ljudnivån ökar beror det ofta på att vattennivån är låg eller att pumpen behöver sköljas ren."],
+  ["Hur låter en vattenfontän i hemmet?","Ljudnivån varierar mellan modeller och placeringar. Kontrollera om tillverkaren anger ljudnivå och följ manualens felsökningsråd om ljudet förändras."],
   ["Vad kostar frakten inom EU?","Frakten är alltid kostnadsfri vid beställning inom EU. Se våra leveransvillkor för mer information."]
  ]:[
   ["Hur väljer jag rätt produkt för min katt och mitt hem?","Utgå från kattens storlek, ålder och dagliga rutiner samt var i hemmet produkten ska placeras. På varje produktsida finns mått, kapacitet och tekniska specifikationer."],
-  ["Kan produkterna styras via app eller direkt på enheten?","Beroende på modell sker styrningen via app, kontrollpanel på produkten eller automatiska sensorer. Kontrollera alltid specifikationen på produktsidan."],
+  ["Kan produkterna styras via app eller direkt på enheten?","Styrning och anslutning varierar mellan modeller. Kontrollera specifikationen på produktsidan för att se vilka funktioner som ingår."],
   ["Hur fungerar leverans och fri frakt inom EU?","Vi erbjuder kostnadsfri standardfrakt på alla beställningar inom EU. Leveransvillkor och spårningsinformation finns i kassan och på vår leveranssida."],
   ["Hur fungerar ångerrätt, retur och kundservice?","Läs våra fullständiga villkor under Retur och ångerrätt samt Köpvillkor. Vår kundservice hjälper dig gärna med både produktval och orderfrågor."]
  ];
@@ -64,29 +64,29 @@ async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}
   {
    title:"Självrengörande kattlådor",
    paragraphs:[
-    "Att skopa kattlådan för hand varje dag tar tid. En självrengörande kattlåda separerar automatiskt klumpar och avfall från den rena kattsanden efter kattens besök och samlar det i en sluten avfallsbehållare.",
-    "Resultatet är en fräsch sandbädd inför varje nytt besök, bättre luktkontroll i hemmet och mindre dagligt underhåll. Utforska våra modeller i kategorin eller jämför dem sida vid sida."
+    "Automatiska kattlådor skiljer sig åt i rengöringscykel, strökompatibilitet och avfallshantering. Kontrollera hur den modell du överväger fungerar och vilka användningsgränser som anges.",
+    "Jämför modellerna utifrån mått, skötsel och avfallsbehållare. Följ manualen för installation, introduktion och rengöring."
    ]
   },
   {
    title:"Automatiska foderautomater",
    paragraphs:[
-    "Katter mår bra av regelbundna måltider och jämna portioner. Med en foderautomat kan du schemalägga dagens utfodringar så att katten får mat på fasta tider – både tidiga morgnar och när du inte är hemma.",
-    "Jämför våra foderautomater utifrån behållarvolym, antal måltider per dygn, foderstorlek och om du föredrar appstyrning eller enkel programmering direkt på enheten."
+    "Foderautomater skiljer sig i behållarvolym, foderkompatibilitet, portionsinställningar och styrning. Kontrollera vilka måltidsfunktioner som anges för modellen.",
+    "Jämför produktuppgifterna och följ manualen när du ställer in och testar matningen. Kontrollera att katten får den mängd foder den behöver."
    ]
   },
   {
    title:"Vattenfontäner och filtrering",
    paragraphs:[
-    "Många katter föredrar rinnande vatten framför stillastående vatten i en skål. En vattenfontän håller vattnet i cirkulation och filtrerar bort partiklar för att uppmuntra katten att dricka mer under dagen.",
-    "I vårt sortiment hittar du vattenfontäner med olika volymer, material och filterlösningar som är enkla att plocka isär och rengöra."
+    "Vattenfontäner har olika volym, material och filterlösningar. Kontrollera vilka delar som ingår och hur fontänen ska rengöras enligt manualen.",
+    "Behåll tillgången till färskt vatten och följ upp att katten faktiskt dricker. Jämför modellernas produktuppgifter innan du väljer."
    ]
   },
   {
    title:"Säkerhet och rätt modellval",
    paragraphs:[
-    "Kattens säkerhet och trivsel kommer alltid först. Självrengörande kattlådor är utrustade med sensorer som känner av när katten befinner sig i eller nära lådan och pausar rengöringscykeln.",
-    "Kontrollera alltid tillverkarens angivna vikt- och åldersgränser på produktsidan, och följ manualens råd för en lugn introduktion i kattens egen takt."
+    "Sensorer, stoppfunktioner och användningsgränser varierar mellan självrengörande kattlådor. Läs den aktuella modellens säkerhetsinformation innan du aktiverar automatisk drift.",
+    "Kontrollera tillverkarens angivna vikt- och åldersgränser och följ manualens råd för en lugn introduktion i kattens egen takt."
    ]
   },
   {
