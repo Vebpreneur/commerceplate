@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {LuArrowUpRight,LuCreditCard,LuHeadset,LuPackage,LuRotateCcw,LuShieldCheck,LuTruck} from "react-icons/lu";
-import {SiKlarna,SiVisa,SiMastercard,SiPaypal,SiShopify} from "react-icons/si";
 
 export type PolicyKind="privacyPolicy"|"termsOfService"|"refundPolicy"|"shippingPolicy";
 type Section={title:string;html:string};
@@ -41,15 +40,8 @@ function sectionsFromShopify(body:string):Section[]{
  });
  return sections;
 }
-const paymentMethods=[
- {name:"Klarna",Icon:SiKlarna,className:"klarna"},
- {name:"Visa",Icon:SiVisa,className:"visa"},
- {name:"Mastercard",Icon:SiMastercard,className:"mastercard"},
- {name:"Shop Pay",Icon:SiShopify,className:"shoppay"},
- {name:"PayPal",Icon:SiPaypal,className:"paypal"}
-];
 function PaymentMethods(){
- return <section className="pawlira-policy-payments" aria-labelledby="pawlira-policy-payments-heading"><div><h2 id="pawlira-policy-payments-heading">Betalning</h2><p>Betalningsalternativen visas i kassan innan du slutför köpet. Vilka alternativ som erbjuds kan variera beroende på kund, land och beställning.</p></div><div className="pawlira-policy-payments-cards" aria-label="Exempel på betalningsalternativ">{paymentMethods.map(({name,Icon,className})=><div key={name} className={"pawlira-policy-payment "+className}><Icon size={24} aria-hidden="true"/><strong>{name}</strong></div>)}</div><p className="pawlira-policy-payments-footnote">Illustrerade betalningsalternativ – kassan visar vilka som är tillgängliga vid ditt köp.</p></section>;
+ return <section className="pawlira-policy-payments" aria-labelledby="pawlira-policy-payments-heading"><div><h2 id="pawlira-policy-payments-heading">Betalning</h2><p>Betalningsalternativen visas i kassan innan du slutför köpet. Vilka alternativ som erbjuds kan variera beroende på kund, land och beställning.</p></div></section>;
 }
 
 function TermsHighlights({kind}:{kind:PolicyKind}){
@@ -108,6 +100,6 @@ export default function PolicyDocument({kind,body}:{kind:PolicyKind;body:string|
   {kind==="termsOfService"&&<PaymentMethods/>}
   {kind==="privacyPolicy"&&<div className="pawlira-policy-privacy-contact"><strong>Kontakt för frågor om personuppgifter</strong><a href="mailto:info@pawlira.se">info@pawlira.se</a></div>}
   <PolicyDocumentSections heading={kind==="termsOfService"?"Fullständiga köpvillkor":kind==="refundPolicy"?"Fullständiga returvillkor":kind==="shippingPolicy"?"Leveransvillkor":"Integritetspolicy"} intro="Här hittar du de fullständiga villkoren för ditt köp." body={body} missingMessage="Den fullständiga texten från butikens policy är för närvarande inte tillgänglig i denna vy."/>
-  <PolicyContactFooter/>
+  {kind==="termsOfService"&&<p className="text-sm"><Link className="underline" href="/foretagsinformation">Företagsinformation</Link></p>}<PolicyContactFooter/>
  </div>;
 }
