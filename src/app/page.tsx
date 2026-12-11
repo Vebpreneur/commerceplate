@@ -14,7 +14,7 @@ function DeliveryIcon(){return <svg width="38" height="38" viewBox="0 0 24 24" f
 export default async function Home(){
  return <>
   <SeoMeta/>
-      <section className="caat-integrated-hero" aria-labelledby="caat-home-heading">
+      <section className="caat-integrated-hero pawlira-podium-hero" aria-labelledby="caat-home-heading">
         <div className="caat-integrated-hero-inner">
           <div className="caat-integrated-hero-copy">
             <div className="pawlira-hero-kicker"><span>Smart teknik för katthem</span><span>Mer tid tillsammans</span></div>
@@ -23,7 +23,7 @@ export default async function Home(){
             <div className="pawlira-hero-actions"><Link href="/products" className="caat-integrated-hero-cta">Utforska sortimentet</Link><Link href="/compare" className="caat-integrated-hero-cta pawlira-hero-secondary">Jämför modeller</Link></div>
           </div>
           <div className="caat-integrated-hero-art">
-            <Image src="/images/caat-home-hero-premium.png" alt="Självrengörande kattlåda, foderautomat och vattenfontän på podier tillsammans med en katt" width={1448} height={1086} sizes="(max-width: 767px) 100vw, 65vw" priority/>
+            <Image src="/images/pawlira-home-hero-premium-3.png" alt="Självrengörande kattlåda, foderautomat och vattenfontän på podier tillsammans med en katt" width={1728} height={864} sizes="100vw" priority/>
           </div>
         </div>
       </section>
