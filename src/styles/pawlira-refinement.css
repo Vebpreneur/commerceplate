@@ -592,9 +592,10 @@ body .pawlira-catalog-page .pawlira-catalog-product .pawlira-catalog-price{margi
 .pawlira-customer-faq-page .pawlira-catalog-faq-item.pawlira-accordion{border-bottom-color:#e8e4de}
 .pawlira-customer-faq-page .pawlira-catalog-faq-item:last-of-type{border-bottom:0}
 .pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-header{font-size:clamp(17px,1.65vw,20px)!important;font-weight:500!important;line-height:1.4!important;padding:21px 0;transition:color .18s}
-.pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-header:hover{color:#8e5e15}
+.pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-header:hover{color:#242222}
 .pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-inner{max-width:72ch;font-size:16px;line-height:1.75}
 .pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-inner a{color:#242222;text-decoration:underline;text-underline-offset:3px}
+.pawlira-customer-faq-page .pawlira-catalog-faq-item .accordion-inner a:hover{color:#242222;text-decoration-thickness:1px;text-underline-offset:4px}
 .pawlira-customer-faq-page .pawlira-catalog-faq-rows>p{margin:0;padding:24px 0;color:#57534e}
 .pawlira-faq-contact-section{padding-block:0 clamp(56px,7vw,92px)}
 .pawlira-faq-contact-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(24px,4vw,42px);border:1px solid #e8e2d7;border-radius:16px;background:#f8f5ee}
