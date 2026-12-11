@@ -62,30 +62,30 @@ function separateTechnicalItems(html:string){
 function ProductDetailsEditorial({family}:{family:ProductFamily}){
  const steps:Record<ProductFamily,{heading:string;intro:string;items:[string,string][]}>={
   litter:{
-   heading:"Så fungerar den i vardagen",
-   intro:"Utformad för att ta hand om den dagliga skopningen i lugn takt – alltid på kattens villkor.",
+   heading:"Kom igång i kattens takt",
+   intro:"Konstruktion, kattsand och skötsel skiljer sig mellan modeller. Läs instruktionerna för den kattlåda du har valt innan du installerar den.",
    items:[
-    ["01 · Katten besöker lådan","Lådan står redo med en ren sandbädd. Under tillvänjningen kan du låta den stå avstängd bredvid kattens tidigare låda."],
-    ["02 · Sensorerna väntar in rätt tillfälle","När katten har lämnat lådan och väntetiden passerat separeras klumparna automatiskt ned i den slutna avfallsbehållaren."],
-    ["03 · Fräsch inför nästa besök","Den rena kattsanden blir kvar i kammaren och du tömmer bara avfallsbehållaren vid behov."]
+    ["01 · Kontrollera modellen","Jämför mått, ingång och eventuella vikt- eller åldersgränser med kattens behov och platsen där lådan ska stå."],
+    ["02 · Introducera stegvis","Ge katten tid att utforska den nya kattlådan. Behåll den tidigare lösningen tills katten känner sig trygg."],
+    ["03 · Följ skötselråden","Kontrollera i manualen hur avfallsbehållaren töms och vilka delar som ska rengöras."]
    ]
   },
   feeder:{
-   heading:"Så fungerar den i vardagen",
-   intro:"Jämna portioner på fasta tider ger katten en förutsägbar måltidsrutin även när du inte är hemma.",
+   heading:"Kom igång med matningen",
+   intro:"Foderkompatibilitet, portionsinställningar och styrning skiljer sig mellan modeller. Börja med produktens specifikationer och manual.",
    items:[
-    ["01 · Fyll på torrfoder","Fyll behållaren med ett torrfoder i rekommenderad kornstorlek och kontrollera att locket sluter tätt."],
-    ["02 · Ställ in tider och portioner","Anpassa dagens måltider via enhetens knappar eller app beroende på vald modell och testa en provportion."],
-    ["03 · Servering och enkel skötsel","Automaten portionerar på utsatt tid och de löstagbara skål- och behållardelarna diskas enkelt vid behov."]
+    ["01 · Kontrollera fodret","Jämför fodertyp och kornstorlek med anvisningarna för den aktuella modellen."],
+    ["02 · Testa inställningarna","Kontrollera portionsstorlek och eventuella mattider innan du använder inställningarna i vardagen."],
+    ["03 · Följ upp matningen","Kontrollera att det finns foder i behållaren och att rätt mängd serveras. Följ manualens skötselråd."]
    ]
   },
   water:{
-   heading:"Så fungerar den i vardagen",
-   intro:"Cirkulerande, filtrerat vatten gör drickplatsen mer inbjudande under hela dagen.",
+   heading:"Kom igång med vattenfontänen",
+   intro:"Behållare, filter och skötsel skiljer sig mellan modeller. Läs produktens anvisningar innan du fyller och ansluter fontänen.",
    items:[
-    ["01 · Fyll på färskt vatten","Placera fontänen på en lugn plats – gärna en bit från matskålen – och fyll upp till markeringen."],
-    ["02 · Tyst cirkulation och filtrering","Pumpen håller vattnet i mjuk rörelse genom filtret för att fånga upp hårstrån och partiklar."],
-    ["03 · Regelbundet vatten- och filterbyte","Fyll på och byt vatten löpande samt skölj pump och byt filter enligt modellens intervall."]
+    ["01 · Välj placering","Ställ fontänen på en stabil plats och följ modellens instruktioner för vattennivå och anslutning."],
+    ["02 · Låt katten vänja sig","Behåll tillgången till färskt vatten under introduktionen medan katten lär känna den nya drickplatsen."],
+    ["03 · Följ skötselråden","Rengör pump och byt filter enligt manualen om modellen har sådana delar."]
    ]
   },
   other:{
