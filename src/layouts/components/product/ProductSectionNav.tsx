@@ -1,8 +1,11 @@
 "use client";
-import {useEffect,useState,useRef,useMemo,type MouseEvent} from "react";
+import {useEffect,useState,useRef,useMemo,useSyncExternalStore,type MouseEvent} from "react";
 import {createPortal} from "react-dom";
 import {modelName} from "@/lib/utils/modelName";
 type Item={id:string;label:string};
+const subscribeNoop=()=>()=>{};
+const getPortalSnapshot=()=>true;
+const getPortalServerSnapshot=()=>false;
 export default function ProductSectionNav({title,hasFaq,hasRelated}:{title:string;hasFaq:boolean;hasRelated:boolean}){
  const items=useMemo<Item[]>(()=>[
   {id:"pdp-oversikt",label:"Detaljer"},
@@ -13,10 +16,9 @@ export default function ProductSectionNav({title,hasFaq,hasRelated}:{title:strin
  ],[hasFaq,hasRelated]);
  const [active,setActive]=useState("pdp-oversikt");
  const [docked,setDocked]=useState(false);
- const [portalReady,setPortalReady]=useState(false);
+ const portalReady=useSyncExternalStore(subscribeNoop,getPortalSnapshot,getPortalServerSnapshot);
  const nav=useRef<HTMLElement>(null);
  const short=modelName(title);
- useEffect(()=>setPortalReady(true),[]);
  useEffect(()=>{
   const ids=items.map(item=>item.id);
   let frame=0;

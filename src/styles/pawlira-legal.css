@@ -8,7 +8,7 @@
 .pawlira-policy-highlight-icon{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid #e8e4de;color:#242222}
 .pawlira-policy-highlight-icon svg{width:19px;height:19px;stroke-width:1.6}
 .pawlira-policy-highlight h2{font-size:18px!important;font-weight:600;line-height:1.25!important;letter-spacing:-.02em;margin:0;color:#171615}
-.pawlira-policy-highlight p{font-size:15px;line-height:1.6;color:#4f4c48;margin:0}
+.pawlira-policy-highlight p{font-size:var(--pawlira-type-body);line-height:1.6;color:#4f4c48;margin:0}
 .pawlira-policy-summary{display:flex;flex-direction:column;gap:34px}
 .pawlira-policy-summary>h2,.pawlira-policy-payments h2,.pawlira-policy-original-heading h2,.pawlira-policy-contact-footer h2{font-size:clamp(30px,3vw,43px);font-weight:500;letter-spacing:-.04em;line-height:1.12;margin:0}
 .pawlira-policy-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 46px;border-top:1px solid #dedbd5}
@@ -95,4 +95,4 @@
 .pawlira-policy-shopify-html blockquote{padding:18px 22px;background:#faf8f3;border-left:2px solid #bdb7aa;border-radius:0 8px 8px 0}
 .pawlira-policy-shopify-html :is(ul,ol) li::marker{color:#878078}
 .pawlira-policy-shopify-html a:hover{text-decoration-thickness:2px}
-@media(max-width:767px){.pawlira-policy-toc{border-right:0;border-bottom:1px solid #dedbd5;padding:0 0 26px}.pawlira-policy-toc a{padding:9px 3px;gap:7px;grid-template-columns:18px minmax(0,1fr);font-size:14px}.pawlira-policy-section{grid-template-columns:26px minmax(0,1fr);gap:12px}.pawlira-policy-section-text>h3{font-size:25px;margin-bottom:18px}.pawlira-policy-section-text .pawlira-policy-shopify-html{font-size:15px;line-height:1.75}}
+@media(max-width:767px){.pawlira-policy-toc{border-right:0;border-bottom:1px solid #dedbd5;padding:0 0 26px}.pawlira-policy-toc a{padding:9px 3px;gap:7px;grid-template-columns:18px minmax(0,1fr);font-size:14px}.pawlira-policy-section{grid-template-columns:26px minmax(0,1fr);gap:12px}.pawlira-policy-section-text>h3{font-size:25px;margin-bottom:18px}.pawlira-policy-section-text .pawlira-policy-shopify-html{font-size:var(--pawlira-type-body);line-height:1.75}}

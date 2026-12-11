@@ -68,7 +68,7 @@ body main .pawlira-product-purchase-section{background:var(--pawlira-paper,#faf8
 body main .pawlira-pdp-benefits-copy h2{font-family:var(--pawlira-font,inherit)!important;font-size:clamp(40px,3.5vw,53px)!important;font-weight:500!important;line-height:1.08!important;letter-spacing:-.045em!important;max-width:16ch;margin-bottom:clamp(32px,3.4vw,52px)}
 .pawlira-pdp-benefits-list{gap:clamp(21px,2.3vw,34px)}
 .pawlira-pdp-benefit-row{grid-template-columns:58px minmax(0,1fr);gap:17px;align-items:start}
-.pawlira-pdp-benefit-icon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#161412}
+.pawlira-pdp-benefit-icon{width:48px;height:48px;border-radius:11px;display:grid;place-items:center;background:#fff;color:#161412}
 body main .pawlira-pdp-benefit-row h3{font-family:var(--pawlira-font,inherit)!important;font-size:clamp(19px,1.5vw,22px)!important;font-weight:700!important;line-height:1.24!important;letter-spacing:-.025em!important;margin:0 0 5px}
 .pawlira-pdp-benefit-row p{font-size:var(--pawlira-copy,16px);line-height:1.5;max-width:48ch}
 .pawlira-pdp-benefits-media{min-height:clamp(460px,43vw,650px)}
@@ -102,7 +102,7 @@ body main .pawlira-pdp-detail-content .pawlira-pdp-spec-intro h2{font-family:var
 .pawlira-pdp-detail-content .pawlira-detail-values dt{font-weight:600}
 .pawlira-pdp-detail-content .pawlira-detail-values dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:900px){.pawlira-pdp-benefits-inner{grid-template-columns:1fr;gap:32px}.pawlira-pdp-benefit-row{grid-template-columns:56px minmax(0,1fr)}.pawlira-pdp-details-area{padding-block:66px}.pawlira-pdp-detail-content{grid-template-columns:1fr;gap:24px}.pawlira-pdp-spec-card{grid-template-columns:1fr 1.1fr}}
-@media(max-width:767px){body main .pawlira-pdp-benefits-copy h2{font-size:var(--pawlira-h2,28px)!important;margin-bottom:28px}.pawlira-pdp-benefits-list{gap:24px}.pawlira-pdp-benefit-icon{width:54px;height:54px}.pawlira-pdp-benefit-row{grid-template-columns:54px minmax(0,1fr);gap:14px}.pawlira-pdp-spec-card{grid-template-columns:1fr}.pawlira-pdp-spec-visual{min-height:280px;grid-row:1}.pawlira-pdp-spec-values{padding:20px 24px 30px}.pawlira-pdp-spec-table>div{font-size:15px}.pawlira-pdp-details-heading{margin-bottom:25px}.pawlira-pdp-detail-content{padding-top:52px}.pawlira-pdp-detail-content .pawlira-accordion .accordion-header{font-size:18px!important}}
+@media(max-width:767px){body main .pawlira-pdp-benefits-copy h2{font-size:var(--pawlira-h2,28px)!important;margin-bottom:28px}.pawlira-pdp-benefits-list{gap:24px}.pawlira-pdp-benefit-icon{width:44px;height:44px}.pawlira-pdp-benefit-row{grid-template-columns:44px minmax(0,1fr);gap:14px}.pawlira-pdp-spec-card{grid-template-columns:1fr}.pawlira-pdp-spec-visual{min-height:280px;grid-row:1}.pawlira-pdp-spec-values{padding:20px 24px 30px}.pawlira-pdp-spec-table>div{font-size:15px}.pawlira-pdp-details-heading{margin-bottom:25px}.pawlira-pdp-detail-content{padding-top:52px}.pawlira-pdp-detail-content .pawlira-accordion .accordion-header{font-size:18px!important}}
 
 /* Category banner: feeder art uses the same full-bleed rounded frame as litter. */
 .pawlira-pdp-category-hero-feeder{background-image:url('/images/Pawlira-foderautomater-kategori-banner-produktsida.png');background-position:center;background-size:cover;background-repeat:no-repeat}

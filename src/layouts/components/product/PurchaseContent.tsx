@@ -18,7 +18,7 @@ export default function PurchaseContent({raw,fallback,guideFields,guideLabel,gui
  const overview=copy.overview||copy.description||fallback;
  const overviewBenefits=Array.isArray(copy.overviewBenefits)?copy.overviewBenefits.filter(v=>typeof v==="string"&&v.trim()):[];
  return <div className="pawlira-product-description text-neutral-800 mb-6">
- <div role="group" aria-label="Produktpresentation" className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-stone-300 mb-4" style={{fontSize:"15px",lineHeight:"1.4"}}>
+ <div role="group" aria-label="Produktpresentation" className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-stone-300 mb-4" style={{fontSize:"var(--pawlira-type-ui)",lineHeight:"1.4"}}>
  {(["benefits","overview"] as const).map(key=><button type="button" key={key} aria-pressed={tab===key} onClick={()=>setTab(key)} className={"pb-2.5 border-b-2 cursor-pointer transition-colors "+(tab===key?"border-black font-semibold text-black":"border-transparent text-neutral-600 hover:text-black")}>{key==="benefits"?"Fördelar":"Översikt"}</button>)}
  {!!fields.title&&<button type="button" ref={trigger} className="ml-auto inline-flex items-center gap-1.5 pb-2.5 border-b-2 border-transparent text-neutral-700 hover:text-black cursor-pointer transition-colors font-medium" onClick={()=>dialog.current?.showModal()}><LuBookOpen size={15} strokeWidth={1.75} aria-hidden="true"/><span>{guideLabel}</span></button>}
  </div>
@@ -32,11 +32,11 @@ export default function PurchaseContent({raw,fallback,guideFields,guideLabel,gui
  <div className="relative">
  {guideImage&&<div className="relative w-full aspect-[16/10] bg-[#f7f5ef]"><Image src={guideImage} alt={guideImageAlt||""} fill sizes="(max-width: 640px) 100vw, 460px" loading="eager" className="object-cover"/></div>}
  <button type="button" autoFocus aria-label="Stäng guide" onClick={()=>dialog.current?.close()} className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-black/80 text-white"><LuX size={23}/></button>
- <div className="px-7 sm:px-9 pt-8 pb-12" style={{fontSize:"15px",lineHeight:"1.55"}}>
- <h2 id="pawlira-guide-heading" style={{fontSize:"28px",fontWeight:600,lineHeight:1.15,letterSpacing:"-0.035em",margin:"0 0 18px"}}>{fields.title||guideLabel}</h2>
+ <div className="px-7 sm:px-9 pt-8 pb-12" style={{fontSize:"var(--pawlira-type-body)",lineHeight:"1.55"}}>
+ <h2 id="pawlira-guide-heading" style={{fontSize:"var(--pawlira-type-dialog-title)",fontWeight:500,lineHeight:1.15,letterSpacing:"-0.035em",margin:"0 0 18px"}}>{fields.title||guideLabel}</h2>
  <p style={{margin:"0 0 28px"}}>{fields.intro}</p>
  <div className="flex flex-col" style={{gap:"28px"}}>
- {sections.map((s,i)=>{const Icon=iconFor(s.heading);return <section key={i} style={{display:"grid",gridTemplateColumns:"44px minmax(0,1fr)",gap:"14px",alignItems:"start"}}><div aria-hidden="true" className="flex items-center justify-center rounded-xl bg-[#f7f5ef]" style={{height:44,width:44}}><Icon size={23} strokeWidth={2}/></div><div><h3 style={{fontSize:"17px",fontWeight:600,lineHeight:1.3,margin:"0 0 4px"}}>{s.heading}</h3><p style={{margin:0}}>{s.text}</p></div></section>})}
+ {sections.map((s,i)=>{const Icon=iconFor(s.heading);return <section key={i} style={{display:"grid",gridTemplateColumns:"44px minmax(0,1fr)",gap:"14px",alignItems:"start"}}><div aria-hidden="true" className="flex items-center justify-center rounded-xl bg-[#f7f5ef]" style={{height:44,width:44}}><Icon size={23} strokeWidth={2}/></div><div><h3 style={{fontSize:"var(--pawlira-type-h3)",fontWeight:600,lineHeight:1.3,margin:"0 0 4px"}}>{s.heading}</h3><p style={{margin:0}}>{s.text}</p></div></section>})}
  </div>
 
  </div>

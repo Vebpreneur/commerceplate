@@ -179,6 +179,7 @@ body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions
  --pawlira-type-editorial-product:clamp(22px,1.65vw,26px);
  --pawlira-type-editorial-nav:14px;
  --pawlira-type-editorial-footer:14px;
+ --pawlira-type-editorial-footer-link:13px;
 }
 body .pawlira-restored-home .pawlira-home-brand-banner-content h2{
  font-size:var(--pawlira-type-editorial-display)!important;line-height:1.04!important;font-weight:400!important;letter-spacing:-.045em!important;
@@ -216,14 +217,14 @@ body .caat-integrated-hero .caat-integrated-hero-inner{display:flex;flex-directi
 body .caat-integrated-hero .caat-integrated-hero-copy{padding:0;text-align:center;width:100%;max-width:900px}
 .pawlira-hero-kicker{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 20px;font-size:clamp(15px,1.3vw,20px);font-weight:600;line-height:1.35;color:#242222}
 .pawlira-hero-kicker span+span{border-left:1px solid #8e8579;padding-left:18px}
-body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(46px,4.7vw,76px)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:0 0 24px}
+body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(46px,4.7vw,76px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:0 0 24px}
 .pawlira-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 body .caat-integrated-hero .pawlira-hero-actions .caat-integrated-hero-cta{display:inline-flex;font-weight:600!important;font-size:16px!important;min-height:44px;padding:10px 24px}
 body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary{background:transparent;color:#242222!important;border:1px solid #242222}
 body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary:hover{background:#242222;color:#fff!important}
 body .caat-integrated-hero .caat-integrated-hero-art{order:0;width:min(100%,680px);margin:-12px auto -12px;max-width:680px}
 body .caat-integrated-hero .caat-integrated-hero-art img{width:100%;height:auto;transform:none;max-width:100%}
-body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(44px,4.1vw,68px)!important;font-weight:600!important;line-height:1.06!important;letter-spacing:-.045em!important;margin:12px 0 18px!important}
+body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(44px,4.1vw,68px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.06!important;letter-spacing:-.045em!important;margin:12px 0 18px!important}
 body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content .pawlira-home-brand-banner-description{font-size:clamp(16px,1.2vw,19px)!important;line-height:1.5!important;font-weight:400!important;max-width:38ch;margin:0 0 22px!important}
 .pawlira-banner-kicker{font-size:clamp(15px,1.2vw,18px);font-weight:600;line-height:1.4;color:#fff}
 body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip{height:44px;font-size:15px;font-weight:650;gap:14px}
@@ -235,7 +236,7 @@ body header.pawlira-polished-header .pawlira-whisker-panel .pawlira-whisker-name
 body header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-buy,.pawlira-whisker-learn){font-size:14px!important;font-weight:600}
 body .pawlira-footer .pawlira-footer-main .pawlira-footer-intro p{font-size:15px!important;line-height:1.55!important;max-width:50ch}
 body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid h3{font-size:16px!important;font-weight:600!important}
-body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14px!important;line-height:1.6!important}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:var(--pawlira-type-editorial-footer-link)!important;line-height:1.6!important}
 @media(max-width:767px){
  body .caat-integrated-hero .caat-integrated-hero-inner{padding:12px 0 0;gap:8px}
  body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(32px,8.5vw,46px)!important;margin-bottom:18px}
@@ -260,7 +261,7 @@ body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14
  body .caat-integrated-hero .caat-integrated-hero-copy{position:relative;z-index:2;max-width:1000px}
  body .caat-integrated-hero .pawlira-hero-kicker{font-size:clamp(18px,1.35vw,23px);font-weight:600;gap:20px;margin-bottom:20px}
  body .caat-integrated-hero .pawlira-hero-kicker span+span{padding:9px 0 9px 20px}
- body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(50px,4.5vw,82px)!important;font-weight:600!important;line-height:1.02!important;margin-bottom:20px}
+ body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(50px,4.5vw,82px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.02!important;margin-bottom:20px}
  body .caat-integrated-hero .caat-integrated-hero-art{position:absolute;z-index:0;inset:auto 0 0;width:min(100%,1050px);max-width:none;margin:0 auto;height:clamp(230px,18vw,345px);pointer-events:none}
  body .caat-integrated-hero .caat-integrated-hero-art img{height:100%;width:100%;object-fit:contain;object-position:center bottom;transform:scale(1.12);transform-origin:center bottom}
 }
@@ -282,7 +283,7 @@ body .pawlira-photo-hero .caat-integrated-hero-art{position:absolute;inset:0;z-i
 body .pawlira-photo-hero .caat-integrated-hero-art img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 55%;transform:none;border-radius:0}
 body .pawlira-photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,249,240,.78) 0%,rgba(255,249,240,.64) 24%,rgba(255,249,240,.38) 44%,rgba(255,249,240,0) 68%)}
 body .pawlira-photo-hero .caat-integrated-hero-copy{position:relative;z-index:2;width:100%;max-width:840px;text-align:center;padding:0}
-body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(42px,4vw,66px)!important;line-height:1.04!important;letter-spacing:-.045em!important;text-wrap:balance;max-width:20ch;margin:0 auto 20px;color:#171615!important}
+body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(42px,4vw,66px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.04!important;letter-spacing:-.045em!important;text-wrap:balance;max-width:20ch;margin:0 auto 20px;color:#171615!important}
 body .pawlira-photo-hero .pawlira-hero-kicker{color:#242222}
 @media(max-width:767px){
  body .caat-integrated-hero.pawlira-photo-hero{margin-top:-68px}

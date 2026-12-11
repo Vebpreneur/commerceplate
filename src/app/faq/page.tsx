@@ -8,8 +8,8 @@ export const metadata={title:"Vanliga frågor | Pawlira",description:"Svar om Pa
 
 export default function FrequentlyAskedQuestions(){
  return <div className="pawlira-customer-faq-page">
-  <PawliraPageHero title="Vanliga frågor"/>
-  <Suspense fallback={<section className="container pawlira-catalog-faq"><div className="pawlira-catalog-faq-list">Laddar frågor…</div></section>}><FaqSection/></Suspense>
-  <section className="container pawlira-home-section pt-0"><div className="border-t border-[#e5e0d8] pt-12 sm:pt-14 pawlira-about-manifesto sm:items-center"><div><h2 className="pawlira-large-heading">Vi hjälper dig vidare</h2><p className="pawlira-section-description">För personlig hjälp med en produkt eller beställning, besök vår kundservicesida.</p></div><div className="flex items-center sm:justify-end"><Link href="/contact" className="btn btn-primary rounded-full">Kontakta oss <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div></div></section>
+  <PawliraPageHero title="Vanliga frågor" description="Hitta svar om produkter, beställningar, leverans och returer."/>
+  <Suspense fallback={<section className="container pawlira-catalog-faq pawlira-faq-page-content"><div className="pawlira-catalog-faq-list">Laddar frågor…</div></section>}><FaqSection/></Suspense>
+  <section className="container pawlira-faq-contact-section"><div className="pawlira-faq-contact-panel"><div><span className="pawlira-faq-contact-eyebrow">Behöver du mer hjälp?</span><h2>Vi hjälper dig vidare</h2><p>För personlig hjälp med en produkt eller beställning, besök vår kundservicesida.</p></div><Link href="/contact" className="btn btn-primary rounded-full">Kontakta oss <FiArrowUpRight size={18} strokeWidth={1.5}/></Link></div></section>
  </div>;
 }

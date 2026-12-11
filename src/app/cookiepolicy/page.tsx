@@ -16,7 +16,7 @@ export default async function CookiePolicy(){
      <div className="pawlira-policy-privacy-contact">
       <div>
        <strong className="block text-base text-[#171615]">Hantera dina cookieinställningar</strong>
-       <span className="mt-1 block text-sm leading-relaxed text-[#524e49]">Butiken använder nödvändig teknik för att fungera. Valfri analys aktiveras bara med ditt samtycke.</span>
+       <span className="mt-1 block text-base leading-relaxed text-[#524e49]">Butiken använder nödvändig teknik för att fungera. Valfri analys aktiveras bara med ditt samtycke.</span>
       </div>
       <CookieSettingsButton className="btn btn-primary rounded-full shrink-0 cursor-pointer" label="Ändra inställningar"/>
      </div>
@@ -34,7 +34,7 @@ export default async function CookiePolicy(){
       )}
      </div>
 
-     {!page?.body&&<p className="mt-12 border-t border-[#dedbd5] pt-8 text-sm leading-relaxed text-[#524e49]">
+     {!page?.body&&<p className="mt-12 border-t border-[#dedbd5] pt-8 text-base leading-relaxed text-[#524e49]">
       Läs mer om hur vi behandlar personuppgifter i vår{" "}
       <Link href="/privacy-policy" className="underline text-[#171615]">integritetspolicy</Link>, eller kontakta oss på{" "}
       <a href="mailto:info@pawlira.se" className="underline text-[#171615]">info@pawlira.se</a> om du har frågor.
