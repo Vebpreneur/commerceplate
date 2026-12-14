@@ -57,7 +57,7 @@ export default function CartModal({cart,accessories=[]}:{cart:Cart|undefined;acc
      <div className="flex justify-between text-sm"><span>Frakt</span><span>0 kr inom Sverige</span></div>
      <div className="flex justify-between items-center text-lg font-semibold border-t border-border pt-4"><span>Beräknat totalbelopp</span><Price amount={cart.cost.totalAmount.amount} currencyCode={cart.cost.totalAmount.currencyCode}/></div>
      <p className="text-xs text-neutral-600">Slutligt belopp, leverans och eventuella skatter visas i kassan.</p>
-     <a href={cart.checkoutUrl} className="btn btn-primary rounded-full w-full py-4">Till kassan</a>
+     <a href={cart.checkoutUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary rounded-full w-full py-4">Till kassan</a>
      <button type="button" onClick={close} className="pawlira-text-link w-full cursor-pointer justify-center">Fortsätt handla</button>
     </div></>}
    </section>

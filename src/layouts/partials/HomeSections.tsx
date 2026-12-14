@@ -71,10 +71,11 @@ export default async function HomeSections(){
  const available=groups.filter(g=>g.products.length>0);
  const catalog=unique([...featured.products,...all.products,...groups.flatMap(g=>g.products)]);
  const categoryPicks=available.flatMap(g=>[...g.products].sort((a,b)=>Number(b.availableForSale)-Number(a.availableForSale)).slice(0,2));
- const ranked=unique([...categoryPicks,...featured.products,...catalog]).filter(p=>picture(p));
+ const rankedAll=unique([...categoryPicks,...featured.products,...catalog]);
+ const ranked=[...rankedAll.filter(p=>picture(p)),...rankedAll.filter(p=>!picture(p))];
  const featuredProducts=[...ranked.filter(p=>p.availableForSale),...ranked.filter(p=>!p.availableForSale)].slice(0,8);
  const used=new Set(featuredProducts.map(p=>p.id));
- const spotlightProducts=unique([...available.flatMap(g=>g.products.filter(p=>!used.has(p.id)&&p.availableForSale&&picture(p)).slice(0,1)),...catalog.filter(p=>!used.has(p.id)&&p.availableForSale&&picture(p)),...available.flatMap(g=>g.products.filter(p=>p.availableForSale&&picture(p)).slice(0,1)),...catalog.filter(p=>p.availableForSale&&picture(p))]).slice(0,4);
+ const spotlightProducts=unique([...available.flatMap(g=>g.products.filter(p=>!used.has(p.id)&&p.availableForSale&&picture(p)).slice(0,1)),...catalog.filter(p=>!used.has(p.id)&&p.availableForSale&&picture(p)),...available.flatMap(g=>g.products.filter(p=>p.availableForSale&&picture(p)).slice(0,1)),...catalog.filter(p=>p.availableForSale&&picture(p)),...catalog.filter(p=>!used.has(p.id)&&p.availableForSale)]).slice(0,4);
  const litter=available.find(g=>/kattlå|kattla|litter|toalett/i.test(g.category.title+" "+g.category.handle));
  const featuredLitter=litter?.products.find(p=>p.availableForSale&&picture(p))||litter?.products.find(p=>picture(p));
  const engineeringModel=featuredLitter?await getProduct(featuredLitter.handle).catch(()=>undefined):undefined;

@@ -20,7 +20,7 @@ import { notFound } from "next/navigation";
 import { Suspense, cache } from "react";
 import config from "@/config/config.json";
 
-const loadProduct=cache(getProduct);
+const loadProduct=cache((slug:string)=>getProduct(slug).catch(()=>undefined));
 
 export const generateMetadata = async (props: {
   params: Promise<{ slug: string }>;

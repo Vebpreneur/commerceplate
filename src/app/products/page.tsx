@@ -18,7 +18,8 @@ export const metadata={title:"Produkter | Pawlira",description:"Upptäck Pawlira
 
 async function ShowProducts({searchParams:rawParams}:{searchParams:SearchParams}){
  const searchParams={c:rawParams.c,q:rawParams.q,sort:rawParams.sort,sale:rawParams.sale};
- const [initialData,allCategories]=await Promise.all([getCatalogPage(searchParams),getCollections().catch(()=>[])]);
+const emptyPage={products:[],pageInfo:{hasNextPage:false,hasPreviousPage:false,endCursor:""}};
+const [initialData,allCategories]=await Promise.all([getCatalogPage(searchParams).catch(()=>emptyPage),getCollections().catch(()=>[])]);
  const categories=(allCategories as Category[]).filter(c=>!["frontpage","home-page","homepage","featured-products","all"].includes(c.handle)&&!c.handle.startsWith("hidden-")&&c.title.toLowerCase()!=="home page").map(c=>({...c,title:categoryName(c.title)}));
  const current=categories.find(c=>c.handle===one(searchParams.c));
  const query=one(searchParams.q);
