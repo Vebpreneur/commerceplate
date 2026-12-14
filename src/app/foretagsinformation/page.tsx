@@ -1,0 +1,4 @@
+import Link from "next/link";
+import PawliraPageHero from "@/partials/PawliraPageHero";
+export const metadata={title:"Företagsinformation | Pawlira"};
+export default function CompanyInformation(){return <><PawliraPageHero title="Företagsinformation"/><section className="container py-12"><div className="mx-auto max-w-2xl text-sm leading-7"><p>Pawlira drivs av Firat Günes, enskild näringsidkare i Sverige.</p><p>Studievägen 58, 784 54 Borlänge, Sverige</p><p>E-post: <a href="mailto:info@pawlira.se">info@pawlira.se</a><br/>Telefon: <a href="tel:+46850121578">08-501 21 578</a><br/>Momsregistreringsnummer: SE860814083901</p><p><Link className="underline" href="/terms-services">Köpvillkor</Link> · <Link className="underline" href="/contact">Kundservice</Link></p></div></section></>}

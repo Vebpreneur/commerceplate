@@ -59,7 +59,7 @@ export default function Header({children,categories=[],favorites=[]}:{children:a
  },[open]);
  useEffect(()=>{if(!mega)return;const outside=(e:PointerEvent)=>{if(!megaRegion.current?.contains(e.target as Node))setMega(null)};const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMega(null);megaRegion.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus()}};const resize=()=>{if(window.innerWidth<1200)setMega(null)};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);window.addEventListener("resize",resize);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape);window.removeEventListener("resize",resize)}},[mega]);
  return <header className={`header pawlira-polished-header caat-floating-header ${!scrolled?"caat-header-at-top":""} z-30 ${config.settings.sticky_header?"sticky top-0":""}`}>
- <div className="pawlira-promo-strip"><span>Fri frakt inom Sverige på alla beställningar</span><Link href="/products" onClick={closeAll}>Handla nu</Link></div>
+ <div className="pawlira-promo-strip"><span>Fri frakt inom EU på alla beställningar</span><Link href="/products" onClick={closeAll}>Handla nu</Link></div>
  {searchOpen&&<div ref={searchPanel} id="pawlira-header-search-panel" className="pawlira-search-overlay"><Suspense><SearchBar categories={categories} autoFocus onNavigate={()=>setSearchOpen(false)}/></Suspense><button type="button" aria-label="Stäng sökning" className="pawlira-search-close" onClick={closeSearch}><FiX size={21}/></button></div>}
  <div className="container pawlira-header-inner">
   <Logo variant="white" width={116} className="pawlira-header-logo"/>

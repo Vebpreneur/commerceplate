@@ -7,10 +7,13 @@
  --pawlira-type-h4:16px;
  --pawlira-type-h5:14px;
  --pawlira-type-h6:13px;
- --pawlira-type-body:15px;
+ --pawlira-type-display-weight:500;
+ --pawlira-type-product-title:clamp(2rem,3.1vw,2.85rem);
+ --pawlira-type-dialog-title:clamp(26px,2vw,30px);
+ --pawlira-type-body:16px;
  --pawlira-type-ui:14px;
  --pawlira-type-small:12px;
- --pawlira-type-label:11px;
+ --pawlira-type-label:12px;
  --pawlira-type-gap:24px;
  --pawlira-type-grid-gap:14px;
 }

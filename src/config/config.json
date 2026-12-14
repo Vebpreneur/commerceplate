@@ -13,7 +13,7 @@
   },
   "announcement": {
     "enable": false,
-    "content": "<span class='text-center block'>♥️ Loving Commerceplate? <a class='underline' href='https://github.com/zeon-studio/commerceplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>",
+    "content": "",
     "expire_days": 7
   },
   "settings": {
@@ -33,8 +33,8 @@
   },
   "navigation_button": {
     "enable": false,
-    "label": "Get Started",
-    "link": "https://github.com/zeon-studio/commerceplate"
+    "label": "Utforska sortimentet",
+    "link": "/products"
   },
   "google_tag_manager": {
     "enable": false,

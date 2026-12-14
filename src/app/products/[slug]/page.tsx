@@ -15,12 +15,12 @@ import {compatibleAccessories} from "@/lib/shopify/accessories";
 import ProductStory,{type ProductFamily} from "@/components/product/ProductStory";
 import {getStoreNavigation} from "@/lib/shopify/navigation";
 import {LuBookOpen} from "react-icons/lu";
-import {LuPackage as FiPackage,LuRefreshCcw as FiRefreshCcw,LuCircleHelp as FiHelpCircle,LuArrowUpRight as FiArrowUpRight,LuChevronRight} from "react-icons/lu";
+import {LuArrowUpRight as FiArrowUpRight,LuChevronRight} from "react-icons/lu";
 import { notFound } from "next/navigation";
 import { Suspense, cache } from "react";
 import config from "@/config/config.json";
 
-const loadProduct=cache((slug:string)=>getProduct(slug).catch(()=>undefined));
+const loadProduct=cache(getProduct);
 
 export const generateMetadata = async (props: {
   params: Promise<{ slug: string }>;
@@ -92,7 +92,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
     const target=new URL(url);customerOptions(v.selectedOptions).forEach(o=>{if(o.value!=="Default Title")target.searchParams.set(o.name.toLowerCase(),o.value);});
     return {"@type":"Offer",...offerPolicy,url:target.toString(),price:v.price.amount,priceCurrency:v.price.currencyCode,availability:v.availableForSale?"https://schema.org/InStock":"https://schema.org/OutOfStock"};
   });
-  const structuredData={"@context":"https://schema.org","@type":"Product",name:title,description,image:images.map(i=>i.url),url,...(product.vendor?{brand:{"@type":"Brand",name:product.vendor}}:{}),...(offers.length?{offers}:{})};
+  const structuredData={"@context":"https://schema.org","@type":"Product",name:title,description,image:images.map(i=>i.url),url,brand:{"@type":"Brand",name:"Pawlira"},...(offers.length?{offers}:{})};
 
   return (
     <>
@@ -110,14 +110,14 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
 
             {/* left side contents  */}
             <div className="min-w-0 lg:col-span-5"><div className="pawlira-purchase-panel lg:sticky lg:top-28">
-              <h1 className="pawlira-h1 mb-5" style={{fontSize:"clamp(2rem, 3.1vw, 2.85rem)",lineHeight:1.13,letterSpacing:"-0.035em"}}>{title}</h1>
+              <h1 className="pawlira-h1 mb-5" style={{fontSize:"var(--pawlira-type-product-title)",fontWeight:500,lineHeight:1.13,letterSpacing:"-0.035em"}}>{title}</h1>
 
               <div className="my-6"><Suspense><VariantSelector options={options} variants={variants} images={images} mode="price" /></Suspense></div>
 
               <PurchaseContent raw={accessoryCopy||read("cta_content")} fallback={read("short_description")||description} guideFields={guideFields} guideLabel={family==="litter"?"Kattguide":guideLabel} guideImage={categoryGuideImages[family]} guideImageAlt={family==="litter"?"Katter vid en självrengörande kattlåda":family==="feeder"?"Katter vid en foderautomat":family==="water"?"Katt vid en vattenfontän":""}/>
-              <div className="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 mt-6">
+              <div className="rounded-[20px] border border-[#e6e1d8] bg-white p-5 sm:p-6 mt-6">
               <Suspense><VariantSelector options={options} variants={variants} images={images} mode="options" /></Suspense>
-              <div className="flex gap-4 mt-4 mb-4 min-w-0">
+              <div className="flex gap-4 mt-4 min-w-0">
                 <Suspense>
                   <AddToCart
                     variants={product?.variants}
@@ -132,8 +132,7 @@ const ShowProductSingle = async ({ params,searchParams }: { params: { slug: stri
               </div>
 
               <PurchaseAssurance/>
-              </div>
-              <div className="pawlira-purchase-facts">{[{Icon:FiPackage,title:"Leverans",href:"/shipping-policy"},{Icon:FiRefreshCcw,title:"Retur",href:"/refund-policy"},{Icon:FiHelpCircle,title:"Kundservice",href:"/contact"}].map(({Icon,title,href})=><Link href={href} key={href}><Icon size={20} strokeWidth={1.5}/><span>{title}</span><LuChevronRight size={18} strokeWidth={1.5}/></Link>)}</div></div>
+              </div></div>
             </div>
           </div>
         </div>

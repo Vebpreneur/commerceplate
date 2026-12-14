@@ -304,7 +304,7 @@ export type ShopifyMenuOperation = {
 };
 
 export type ShopifyPageOperation = {
-  data: { page: Page };
+  data: { pageByHandle: Page };
   variables: { handle: string };
 };
 

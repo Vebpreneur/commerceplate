@@ -21,7 +21,7 @@ function SubmitButton({ type }: { type: "plus" | "minus" }) {
       }
       aria-disabled={pending}
       disabled={pending}
-      className={`ease flex h-9 min-w-[36px] max-w-[36px] flex-none items-center justify-center rounded-full px-2 transition-all duration-200 hover:border-neutral-800 hover:opacity-80 ${pending ? "cursor-not-allowed" : ""
+      className={`ease flex h-9 min-w-[36px] max-w-[36px] flex-none cursor-pointer items-center justify-center rounded-full px-2 transition-all duration-200 hover:border-neutral-800 hover:opacity-80 ${pending ? "cursor-not-allowed" : ""
         } ${type === "minus" ? "ml-auto" : ""}`}
     >
       {pending ? (
@@ -29,7 +29,7 @@ function SubmitButton({ type }: { type: "plus" | "minus" }) {
       ) : type === "plus" ? (
         <FaPlus className="h-3 w-3 text-black" />
       ) : (
-        <FaMinus className="h-4 w-4 dark:text-neutral-500" />
+        <FaMinus className="h-3 w-3 text-black" />
       )}
     </button>
   );

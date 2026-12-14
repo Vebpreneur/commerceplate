@@ -14,7 +14,7 @@ const collectionFragment = /* GraphQL */ `
       ...seo
     }
     updatedAt
-    products(first: 1) {
+    products(first: 100) {
       edges {
         node {
           id
@@ -36,7 +36,7 @@ export const getCollectionQuery = /* GraphQL */ `
 
 export const getCollectionsQuery = /* GraphQL */ `
   query getCollections {
-    collections(first: 50, sortKey: TITLE) {
+    collections(first: 100, sortKey: TITLE) {
       edges {
         node {
           ...collection

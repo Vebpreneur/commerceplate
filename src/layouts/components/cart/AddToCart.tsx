@@ -6,6 +6,7 @@ import {selectedProductVariant} from "@/lib/utils/productSelection";
 import { ProductVariant } from "@/lib/shopify/types";
 import { addSelectedItem } from "@/lib/utils/cartActions";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
@@ -102,7 +103,7 @@ export function AddToCart({
       <input type="hidden" name="variantId" value={selectedVariantId || ""} />
       {handle===null&&<div className="pawlira-quantity-row"><span className="font-medium text-sm">Antal</span><div className="pawlira-quantity-stepper"><button type="button" aria-label="Minska antal" disabled={quantity<=1} onClick={()=>setQuantity(q=>Math.max(1,q-1))}><FiMinus size={18} strokeWidth={1.5}/></button><output aria-live="polite" aria-label="Antal">{quantity}</output><button type="button" aria-label="Öka antal" disabled={quantity>=10} onClick={()=>setQuantity(q=>Math.min(10,q+1))}><FiPlus size={18} strokeWidth={1.5}/></button></div><input type="hidden" name="quantity" value={quantity}/></div>}
       {productInfo&&<input type="hidden" name="primaryHandle" value={productInfo.handle}/>}
-      {accessory&&variant?.availableForSale&&accessory.price.currencyCode===variant.price.currencyCode&&<label className="pawlira-order-bump"><input type="checkbox" name="accessoryId" value={accessory.variantId} checked={include} onChange={e=>setInclude(e.target.checked)} disabled={pending}/><span><strong>{accessory.title}</strong><small>Lägg till för {new Intl.NumberFormat("sv-SE",{style:"currency",currency:accessory.price.currencyCode}).format(Number(accessory.price.amount))}</small>{include&&<small>1 tillbehör läggs till i beställningen.</small>}</span></label>}
+      {accessory&&variant?.availableForSale&&accessory.price.currencyCode===variant.price.currencyCode&&<label className="pawlira-order-bump"><input type="checkbox" name="accessoryId" value={accessory.variantId} checked={include} onChange={e=>setInclude(e.target.checked)} disabled={pending}/>{accessory.image&&<span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f5f2ea] p-1.5"><Image src={accessory.image} alt="" width={40} height={40} className="h-full w-full object-contain"/></span>}<span className="flex-1 min-w-0"><strong>{accessory.title}</strong><small>{include?"1 tillbehör läggs till i beställningen":`Lägg till för ${new Intl.NumberFormat("sv-SE",{style:"currency",currency:accessory.price.currencyCode}).format(Number(accessory.price.amount))}`}</small></span></label>}
       <SubmitButton
         buttonId={productInfo?"pawlira-primary-buy":undefined}
         availableForSale={availableForSale && (variant?.availableForSale ?? true)}

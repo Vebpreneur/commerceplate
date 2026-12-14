@@ -67,90 +67,20 @@ import {
   userOperation,
 } from "./types";
 
-let warnedMissingConfig = false;
+const domain = process.env.SHOPIFY_STORE_DOMAIN
+  ? ensureStartsWith(process.env.SHOPIFY_STORE_DOMAIN, "https://")
+  : "";
+const endpoint = `${domain}${SHOPIFY_GRAPHQL_API_ENDPOINT}`;
 
-function cleanEnv(value: string | undefined): string {
-  return (value || "").trim().replace(/^["']|["']$/g, "");
-}
-
-function normalizeDomain(raw: string): string {
-  if (!raw || raw.includes("[") || raw.includes("]")) return "";
-  const withoutProtocol = raw.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
-  return withoutProtocol ? ensureStartsWith(withoutProtocol, "https://") : "";
-}
-
-const DEFAULT_SHOPIFY_STORE_DOMAIN = "pawlira.myshopify.com";
-
-function getShopifyConfig() {
-  const rawDomain = cleanEnv(
-    process.env.SHOPIFY_STORE_DOMAIN ||
-      process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN,
-  );
-  const domain =
-    normalizeDomain(rawDomain) || normalizeDomain(DEFAULT_SHOPIFY_STORE_DOMAIN);
-  const rawApiVersion = cleanEnv(process.env.SHOPIFY_API_VERSION);
-  const validApiVersion = /^(?:\d{4}-\d{2}|unstable)$/i.test(rawApiVersion)
-    ? rawApiVersion
-    : "";
-  const apiPath = validApiVersion
-    ? `/api/${validApiVersion}/graphql.json`
-    : SHOPIFY_GRAPHQL_API_ENDPOINT;
-  const endpoint = domain ? `${domain}${apiPath}` : "";
-
-  const privateToken = cleanEnv(
-    process.env.SHOPIFY_STOREFRONT_PRIVATE_ACCESS_TOKEN,
-  );
-  const publicToken = cleanEnv(
-    process.env.SHOPIFY_STOREFRONT_PUBLIC_ACCESS_TOKEN,
-  );
-  const legacyToken = cleanEnv(
-    process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
-      process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN,
-  );
-
-  const token = privateToken || publicToken || legacyToken;
-  const isPrivateToken = Boolean(
-    privateToken &&
-      (/^shpat_/i.test(privateToken) || !/^[a-f0-9]{32}$/i.test(privateToken)),
-  );
-
-  return { domain, endpoint, token, isPrivateToken };
-}
-
-export async function isShopifyConfigured(): Promise<boolean> {
-  const { endpoint, token } = getShopifyConfig();
-  return Boolean(endpoint && token);
-}
+// Support new Private/Public token system while maintaining backward compatibility
+// Priority: Private Access Token (new) > Storefront Access Token (legacy)
+const privateToken = process.env.SHOPIFY_STOREFRONT_PRIVATE_ACCESS_TOKEN;
+const legacyToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
+const key = privateToken || legacyToken || "";
 
 type ExtractVariables<T> = T extends { variables: object }
   ? T["variables"]
   : never;
-
-async function sendStorefrontRequest(
-  endpoint: string,
-  token: string,
-  usePrivateHeader: boolean,
-  additionalHeaders: Record<string, string> | undefined,
-  payload: string,
-  cache: RequestCache,
-  tags?: string[],
-) {
-  const requestHeaders: Record<string, string> = {
-    "Content-Type": "application/json",
-    ...(usePrivateHeader
-      ? { "Shopify-Storefront-Private-Token": token }
-      : { "X-Shopify-Storefront-Access-Token": token }),
-    ...(additionalHeaders || {}),
-  };
-
-  return fetch(endpoint, {
-    method: "POST",
-    headers: requestHeaders,
-    body: payload,
-    cache,
-    ...(tags && { next: { tags } }),
-  });
-}
 
 export async function shopifyFetch<T>({
   cache = "no-store",
@@ -165,82 +95,39 @@ export async function shopifyFetch<T>({
   tags?: string[];
   variables?: ExtractVariables<T>;
 }): Promise<{ status: number; body: T } | never> {
-  const { endpoint, token, isPrivateToken } = getShopifyConfig();
-
-  if (!endpoint || !token) {
-    if (!warnedMissingConfig) {
-      warnedMissingConfig = true;
-      console.error(
-        "Shopify Storefront API is not configured. Set SHOPIFY_STORE_DOMAIN and SHOPIFY_STOREFRONT_PRIVATE_ACCESS_TOKEN (or SHOPIFY_STOREFRONT_PUBLIC_ACCESS_TOKEN).",
-      );
-    }
-    throw {
-      cause: "missing_configuration",
-      status: 503,
-      message: "Shopify Storefront API credentials are not configured.",
-      query,
-    };
-  }
-
   try {
+    // Use Private Access Token header if available, otherwise use standard Storefront token header
+    const requestHeaders: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+
+    if (privateToken) {
+      requestHeaders["Shopify-Storefront-Private-Token"] = privateToken;
+    } else {
+      requestHeaders["X-Shopify-Storefront-Access-Token"] = key;
+    }
+
+    // Merge with additional headers
     const additionalHeaders = headers as Record<string, string> | undefined;
-    const payload = JSON.stringify({
-      ...(query && { query }),
-      ...(variables && { variables }),
+    if (additionalHeaders) {
+      Object.assign(requestHeaders, additionalHeaders);
+    }
+
+    const result = await fetch(endpoint, {
+      method: "POST",
+      headers: requestHeaders,
+      body: JSON.stringify({
+        ...(query && { query }),
+        ...(variables && { variables }),
+      }),
+      cache,
+      ...(tags && { next: { tags } }),
     });
 
-    let result = await sendStorefrontRequest(
-      endpoint,
-      token,
-      isPrivateToken,
-      additionalHeaders,
-      payload,
-      cache,
-      tags,
-    );
+    const body = await result.json();
 
-    if (result.status === 401 || result.status === 403) {
-      const retry = await sendStorefrontRequest(
-        endpoint,
-        token,
-        !isPrivateToken,
-        additionalHeaders,
-        payload,
-        cache,
-        tags,
-      );
-      if (retry.ok) {
-        result = retry;
-      }
-    }
-
-    const rawText = await result.text();
-    let body: any = null;
-    try {
-      body = rawText ? JSON.parse(rawText) : null;
-    } catch {
-      throw {
-        cause: "invalid_json",
-        status: result.status || 500,
-        message: `Shopify returned HTTP ${result.status}: ${rawText.slice(0, 200)}`,
-        query,
-      };
-    }
-
-    if (!result.ok) {
-      const firstError = Array.isArray(body?.errors) ? body.errors[0] : body?.errors;
-      throw {
-        cause: "http_error",
-        status: result.status,
-        message:
-          (typeof firstError === "string" ? firstError : firstError?.message) ||
-          `Shopify Storefront API returned HTTP ${result.status}`,
-        query,
-      };
-    }
-
-    if (body?.errors) {
-      throw Array.isArray(body.errors) ? body.errors[0] : body.errors;
+    if (body.errors) {
+      throw body.errors[0];
     }
 
     return { status: result.status, body };
@@ -258,10 +145,8 @@ export async function shopifyFetch<T>({
   }
 }
 
-const removeEdgesAndNodes = <T>(array?: Connection<T> | null): T[] => {
-  return (array?.edges || [])
-    .map((edge) => edge?.node)
-    .filter((node): node is T => Boolean(node));
+const removeEdgesAndNodes = (array: Connection<any>) => {
+  return array.edges.map((edge) => edge?.node);
 };
 
 const reshapeCart = (cart: ShopifyCart): Cart => ({ ...cart, lines: removeEdgesAndNodes(cart.lines) });
@@ -300,22 +185,19 @@ const reshapeCollections = (collections: ShopifyCollection[]) => {
 const reshapeImages = (images: Connection<Image>, productTitle: string) => {
   const flattened = removeEdgesAndNodes(images);
 
-  return flattened.map((image) => {
-    const filename = image.url.match(/.*\/(.*)\..*/)?.[1] || "produktbild";
-    return {
-      ...image,
-      altText: image.altText || `${productTitle} - ${filename}`,
-    };
-  });
+  return flattened.map((image) => ({
+    ...image,
+    altText: image.altText || productTitle,
+  }));
 };
 
 const reshapeProduct = (
-  product: ShopifyProduct | null | undefined,
+  product: ShopifyProduct,
   filterHiddenProducts: boolean = true,
 ) => {
   if (
     !product ||
-    (filterHiddenProducts && (product.tags || []).includes(HIDDEN_PRODUCT_TAG))
+    (filterHiddenProducts && product.tags.includes(HIDDEN_PRODUCT_TAG))
   ) {
     return undefined;
   }
@@ -324,7 +206,6 @@ const reshapeProduct = (
 
   return {
     ...rest,
-    tags: product.tags || [],
     images: reshapeImages(images, product.title),
     variants: removeEdgesAndNodes(variants),
   };
@@ -543,7 +424,6 @@ export async function getCollections(): Promise<Collection[]> {
 }
 
 export async function getMenu(handle: string): Promise<Menu[]> {
-  const { domain } = getShopifyConfig();
   const res = await shopifyFetch<ShopifyMenuOperation>({
     query: getMenuQuery,
     tags: [TAGS.collections],
@@ -567,7 +447,7 @@ export async function getPage(handle: string): Promise<Page> {
     variables: { handle },
   });
 
-  return res.body.data?.page;
+  return res.body.data.pageByHandle;
 }
 
 export async function getPages(): Promise<Page[]> {
@@ -575,7 +455,7 @@ export async function getPages(): Promise<Page[]> {
     query: getPagesQuery,
   });
 
-  return removeEdgesAndNodes(res.body.data?.pages);
+  return removeEdgesAndNodes(res.body.data.pages);
 }
 
 export async function getProduct(handle: string): Promise<Product | undefined> {
@@ -585,7 +465,7 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
     variables: { handle },
   });
 
-  return reshapeProduct(res.body.data?.product, false);
+  return reshapeProduct(res.body.data.product, false);
 }
 
 export async function getProductRecommendations(
@@ -597,7 +477,7 @@ export async function getProductRecommendations(
     variables: { productId },
   });
 
-  return reshapeProducts(res.body.data?.productRecommendations || []);
+  return reshapeProducts(res.body.data.productRecommendations);
 }
 
 export async function getVendors({
@@ -677,15 +557,11 @@ export async function getProducts({
     variables: { query, reverse, sortKey, cursor },
   });
 
-  const pageInfo = res.body.data?.products?.pageInfo || {
-    hasNextPage: false,
-    hasPreviousPage: false,
-    endCursor: "",
-  };
+  const pageInfo = res.body.data?.products?.pageInfo;
 
   return {
     pageInfo,
-    products: reshapeProducts(removeEdgesAndNodes(res.body.data?.products)),
+    products: reshapeProducts(removeEdgesAndNodes(res.body.data.products)),
   };
 }
 

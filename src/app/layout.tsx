@@ -40,12 +40,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <meta
           name="theme-color"
           media="(prefers-color-scheme: light)"
-          content="#fff"
+          content="#faf8f3"
         />
         <meta
           name="theme-color"
           media="(prefers-color-scheme: dark)"
-          content="#000"
+          content="#121110"
         />
 
         {/* google font css */}
@@ -67,12 +67,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         className="min-h-screen flex flex-col"
       >
         <Providers>
+          <a href="#main" className="pawlira-skip-link">Hoppa till innehåll</a>
           <Announcement />
           <Header categories={categories} favorites={favorites}>
             <OpenCart />
             <Cart />
           </Header>
-          <main className="grow">{children}</main>
+          <main id="main" className="grow">{children}</main>
           <Footer categories={categories} />
         </Providers>
         <AnalyticsConsent />

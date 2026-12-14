@@ -26,12 +26,14 @@ function GalleryView({images,title}:{images:ImageItem[];title:string}){
  <style>{`
 .pawlira-gallery-frame:has(.pawlira-portrait-gallery){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;}
 .pawlira-portrait-gallery{display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px;padding:0!important;background:transparent!important;border:0!important;position:relative;}
-.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:24px!important;overflow:hidden!important;background:#fff;}
+.pawlira-portrait-gallery .pawlira-gallery-stage{position:relative!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;width:100%!important;border-radius:22px!important;overflow:hidden!important;background:#fff;border:1px solid #e6e1d8;box-shadow:none!important;}
 .pawlira-portrait-gallery .pawlira-gallery-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;}
+.pawlira-portrait-gallery .pawlira-gallery-photo img{padding:clamp(12px,2vw,24px);}
 .pawlira-portrait-gallery .pawlira-gallery-thumbs{display:flex!important;position:relative!important;inset:auto!important;gap:12px;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;width:100%!important;padding:3px!important;min-width:0;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{position:relative!important;flex:0 0 72px!important;aspect-ratio:4/5!important;width:72px!important;height:auto!important;min-height:0!important;border-radius:16px;overflow:hidden;background:white;opacity:.65;transition:opacity .2s ease,border-color .2s ease;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs>button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;}
-.pawlira-portrait-gallery .pawlira-gallery-thumbs>button[aria-pressed=true]{border:1px solid #242222;outline:1px solid #242222;outline-offset:2px;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button{position:relative!important;flex:0 0 72px!important;aspect-ratio:4/5!important;width:72px!important;height:auto!important;min-height:0!important;border-radius:16px;overflow:hidden;background:white;border:1px solid #e6e1d8;opacity:.72;transition:opacity .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button img{padding:6px;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;border-color:#b9b1a5;}
+.pawlira-portrait-gallery .pawlira-gallery-thumbs>button[aria-pressed=true]{border-color:#171615;box-shadow:0 0 0 1px #171615;}
 @media(min-width:1024px){
 .pawlira-portrait-gallery:has(.pawlira-gallery-thumbs){grid-template-columns:80px minmax(0,1fr);align-items:start;gap:16px;}
 .pawlira-portrait-gallery .pawlira-gallery-stage{grid-column:2;grid-row:1;align-self:start;}

@@ -8,6 +8,6 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const pages=["/","/products","/about","/guider","/contact","/faq","/compare","/kopguide","/kampanjer","/shipping-policy","/refund-policy","/terms-services","/privacy-policy",...[
   "valja-sjalvrengorande-kattlada","valja-foderautomat","valja-vattenfontan","introducera-ny-kattprodukt","rengora-automatiska-kattprodukter","jamfora-kattprodukter"
  ].map(slug=>"/guider/"+slug)].map(path=>({url:url(path)}));
- const products=await getSitemapProducts().catch(()=>[]);
+ const products=await getSitemapProducts();
  return [...pages,...products.map(p=>({url:url("/products/"+encodeURIComponent(p.handle)),lastModified:p.updatedAt}))];
 }

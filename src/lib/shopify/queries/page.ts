@@ -20,7 +20,7 @@ const pageFragment = /* GraphQL */ `
 
 export const getPageQuery = /* GraphQL */ `
   query getPage($handle: String!) {
-    page(handle: $handle) {
+    pageByHandle(handle: $handle) {
       ...page
     }
   }

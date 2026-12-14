@@ -28,8 +28,8 @@ body .pawlira-model-guide-copy h3{font-size:clamp(23px,2vw,29px)!important;font-
 .pawlira-home-acclimation-copy h2{font-size:clamp(28px,3vw,42px)!important;line-height:1.15!important;margin:0}
 .pawlira-home-acclimation-copy p{font-size:16px;line-height:1.65;margin:18px 0 24px}
 body .pawlira-clean-product-info h3,body .pawlira-clean-list-info h3,body .pawlira-catalog-page .pawlira-catalog-product .pawlira-clean-product-info h3{font-weight:650!important}
-header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger{border:1px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
-header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover{background:#242222!important;color:#fff!important;border-color:#f5f4f1!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger{border:0;background:transparent;color:#f5f4f1!important;transition:color .18s ease}
+header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:hover{background:#ffffff18!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important}
 @media(max-width:1023px){.pawlira-model-guide-grid{grid-auto-flow:column;grid-auto-columns:minmax(245px,44%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pawlira-model-guide-card{scroll-snap-align:start}}
 @media(max-width:767px){.pawlira-home-offer-inner,.pawlira-home-acclimation{grid-template-columns:1fr;gap:16px}.pawlira-home-offer-action{flex-wrap:wrap;justify-content:center;text-align:center}.pawlira-model-guide-grid{grid-auto-columns:84%;gap:12px}.pawlira-model-guide-copy{padding:18px}.pawlira-model-guide>h2{text-align:left;margin-bottom:20px}.pawlira-home-acclimation-photo{aspect-ratio:1.3}.pawlira-home-acclimation-copy{padding-bottom:12px}}
 
@@ -100,7 +100,7 @@ body .pawlira-choice-lead h3,body .pawlira-choice-lead p{color:#242222!important
 @media(max-width:767px){.pawlira-home-offer-inner{grid-template-columns:1fr;gap:12px;padding:18px}.pawlira-home-offer-action{padding:16px;flex-direction:column;gap:12px;min-height:0}.pawlira-restored-home .pawlira-choice>h2{margin-bottom:24px}.pawlira-choice-grid{grid-template-columns:1fr;gap:12px}.pawlira-choice-grid>a{min-height:0;border-radius:16px}.pawlira-choice-lead{grid-column:auto;min-height:260px!important}.pawlira-choice-lead-copy,.pawlira-choice-card{padding:20px;gap:10px}.pawlira-choice-lead-copy{padding-right:0}.pawlira-choice-card{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px}.pawlira-choice-icon{grid-row:1/4;width:44px;height:44px}.pawlira-choice-card p,.pawlira-choice-card .pawlira-choice-action{grid-column:2}.pawlira-choice-card p{margin:0}.pawlira-choice-card .pawlira-choice-action{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.pawlira-choice-grid>a{transition:none!important;transform:none!important}}
 /* Solid light actions invert without a white perimeter; outlined actions retain their border. */
-body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:is(:hover,:focus-visible){background:#242222!important;color:#fff!important;border-color:#f5f4f1!important;box-shadow:none!important;filter:none!important}
+body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:is(:hover,:focus-visible){background:#ffffff18!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;filter:none!important}
 
 /* HOME typography pilot. The approved dark guidance cards define the body
    and action scale. Keep these tokens separate from the site-wide scale until
@@ -168,7 +168,7 @@ body .pawlira-restored-home .pawlira-model-guide-cta{font-weight:600!important;m
 body .pawlira-restored-home .pawlira-home-brand-banner-content h2{font-size:clamp(38px,3.8vw,64px)!important;font-weight:400!important;line-height:1.06!important;letter-spacing:-.045em!important}
 body .pawlira-restored-home .pawlira-home-brand-banner-cta{justify-content:center;border:1px solid #fff!important;background:#fff!important;color:#242222!important;box-shadow:none!important;transform:none!important;font-weight:600!important}
 body .pawlira-restored-home .pawlira-home-brand-banner-cta:is(:hover,:focus-visible){background:transparent!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;transform:none!important}
-body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:is(:hover,:focus-visible){border-color:#f5f4f1!important}
+body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions > .caat-cart-trigger:is(:hover,:focus-visible){border-color:transparent!important}
 @media(max-width:1023px){.pawlira-model-guide-grid{max-width:none}.pawlira-model-guide-card{min-height:540px}}
 @media(max-width:767px){.pawlira-model-guide-grid{gap:14px;grid-auto-columns:85%}.pawlira-model-guide-card{min-height:510px;border-radius:20px}.pawlira-model-guide-copy{padding:24px}.pawlira-model-badge{width:72px}.pawlira-model-badge strong{font-size:16px}body .pawlira-restored-home .pawlira-home-brand-banner-content h2{font-size:clamp(36px,9.2vw,40px)!important}}
 
@@ -179,6 +179,7 @@ body header.pawlira-polished-header.caat-floating-header .pawlira-header-actions
  --pawlira-type-editorial-product:clamp(22px,1.65vw,26px);
  --pawlira-type-editorial-nav:14px;
  --pawlira-type-editorial-footer:14px;
+ --pawlira-type-editorial-footer-link:13px;
 }
 body .pawlira-restored-home .pawlira-home-brand-banner-content h2{
  font-size:var(--pawlira-type-editorial-display)!important;line-height:1.04!important;font-weight:400!important;letter-spacing:-.045em!important;
@@ -200,14 +201,14 @@ body .pawlira-restored-home .pawlira-model-guide-cta{font-size:var(--pawlira-typ
 @media(min-width:1200px){.pawlira-model-guide-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row}.pawlira-model-guide-card{min-height:550px}}
 @media(min-width:1024px) and (max-width:1199px){.pawlira-model-guide-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:32%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pawlira-model-guide-card{scroll-snap-align:start}}
 @media(max-width:767px){body .pawlira-restored-home .pawlira-home-brand-banner-content h2{font-size:clamp(36px,9vw,44px)!important}.pawlira-model-guide-copy{min-height:320px}.pawlira-model-guide-grid{grid-auto-columns:85%}}
-header.pawlira-polished-header.caat-floating-header :is(.pawlira-whisker-tab,.pawlira-whisker-nav>a){font-size:var(--pawlira-type-editorial-nav)!important;font-weight:500;line-height:1.35;color:#e4e1dc!important}
+header.pawlira-polished-header.caat-floating-header :is(.pawlira-whisker-tab,.pawlira-whisker-nav>a){font-size:var(--pawlira-type-editorial-nav)!important;font-weight:500;line-height:1.35;color:#c9c5be!important}
 header.pawlira-polished-header.caat-floating-header .pawlira-header-actions>.caat-cart-trigger{font-size:var(--pawlira-type-editorial-nav)!important;font-weight:600}
 header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-side a,.pawlira-whisker-about a,.pawlira-whisker-buy){font-size:var(--pawlira-type-editorial-nav)!important;line-height:1.5!important}
 header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-side h3,.pawlira-whisker-about h3){font-size:16px!important;font-weight:600!important;margin-bottom:8px}
 .pawlira-footer .pawlira-footer-main .pawlira-footer-intro p{font-size:var(--pawlira-type-editorial-footer)!important;line-height:1.55!important}
 .pawlira-footer .pawlira-footer-main .pawlira-footer-grid h3{font-size:15px!important;font-weight:600!important;line-height:1.4!important}
-.pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:var(--pawlira-type-editorial-footer)!important;line-height:1.5!important;color:#d4d4d4}
-.pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:hover{color:#fff}
+.pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:var(--pawlira-type-editorial-footer)!important;line-height:1.5!important;color:#c9c5be!important}
+.pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:hover{color:#fff!important}
 .pawlira-footer .pawlira-footer-bottom{font-size:12px!important}
 body:has(.pawlira-restored-home) .pawlira-footer .pawlira-footer-confidence-item .pawlira-service-description{font-size:var(--pawlira-type-editorial-detail)!important}
 
@@ -216,14 +217,14 @@ body .caat-integrated-hero .caat-integrated-hero-inner{display:flex;flex-directi
 body .caat-integrated-hero .caat-integrated-hero-copy{padding:0;text-align:center;width:100%;max-width:900px}
 .pawlira-hero-kicker{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 20px;font-size:clamp(15px,1.3vw,20px);font-weight:600;line-height:1.35;color:#242222}
 .pawlira-hero-kicker span+span{border-left:1px solid #8e8579;padding-left:18px}
-body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(46px,4.7vw,76px)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:0 0 24px}
+body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(46px,4.7vw,76px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.04!important;letter-spacing:-.045em!important;margin:0 0 24px}
 .pawlira-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 body .caat-integrated-hero .pawlira-hero-actions .caat-integrated-hero-cta{display:inline-flex;font-weight:600!important;font-size:16px!important;min-height:44px;padding:10px 24px}
 body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary{background:transparent;color:#242222!important;border:1px solid #242222}
 body .caat-integrated-hero .pawlira-hero-actions .pawlira-hero-secondary:hover{background:#242222;color:#fff!important}
 body .caat-integrated-hero .caat-integrated-hero-art{order:0;width:min(100%,680px);margin:-12px auto -12px;max-width:680px}
 body .caat-integrated-hero .caat-integrated-hero-art img{width:100%;height:auto;transform:none;max-width:100%}
-body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(44px,4.1vw,68px)!important;font-weight:600!important;line-height:1.06!important;letter-spacing:-.045em!important;margin:12px 0 18px!important}
+body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content h2#pawlira-home-brand-banner-title{font-size:clamp(44px,4.1vw,68px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.06!important;letter-spacing:-.045em!important;margin:12px 0 18px!important}
 body .pawlira-restored-home .pawlira-home-brand-banner .pawlira-home-brand-banner-content .pawlira-home-brand-banner-description{font-size:clamp(16px,1.2vw,19px)!important;line-height:1.5!important;font-weight:400!important;max-width:38ch;margin:0 0 22px!important}
 .pawlira-banner-kicker{font-size:clamp(15px,1.2vw,18px);font-weight:600;line-height:1.4;color:#fff}
 body header.pawlira-polished-header.caat-floating-header .pawlira-promo-strip{height:44px;font-size:15px;font-weight:650;gap:14px}
@@ -235,7 +236,7 @@ body header.pawlira-polished-header .pawlira-whisker-panel .pawlira-whisker-name
 body header.pawlira-polished-header .pawlira-whisker-panel :is(.pawlira-whisker-buy,.pawlira-whisker-learn){font-size:14px!important;font-weight:600}
 body .pawlira-footer .pawlira-footer-main .pawlira-footer-intro p{font-size:15px!important;line-height:1.55!important;max-width:50ch}
 body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid h3{font-size:16px!important;font-weight:600!important}
-body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14px!important;line-height:1.6!important}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:var(--pawlira-type-editorial-footer-link)!important;line-height:1.6!important}
 @media(max-width:767px){
  body .caat-integrated-hero .caat-integrated-hero-inner{padding:12px 0 0;gap:8px}
  body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(32px,8.5vw,46px)!important;margin-bottom:18px}
@@ -260,7 +261,7 @@ body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14
  body .caat-integrated-hero .caat-integrated-hero-copy{position:relative;z-index:2;max-width:1000px}
  body .caat-integrated-hero .pawlira-hero-kicker{font-size:clamp(18px,1.35vw,23px);font-weight:600;gap:20px;margin-bottom:20px}
  body .caat-integrated-hero .pawlira-hero-kicker span+span{padding:9px 0 9px 20px}
- body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(50px,4.5vw,82px)!important;font-weight:600!important;line-height:1.02!important;margin-bottom:20px}
+ body .caat-integrated-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(50px,4.5vw,82px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.02!important;margin-bottom:20px}
  body .caat-integrated-hero .caat-integrated-hero-art{position:absolute;z-index:0;inset:auto 0 0;width:min(100%,1050px);max-width:none;margin:0 auto;height:clamp(230px,18vw,345px);pointer-events:none}
  body .caat-integrated-hero .caat-integrated-hero-art img{height:100%;width:100%;object-fit:contain;object-position:center bottom;transform:scale(1.12);transform-origin:center bottom}
 }
@@ -275,19 +276,50 @@ body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{font-size:14
 }
 
 /* Full-bleed photograph trial: scoped strictly to the homepage hero. */
-body .caat-integrated-hero.pawlira-photo-hero{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#d9c3ac;border-radius:0;width:100%;max-width:none}
-body .pawlira-photo-hero .caat-integrated-hero-inner{position:static;isolation:auto;max-width:none;width:100%;min-height:clamp(520px,48vw,760px);padding:clamp(28px,4vw,60px) 24px 70px;gap:0;justify-content:flex-start}
+body:has(main > .pawlira-photo-hero) header.pawlira-polished-header.caat-floating-header.caat-header-at-top{background:transparent!important}
+body .caat-integrated-hero.pawlira-photo-hero{position:relative;isolation:isolate;overflow:hidden;padding:0;margin-top:-80px;background:#d9c3ac;border-radius:0;width:100%;max-width:none}
+body .pawlira-photo-hero .caat-integrated-hero-inner{position:static;isolation:auto;max-width:none;width:100%;min-height:clamp(580px,50vw,820px);padding:clamp(118px,9.5vw,154px) 24px 74px;gap:0;justify-content:flex-start}
 body .pawlira-photo-hero .caat-integrated-hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;margin:0;order:0;pointer-events:none}
 body .pawlira-photo-hero .caat-integrated-hero-art img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 55%;transform:none;border-radius:0}
-body .pawlira-photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,249,240,.97) 0%,rgba(255,249,240,.90) 15%,rgba(255,249,240,.62) 30%,rgba(255,249,240,0) 57%)}
+
 body .pawlira-photo-hero .caat-integrated-hero-copy{position:relative;z-index:2;width:100%;max-width:840px;text-align:center;padding:0}
-body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(42px,4vw,66px)!important;line-height:1.04!important;letter-spacing:-.045em!important;text-wrap:balance;max-width:20ch;margin:0 auto 20px;color:#171615!important}
+body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(42px,4vw,66px)!important;font-weight:var(--pawlira-type-display-weight)!important;line-height:1.04!important;letter-spacing:-.045em!important;text-wrap:balance;max-width:20ch;margin:0 auto 20px;color:#171615!important}
 body .pawlira-photo-hero .pawlira-hero-kicker{color:#242222}
 @media(max-width:767px){
- body .pawlira-photo-hero .caat-integrated-hero-inner{min-height:clamp(430px,65svh,580px);padding:24px 18px 58px;gap:0}
+ body .caat-integrated-hero.pawlira-photo-hero{margin-top:-68px}
+ body .pawlira-photo-hero .caat-integrated-hero-inner{min-height:clamp(480px,68svh,620px);padding:92px 18px 60px;gap:0}
  body .pawlira-photo-hero .caat-integrated-hero-art{inset:0;order:0;margin:0;max-width:none}
  body .pawlira-photo-hero .caat-integrated-hero-art img{object-position:center bottom}
- body .pawlira-photo-hero::before{background:linear-gradient(180deg,rgba(255,249,240,.98) 0%,rgba(255,249,240,.93) 17%,rgba(255,249,240,.65) 32%,rgba(255,249,240,0) 58%)}
+ 
  body .caat-integrated-hero.pawlira-photo-hero .caat-integrated-hero-copy h1#caat-home-heading{font-size:clamp(28px,7.2vw,40px)!important;line-height:1.08!important;max-width:19ch;margin:0 auto 12px;text-wrap:balance}
  body .pawlira-photo-hero .pawlira-hero-kicker{font-size:clamp(11px,3.2vw,14px);gap:8px;margin-bottom:12px;flex-wrap:wrap}
+}
+
+/* Homepage photo hero: readable secondary action. */
+
+body .pawlira-photo-hero .pawlira-hero-actions .pawlira-hero-secondary{background:#f8f5ef;color:#242222!important;border-color:#242222}
+body .pawlira-photo-hero .pawlira-hero-actions .pawlira-hero-secondary:hover{background:#242222;color:#fff!important}
+
+/* Carry the lower product dock's ink, muted links, amber active rule, and warm CTA hover through site navigation. */
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a{position:relative;text-decoration:none!important;transition:color .18s ease,opacity .2s ease}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:#e8b45b;transform:scaleX(0);transform-origin:left center;transition:transform .2s ease}
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:hover:after,
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:focus-visible:after,
+body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a[aria-current=page]:after{transform:scaleX(1)}
+body .pawlira-footer .pawlira-footer-bottom a:hover,body .pawlira-footer .pawlira-footer-bottom button:hover{ text-decoration-color:#e8b45b }
+@media(prefers-reduced-motion:reduce){body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a,body .pawlira-footer .pawlira-footer-main .pawlira-footer-grid li a:after{transition:none}}
+
+/* Full-width photograph. No overlays, fades or artificial scaling. */
+body .caat-integrated-hero.pawlira-photo-hero{background:#faf4ef}
+body .pawlira-photo-hero::before{content:none!important;display:none!important}
+body .pawlira-photo-hero .caat-integrated-hero-art img{object-fit:cover;object-position:center bottom;transform:none}
+@media(min-width:768px){
+ body .pawlira-photo-hero .caat-integrated-hero-inner{min-height:clamp(580px,43vw,820px);padding-top:clamp(118px,9.5vw,154px)}
+ body .pawlira-photo-hero .caat-integrated-hero-art{inset:0;width:100%;height:100%}
+}
+@media(max-width:767px){
+ body .pawlira-photo-hero .caat-integrated-hero-inner{min-height:0;padding:92px 16px 38px;gap:12px}
+ body .pawlira-photo-hero .caat-integrated-hero-art{position:relative;inset:auto;z-index:0;order:0;width:calc(100% + 32px);max-width:none;height:clamp(190px,55vw,350px);margin:0 -16px;overflow:hidden}
+ body .pawlira-photo-hero .caat-integrated-hero-art img{object-fit:cover;object-position:center bottom;transform:none;width:100%;height:100%}
+ body .pawlira-photo-hero .pawlira-hero-actions .caat-integrated-hero-cta{display:inline-flex;font-size:13px!important;padding:9px 14px;min-height:44px}
 }

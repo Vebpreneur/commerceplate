@@ -5,7 +5,10 @@ import CardMedia from "./CardMedia";
 import {customerText} from "@/lib/utils/customerProduct";
 import {customerTitle} from "@/lib/utils/customerTitle";
 function shortTagline(text:string,title:string){
- const clean=customerText(text||"").replace(/\s+/g," ").trim();
+ // Shopify copy sometimes arrives with a new sentence or model label joined
+ // directly to the preceding word. Add a visual sentence break for this
+ // short card summary without changing the product data itself.
+ const clean=customerText(text||"").replace(/([a-zåäö])([A-ZÅÄÖ])/g,"$1. $2").replace(/\s+/g," ").trim();
  if(!clean||clean.toLowerCase()===title.toLowerCase())return "";
  const firstSentence=clean.split(/(?<=[.!?])\s+/)[0]||clean;
  if(firstSentence.length<=68)return firstSentence;

@@ -16,25 +16,21 @@ export const ensureStartsWith = (stringToCheck: string, startsWith: string) =>
     : `${startsWith}${stringToCheck}`;
 
 export const validateEnvironmentVariables = () => {
+  const requiredEnvironmentVariables = [
+    "SHOPIFY_STORE_DOMAIN",
+    "SHOPIFY_STOREFRONT_ACCESS_TOKEN",
+  ];
   const missingEnvironmentVariables = [] as string[];
 
-  if (!process.env.SHOPIFY_STORE_DOMAIN) {
-    missingEnvironmentVariables.push("SHOPIFY_STORE_DOMAIN");
-  }
-
-  if (
-    !process.env.SHOPIFY_STOREFRONT_PRIVATE_ACCESS_TOKEN &&
-    !process.env.SHOPIFY_STOREFRONT_PUBLIC_ACCESS_TOKEN &&
-    !process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN
-  ) {
-    missingEnvironmentVariables.push(
-      "SHOPIFY_STOREFRONT_PRIVATE_ACCESS_TOKEN (or SHOPIFY_STOREFRONT_PUBLIC_ACCESS_TOKEN)",
-    );
-  }
+  requiredEnvironmentVariables.forEach((envVar) => {
+    if (!process.env[envVar]) {
+      missingEnvironmentVariables.push(envVar);
+    }
+  });
 
   if (missingEnvironmentVariables.length) {
     throw new Error(
-      `The following environment variables are missing. Your site will not work without them.\n\n${missingEnvironmentVariables.join(
+      `The following environment variables are missing. Your site will not work without them. Read more: https://vercel.com/docs/integrations/shopify#configure-environment-variables\n\n${missingEnvironmentVariables.join(
         "\n",
       )}\n`,
     );

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type {ReactNode} from "react";
 import type {Product} from "@/lib/shopify/types";
 import type {ProductField} from "@/lib/utils/productFields";
 import Accordion from "@/shortcodes/Accordion";
@@ -12,7 +11,6 @@ import {specifications,findSpecification} from "@/lib/utils/productSpecification
 function contentField<T>(product:Product,key:string):T|undefined{try{const raw=product.metafields?.find(f=>f?.namespace==="custom"&&f.key===key)?.value;return raw?JSON.parse(raw) as T:undefined}catch{return undefined}}
 type Ownership={key:string;heading:string;type:string;text?:string;note?:string;steps?:string[];rows?:{label:string;value:string}[]};
 export type ProductFamily="litter"|"feeder"|"water"|"other";
-type EditorialRow={title:string;paragraphs:ReactNode[]};
 const familyInfo={
  litter:{
   label:"Självrengörande kattlådor",heading:"Mer tid tillsammans. Mindre tid åt rengöring.",
@@ -62,21 +60,61 @@ function separateTechnicalItems(html:string){
 }
 
 function ProductDetailsEditorial({family}:{family:ProductFamily}){
- const info=familyInfo[family];
- const otherCategories=[
-  {title:"Självrengörande kattlådor",text:"Utforska automatiserade alternativ för kattens toalett. Titta på öppning, invändigt utrymme, avfallsbehållare och modellens gränser för användning.",href:"/products"},
-  {title:"Automatiska foderautomater",text:"Jämför lösningar för regelbundna måltider. Behållarvolym, portionsinställningar och hur enkelt delarna kan rengöras är viktiga skillnader.",href:"/products"},
-  {title:"Vattenfontäner och filtrering",text:"Se skillnader i kapacitet, filter, material och rengöring för att hitta en drickplats som passar kattens vanor.",href:"/products"}
- ];
- const rows:EditorialRow[]=[
-  {title:"Genomtänkt teknik för livet med katt",paragraphs:["Pawlira samlar smarta produkter som kan förenkla vardagens rutiner. Vi lyfter fram produktuppgifter som hjälper dig att göra ett genomtänkt val.","Utgå från kattens behov och hemmets förutsättningar. Se den aktuella modellens specifikationer och användningsinstruktioner före köp."]},
-  {title:info.label,paragraphs:[info.introduction,info.chapterText]},
-  ...otherCategories.filter(row=>row.title!==info.label).map(row=>({title:row.title,paragraphs:[row.text,<>Vill du jämföra andra produktkategorier? <Link href={row.href}>Utforska sortimentet</Link> och välj den kategori som passar.</>]})),
-  {title:"Säkerhet och rätt modellval",paragraphs:[info.safety,"Tekniska gränser och säkerhetsfunktioner kan skilja sig mellan modeller. Följ alltid de instruktioner som hör till den aktuella produkten."]},
-  {title:"Köpguide och modelljämförelse",paragraphs:[<>Behöver du vägledning innan du bestämmer dig? I vår <Link href="/kopguide"><strong>köpguide</strong></Link> finns en praktisk genomgång av vad du bör kontrollera inför ett köp.</>,<>Använd vårt <Link href="/compare"><strong>jämförelseverktyg</strong></Link> för att jämföra produkter, varianter och tillgängliga specifikationer sida vid sida.</>]},
-  {title:"Fri frakt, villkor och kundservice",paragraphs:[<>Pawlira erbjuder fri frakt inom Sverige. Läs mer under <Link href="/shipping-policy"><strong>Leverans</strong></Link> och <Link href="/refund-policy"><strong>Retur och ångerrätt</strong></Link>.</>,<>Har du frågor om en modell, underhåll eller din beställning kan du kontakta <Link href="/contact"><strong>kundservice</strong></Link>.</>]}
- ];
- return <section className="container pawlira-catalog-width pawlira-catalog-editorial-list pawlira-product-detail-editorial" aria-label="Produkt- och kategoriinformation">{rows.map(row=><article key={row.title} className="pawlira-catalog-editorial-row"><h2>{row.title}</h2><div className="pawlira-catalog-editorial-copy">{row.paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div></article>)}</section>;
+ const steps:Record<ProductFamily,{heading:string;intro:string;items:[string,string][]}>={
+  litter:{
+   heading:"Kom igång i kattens takt",
+   intro:"Konstruktion, kattsand och skötsel skiljer sig mellan modeller. Läs instruktionerna för den kattlåda du har valt innan du installerar den.",
+   items:[
+    ["01 · Kontrollera modellen","Jämför mått, ingång och eventuella vikt- eller åldersgränser med kattens behov och platsen där lådan ska stå."],
+    ["02 · Introducera stegvis","Ge katten tid att utforska den nya kattlådan. Behåll den tidigare lösningen tills katten känner sig trygg."],
+    ["03 · Följ skötselråden","Kontrollera i manualen hur avfallsbehållaren töms och vilka delar som ska rengöras."]
+   ]
+  },
+  feeder:{
+   heading:"Kom igång med matningen",
+   intro:"Foderkompatibilitet, portionsinställningar och styrning skiljer sig mellan modeller. Börja med produktens specifikationer och manual.",
+   items:[
+    ["01 · Kontrollera fodret","Jämför fodertyp och kornstorlek med anvisningarna för den aktuella modellen."],
+    ["02 · Testa inställningarna","Kontrollera portionsstorlek och eventuella mattider innan du använder inställningarna i vardagen."],
+    ["03 · Följ upp matningen","Kontrollera att det finns foder i behållaren och att rätt mängd serveras. Följ manualens skötselråd."]
+   ]
+  },
+  water:{
+   heading:"Kom igång med vattenfontänen",
+   intro:"Behållare, filter och skötsel skiljer sig mellan modeller. Läs produktens anvisningar innan du fyller och ansluter fontänen.",
+   items:[
+    ["01 · Välj placering","Ställ fontänen på en stabil plats och följ modellens instruktioner för vattennivå och anslutning."],
+    ["02 · Låt katten vänja sig","Behåll tillgången till färskt vatten under introduktionen medan katten lär känna den nya drickplatsen."],
+    ["03 · Följ skötselråden","Rengör pump och byt filter enligt manualen om modellen har sådana delar."]
+   ]
+  },
+  other:{
+   heading:"En genomtänkt start hemma",
+   intro:"Ge katten tid att bekanta sig med den nya produkten i sin egen takt.",
+   items:[
+    ["01 · Placera på en lugn plats","Välj en stabil och lättåtkomlig plats där katten redan känner sig trygg."],
+    ["02 · Introducera stegvis","Låt katten utforska i lugn och ro innan du ändrar befintliga vardagsrutiner."],
+    ["03 · Enkelt löpande underhåll","Följ modellens skötselråd för rengöring och eventuella förbrukningsdelar."]
+   ]
+  }
+ };
+ const current=steps[family];
+ return <section className="container pawlira-catalog-width pt-12 sm:pt-16 pb-4 sm:pb-6 border-t border-[#e6e2dc]" aria-labelledby="pawlira-pdp-how-heading">
+  <div className="max-w-2xl mb-10">
+   <h2 id="pawlira-pdp-how-heading" className="text-2xl sm:text-3xl font-medium tracking-tight text-[#171615] m-0">{current.heading}</h2>
+   <p className="mt-3 text-base leading-relaxed text-[#524e49] m-0">{current.intro}</p>
+  </div>
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#ece8e2]">
+   {current.items.map(([title,text])=><article key={title} className="space-y-2.5">
+    <h3 className="text-lg font-semibold tracking-tight text-[#171615] m-0">{title}</h3>
+    <p className="text-[15px] leading-relaxed text-[#524e49] m-0">{text}</p>
+   </article>)}
+  </div>
+  <div className="mt-8 pt-6 border-t border-[#ece8e2] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#524e49]">
+   <span>Vill du läsa mer om lugn tillvänjning i hemmet?</span>
+   <Link href="/guider/introducera-ny-kattprodukt" className="pawlira-text-link">Läs introduktionsguiden →</Link>
+  </div>
+ </section>;
 }
 
 const familyQuestions:Record<ProductFamily,{title:string;answer:string}[]>={
@@ -213,7 +251,7 @@ export default function ProductStory({product,fields,descriptionHtml,family="oth
  const technical=specifications(fields,descriptionHtml);
  const dimensionImage=product.images.find(image=>/\b(dimensions?|measurements?|mått|dimensioner|storleksmått)\b/i.test((image.altText||"")+" "+image.url))||product.featuredImage;
  const stored=contentField<Ownership[]>(product,"ownership_details");
- const common=[{key:"setup",heading:"Installation och första användning",text:familyInfo[family].use},{key:"compatibility",heading:family==="feeder"?"Foder och kompatibilitet":family==="water"?"Placering och kompatibilitet":"Passform och kompatibilitet",text:"Modellspecifika kompatibilitetsuppgifter är inte angivna."},{key:"app",heading:family==="feeder"?"Styrning och måltidsplanering":family==="water"?"Vattensystem och filtrering":"Styrning och smarta funktioner",text:"Ytterligare modellspecifika funktionsuppgifter är inte angivna."},{key:"care",heading:"Användning och underhåll",text:familyInfo[family].use},{key:"included",heading:"Detta ingår",text:"Fullständigt förpackningsinnehåll är inte angivet."},{key:"safety",heading:"Säkerhetsinformation",text:familyInfo[family].safety}];
+ const common=[{key:"setup",heading:"Installation och första användning",text:familyInfo[family].use},{key:"compatibility",heading:family==="feeder"?"Foder och kompatibilitet":family==="water"?"Placering och kompatibilitet":"Passform och kompatibilitet",text:familyInfo[family].chapterText},{key:"app",heading:family==="feeder"?"Styrning och måltidsplanering":family==="water"?"Vattensystem och filtrering":"Styrning och smarta funktioner",text:familyInfo[family].introduction},{key:"care",heading:"Användning och underhåll",text:familyInfo[family].use},{key:"included",heading:"Detta ingår",text:"Se produktbeskrivningen och vald variant ovan för vad som levereras med modellen."},{key:"safety",heading:"Säkerhetsinformation",text:familyInfo[family].safety}];
  const ownership:Ownership[]|undefined=Array.isArray(stored)&&stored.length?common.map(row=>{const found=stored.find(s=>s.key===row.key);return found?{...found,heading:row.heading}:{...row,type:"text"};}):undefined;
  const accordionGroups=[
   ...(specifications(fields,descriptionHtml).length===0?[{title:"Tekniska specifikationer",key:"spec",fallback:""}]:[]),
